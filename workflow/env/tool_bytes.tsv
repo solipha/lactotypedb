@@ -1,0 +1,28 @@
+# The bytes that identify the validated build of each patched tool.
+#
+# The superseded patches in workflow/patches/ apply with rc=0 and produce a tool that is not the
+# one the published results were computed with. A clean `git apply` exit reports internal
+# consistency rather than correctness, and a marker grep cannot separate a half-patched build
+# from the real one. A byte comparison can, so build_env.sh reads this file and stops on any
+# mismatch.
+#
+# This is the single definition of these values. workflow/README.md quotes the pins in its text;
+# this file is what the code reads.
+#
+# state:
+#   patched     the patch must change this file to exactly this sha256
+#   control     the patch must leave this file unchanged. A control that moves means the
+#               checkout moved rather than the patch, and the diagnosis is different.
+#
+# Every value is derived by round-tripping the authoritative patch against a pristine
+# `git archive HEAD` extraction of the pinned commit. Rewording a comment inside a patch changes
+# the patched file's sha256, so any such edit requires the affected row to be re-derived by that
+# same procedure.
+#
+# tool	commit	path	sha256	state
+unassigner	8963713993c35341dbaaacdfa49fc4e8936e5c5f	unassigner/align.py	83b82585c1ee566efc3c1130344bb8b9a5791617d81cacfc6afa7c2319836ee7	patched
+unassigner	8963713993c35341dbaaacdfa49fc4e8936e5c5f	unassigner/mismatch_db.py	4e09e408528254af9bd0688b7dedbb28ee53e50f4cde67701a7d28ef443c4545	patched
+unassigner	8963713993c35341dbaaacdfa49fc4e8936e5c5f	unassigner/algorithm.py	d638ab6183c4d61e29b6c1a742d738522ef5e9a188df80cb96883c08f907945d	control
+stackebrandtcurves	7f34e19b68d63a3f5f9dbf3e0fe8ba893bafb0ce	src/stackebrandtcurves/application.py	bded8a8e70d4d41b6df1fd91a9ecac63df9a89f1746b905870f648f8516257a8	patched
+stackebrandtcurves	7f34e19b68d63a3f5f9dbf3e0fe8ba893bafb0ce	src/stackebrandtcurves/refseq.py	75664459cbb2d9d25e49670964b877dce62f0719234a40e381861dd32ae66246	patched
+stackebrandtcurves	7f34e19b68d63a3f5f9dbf3e0fe8ba893bafb0ce	src/stackebrandtcurves/search.py	d105967bdad1974068386c2c3014982c2dd5b640e875422299bbcff5542de0e1	control

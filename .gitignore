@@ -1,0 +1,77 @@
+logs/
+
+# Build inputs. The frozen source snapshot ships (it is the one input that cannot be re-fetched:
+# LPSN and NCBI are live services), and so does data/qc/ (a small out-of-family decoy the
+# family-coherence guard reads to prove it can reject a non-Lactobacillaceae 16S; without it a
+# clean clone cannot build). Genome assemblies do not ship here: the build re-fetches them by
+# accession (md5-verified); the genome archive is on Zenodo for exact offline reproduction. Each
+# parent is un-excluded in turn because git
+# cannot re-include anything beneath a directory it has already excluded.
+data/*
+!data/inputs/
+!data/qc/
+data/inputs/*
+!data/inputs/frozen/
+
+# Outputs: the v1.0.0 deposit ships; everything else under outputs/ does not. Written as
+# `outputs/*` + a negation (not `outputs/` + a negation), because git cannot re-include anything
+# beneath a directory it has already excluded. outputs/classifier/ (a separate project) is never
+# negated.
+outputs/*
+!outputs/v1.0.0/
+# The two classifier-format references the amplicon workflow reads. Everything else under
+# outputs/classifier/ is that project's scratch and stays out; these two are inputs a user
+# cannot run the workflow without, so a clone that lacks them is a clone that cannot run.
+!outputs/classifier/
+outputs/classifier/*
+!outputs/classifier/db/
+outputs/classifier/db/*
+!outputs/classifier/db/unassigner_species.fasta
+!outputs/classifier/validation/
+outputs/classifier/validation/*
+!outputs/classifier/validation/family_conspecifics.fasta
+!outputs/classifier/canonical_species.tsv
+# The trimragged parity fixture read by src/test_fallback.py: for each amplicon region, the
+# inserts unassigner 1.1.1's own trimragged cut, and the forward-primer stats that say which
+# stage located each site. Without them the parity test makes no comparisons and `run.sh test`
+# still exits 0, so the one check that proves src/fallback.py's extraction matches the tool it
+# is specified against is vacuous in a clone. Three files per region: the cut inserts, and both
+# primer stats files, because the test reads the forward and the reverse stage. The `_step1.fasta`
+# intermediates and `full_length.fasta` are unread and stay out. This is 27 files rather than the
+# directory.
+!outputs/classifier/regions/
+outputs/classifier/regions/*
+!outputs/classifier/regions/*.fasta
+outputs/classifier/regions/*_step1.fasta
+outputs/classifier/regions/full_length.fasta
+!outputs/classifier/regions/*_stats.tsv
+# The workbook (lactotypedb_<version>.xlsx) ships: src/supplement.py writes it deterministically,
+# so it is byte-identical on the locked environment and does not churn in git. It is a rendering of
+# the tables, deliberately not hashed into RUN.json; the tables are the reproducibility contract.
+
+docs/
+
+# The classifier working tree. The deposited copy of the orchestrator is tracked under workflow/,
+# built from this tree by src/classifier/make_deposit.py.
+src/classifier/
+Classifier_Exploration/
+
+/*.patch
+
+# dDDH cache-repair module, not read by the current build.
+src/specificity/
+
+manuscript/
+
+# Written by setup_external_tools.sh, and holding absolute paths to the local Ribovore install.
+# Regenerate it rather than committing it.
+lactotypedb_tools_env.sh
+
+__pycache__/
+.pytest_cache/
+.env
+*.docx
+*.bak_*
+*.output
+
+archive/

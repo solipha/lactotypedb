@@ -1,0 +1,161 @@
+Modification of stackebrandtcurves, https://github.com/kylebittinger/stackebrandtcurves
+Copyright the stackebrandtcurves authors. Licensed GPL-2.0-or-later, as stackebrandtcurves's pyproject.toml
+declares; the project ships no LICENSE file.
+
+Modified by:    Oliphant SA, Gardner JM, Jiranek V, Sumby KM (LactoTypeDB)
+Date of change: 2026-07-27
+Base commit:    7f34e19b68d63a3f5f9dbf3e0fe8ba893bafb0ce (no release is tagged)
+Files changed:  src/stackebrandtcurves/application.py, src/stackebrandtcurves/refseq.py
+
+This patch is a modification of a GPL-2.0-or-later work and is distributed under those
+terms, not under the MIT licence covering the rest of the LactoTypeDB repository.
+Applying it produces a modified copy of stackebrandtcurves, covered by stackebrandtcurves's own licence.
+THIRD_PARTY_LICENSES.md states the position; workflow/README.md says what changes.
+
+diff --git a/src/stackebrandtcurves/application.py b/src/stackebrandtcurves/application.py
+index 35002b8..422660f 100644
+--- a/src/stackebrandtcurves/application.py
++++ b/src/stackebrandtcurves/application.py
+@@ -24,6 +24,8 @@ class StackebrandtApp:
+         query_seqid = hits[0]['qseqid']
+         # ANI results are guaranteed to be same order and length as hits
+         for hit, ani_result in zip(hits, ani_results):
++            if ani_result == "DOWNLOAD_FAILED":
++                continue  # PATCH (LactoTypeDB): drop, don't emit as empty-ANI
+             seqid = hit["sseqid"]
+             accession = self.db.seqid_accessions[seqid]
+             yield AppResult(
+@@ -39,22 +41,33 @@ class StackebrandtApp:
+         return list(hits)
+
+     def calculate_ani(self, query_accession, subject_accessions):
+-        query_fp = self.db.collect_genome(query_accession)
++        query_fp = self.db.collect_genome(query_accession)  # seed must succeed
+
+         unique_subjects = set(subject_accessions)
+-        subject_fps = {
+-            self.db.collect_genome(a): a for a in unique_subjects}
++        # PATCH (LactoTypeDB): tolerate a subject genome that fails to download
++        # (rare). Such subjects are marked "DOWNLOAD_FAILED" and dropped by run(),
++        # NOT emitted as empty-ANI. Empty ANI means "below fastANI's ~76-80% floor
++        # = different species" (right-censored); a failed download is
++        # unknown. Conflating them would miscount the calibration.
++        subject_fps = {}
++        failed = set()
++        for a in unique_subjects:
++            try:
++                subject_fps[self.db.collect_genome(a)] = a
++            except Exception:
++                failed.add(a)
+
+         ani_results = self.ani_app.run(
+             query_fp, subject_fps.keys(), threads=self.threads)
+
+         subject_results = {s: None for s in unique_subjects}
+         for res in ani_results:
+-            subject_fp = res["ref_fp"]
+-            subject = subject_fps[subject_fp]
+-            subject_results[subject] = res
++            subject_results[subject_fps[res["ref_fp"]]] = res
+
+-        return [subject_results[a] for a in subject_accessions]
++        return [
++            "DOWNLOAD_FAILED" if a in failed else subject_results[a]
++            for a in subject_accessions
++        ]
+
+     def regular_search(self, query_accession, subject_fp=None):
+         clear_db = subject_fp is not None
+diff --git a/src/stackebrandtcurves/refseq.py b/src/stackebrandtcurves/refseq.py
+index 69d2baa..9d33668 100644
+--- a/src/stackebrandtcurves/refseq.py
++++ b/src/stackebrandtcurves/refseq.py
+@@ -61,12 +61,30 @@ class RefSeq:
+                 self.accession_seqids[accession].append(seqid)
+
+     def collect_seqs(self):
+-        for accession in self.assemblies.keys():
+-            seqs = list(self.get_16S_seqs(accession))
++        # PATCH (LactoTypeDB): tolerate per-assembly download/parse failures so one
++        # missing _rna_from_genomic (un-annotated assembly) or transient network
++        # error does not abort a whole-family DB build. Skipped assemblies simply
++        # contribute no neighbour 16S. Progress + failure count to stderr.
++        import sys as _sys
++        n_ok = n_fail = 0
++        total = len(self.assemblies)
++        for i, accession in enumerate(self.assemblies.keys()):
++            try:
++                seqs = list(self.get_16S_seqs(accession))
++            except Exception:
++                n_fail += 1
++                continue
+             for seqid, seq in seqs:
+                 self.accession_seqids[accession].append(seqid)
+                 self.seqs[seqid] = seq
+                 self.seqid_accessions[seqid] = accession
++            n_ok += 1
++            if (i + 1) % 500 == 0:
++                _sys.stderr.write("[collect_seqs] {0}/{1}, {2} ok, {3} failed\n".format(
++                    i + 1, total, n_ok, n_fail))
++                _sys.stderr.flush()
++        _sys.stderr.write("[collect_seqs] DONE {0}: {1} ok, {2} failed\n".format(
++            total, n_ok, n_fail))
+
+     def save_seqs(self):
+         with open(self.ssu_fasta_fp, "w") as f:
+@@ -125,7 +143,6 @@ class RefSeq:
+         with open(rna_fp, "rt") as f:
+             for desc, seq in parse_fasta(f):
+                 if self.is_16S(desc, seq):
+-                    print(desc)
+                     seqid = desc.split()[0]
+                     yield seqid, seq
+
+@@ -243,8 +260,42 @@ def parse_desc(desc):
+     return accession, attrs
+
+
+-def get_url(url, fp):
+-    print("Downloading", url)
+-    with urllib.request.urlopen(url) as resp, open(fp, 'wb') as f:
+-        shutil.copyfileobj(resp, f)
+-    return fp
++def get_url(url, fp, retries=4):
++    # PATCH (LactoTypeDB): retry transient errors (timeouts, connection resets)
++    # for an 11k-genome batch; re-raise 404 immediately so the caller skips a
++    # genuinely-absent file rather than retrying it. Silenced the per-file print.
++    #
++    # Also: download to a private temporary file and rename into place, rather than
++    # writing the destination directly. Callers guard with `if not os.path.exists(fp)`,
++    # so two processes fetching the same accession both miss the guard, both truncate
++    # the destination, and interleave their writes; the surviving file is a mixture of
++    # two downloads and nothing reports it. A rename is atomic on POSIX, so a reader
++    # sees either the old file or a whole new one, never a half-written one. This makes
++    # the shared genome cache safe to fill from several seeds at once, which is what
++    # lets the campaign use more than one core. Plumbing, not science: the bytes that
++    # land are the bytes the server sent, and a serial run produces the same cache.
++    import tempfile as _tempfile
++    import time as _time
++    from urllib.error import HTTPError as _HTTPError
++    last = None
++    d = os.path.dirname(os.path.abspath(fp)) or "."
++    for attempt in range(retries):
++        tmp = None
++        try:
++            os.makedirs(d, exist_ok=True)
++            fd, tmp = _tempfile.mkstemp(dir=d, prefix=".dl-", suffix=".part")
++            with urllib.request.urlopen(url, timeout=180) as resp, os.fdopen(fd, "wb") as f:
++                shutil.copyfileobj(resp, f)
++            os.replace(tmp, fp)  # atomic
++            return fp
++        except _HTTPError as e:
++            if e.code == 404:
++                raise
++            last = e
++        except Exception as e:
++            last = e
++        finally:
++            if tmp is not None and os.path.exists(tmp):
++                os.unlink(tmp)  # never leave a .part behind to be mistaken for data
++        _time.sleep(3 * (attempt + 1))
++    raise last

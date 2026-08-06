@@ -1,0 +1,830 @@
+lpsn_id,name,accession,from_type_raw,filed_under_name,filed_under_lpsn_id,relation_to_name,checkm_completeness,checkm_contamination,passes_mimag
+10527,Companilactobacillus allii,GCF_001971585.1,assembly from type material,Companilactobacillus allii,10527,self,99.13,,unknown
+10527,Companilactobacillus allii,GCF_003946005.1,assembly from type material,Companilactobacillus allii,10527,self,99.13,,unknown
+10527,Companilactobacillus allii,GCF_023923085.1,assembly from type material,Companilactobacillus allii,10527,self,99.13,,unknown
+10532,Companilactobacillus musae,GCF_003573575.1,assembly from type material,Companilactobacillus musae,10532,self,98.47,1.74,true
+10532,Companilactobacillus musae,GCF_003967595.1,assembly from type material,Companilactobacillus musae,10532,self,98.47,1.74,true
+10618,Companilactobacillus metriopterae,GCF_004117915.1,assembly from type material,Companilactobacillus metriopterae,10618,self,97.63,,unknown
+10623,Levilactobacillus bambusae,GCF_003124125.1,assembly from type material,Levilactobacillus bambusae,10623,self,98.6,0.75,true
+10634,Apilactobacillus quenuiae,GCF_002994005.1,assembly from type material,Apilactobacillus quenuiae,10634,self,97.82,,unknown
+10639,Apilactobacillus timberlakei,GCF_002993965.1,assembly from type material,Apilactobacillus timberlakei,10639,self,96.4,,unknown
+10644,Apilactobacillus micheneri,GCF_002993975.1,assembly from type material,Apilactobacillus micheneri,10644,self,95.24,,unknown
+10658,Companilactobacillus nuruki,GCF_002872255.1,assembly from type material,Companilactobacillus nuruki,10658,self,99.13,2.14,true
+10659,Lacticaseibacillus chiayiensis,GCF_004123795.1,assembly from type material,Lacticaseibacillus chiayiensis,10659,self,98.83,,unknown
+10660,Ligilactobacillus salitolerans,GCF_003864415.1,assembly from type material,Ligilactobacillus salitolerans,10660,self,98.37,1.11,true
+10661,Levilactobacillus suantsaii,GCF_004115745.1,assembly from type material,Levilactobacillus suantsaii,10661,self,99.35,0.65,true
+10663,Lacticaseibacillus hulanensis,GCF_004010095.1,assembly from type material,Lacticaseibacillus hulanensis,10663,self,92.51,1.72,true
+10664,Companilactobacillus zhachilii,GCF_003606365.2,assembly from type material,Companilactobacillus zhachilii,10664,self,99.05,2.4,true
+10665,Levilactobacillus mulengensis,GCF_003946045.1,assembly from type material,Levilactobacillus mulengensis,10665,self,99.29,0.87,true
+10666,Levilactobacillus fujinensis,GCF_003946335.1,assembly from type material,Levilactobacillus fujinensis,10666,self,99.02,0.84,true
+10666,Levilactobacillus fujinensis,GCF_042659425.1,assembly from type material,Levilactobacillus fujinensis,10666,self,99.02,0.84,true
+10667,Levilactobacillus tongjiangensis,GCF_003946345.1,assembly from type material,Levilactobacillus tongjiangensis,10667,self,98.69,0.65,true
+10667,Levilactobacillus tongjiangensis,GCF_042659505.1,assembly from type material,Levilactobacillus tongjiangensis,10667,self,98.69,0.65,true
+10668,Levilactobacillus fuyuanensis,GCF_003946395.1,assembly from type material,Levilactobacillus fuyuanensis,10668,self,99.02,,unknown
+10668,Levilactobacillus fuyuanensis,GCF_042680445.1,assembly from type material,Levilactobacillus fuyuanensis,10668,self,99.02,,unknown
+10669,Levilactobacillus tangyuanensis,GCF_003946545.1,assembly from type material,Levilactobacillus tangyuanensis,10669,self,98.69,,unknown
+10669,Levilactobacillus tangyuanensis,GCF_042659365.1,assembly from type material,Levilactobacillus tangyuanensis,10669,self,98.69,,unknown
+10670,Levilactobacillus huananensis,GCF_003946145.1,assembly from type material,Levilactobacillus huananensis,10670,self,99.35,,unknown
+10671,Levilactobacillus lindianensis,GCF_003946095.1,assembly from type material,Levilactobacillus lindianensis,10671,self,99.29,,unknown
+10672,Loigolactobacillus zhaoyuanensis,GCF_003946385.1,assembly from type material,Loigolactobacillus zhaoyuanensis,10672,self,99.33,5.31,false
+10672,Loigolactobacillus zhaoyuanensis,GCF_042679905.1,assembly from type material,Loigolactobacillus zhaoyuanensis,10672,self,98.54,5.31,false
+10673,Loigolactobacillus jiayinensis,GCF_003946445.1,assembly from type material,Loigolactobacillus jiayinensis,10673,self,99,5.86,false
+10673,Loigolactobacillus jiayinensis,GCF_042659565.1,assembly from type material,Loigolactobacillus jiayinensis,10673,self,99,5.86,false
+10674,Lacticaseibacillus baoqingensis,GCF_003946165.1,assembly from type material,Lacticaseibacillus baoqingensis,10674,self,99.23,1.61,true
+10674,Lacticaseibacillus baoqingensis,GCF_042680485.1,assembly from type material,Lacticaseibacillus baoqingensis,10674,self,98.57,1.61,true
+10675,Lacticaseibacillus jixianensis,GCF_003946485.1,assembly from type material,Lacticaseibacillus jixianensis,10675,self,98.74,1.03,true
+10675,Lacticaseibacillus jixianensis,GCF_042679425.1,assembly from type material,Lacticaseibacillus jixianensis,10675,self,98.74,1.03,true
+10675,Lacticaseibacillus jixianensis,GCF_042680545.1,assembly from type material,Lacticaseibacillus jixianensis,10675,self,98.74,1.03,true
+10676,Companilactobacillus huachuanensis,GCF_005404815.1,assembly from type material,Companilactobacillus huachuanensis,10676,self,99.13,2.4,true
+10676,Companilactobacillus huachuanensis,GCF_042659165.1,assembly from type material,Companilactobacillus huachuanensis,10676,self,99.13,2.4,true
+10678,Lapidilactobacillus achengensis,GCF_003946655.1,assembly from type material,Lapidilactobacillus achengensis,10678,self,98.94,0.08,true
+10678,Lapidilactobacillus achengensis,GCF_042659605.1,assembly from type material,Lapidilactobacillus achengensis,10678,self,98.83,0.08,true
+10679,Levilactobacillus angrenensis,GCF_003946085.1,assembly from type material,Levilactobacillus angrenensis,10679,self,99.35,0.08,true
+10679,Levilactobacillus angrenensis,GCF_042659575.1,assembly from type material,Levilactobacillus angrenensis,10679,self,99.35,0.08,true
+10680,Loigolactobacillus binensis,GCF_005405165.1,assembly from type material,Loigolactobacillus binensis,10680,self,99.23,4.55,true
+10680,Loigolactobacillus binensis,GCF_042676505.1,assembly from type material,Loigolactobacillus binensis,10680,self,99.23,4.55,true
+10681,Lacticaseibacillus daqingensis,GCF_003946115.1,assembly from type material,Lacticaseibacillus daqingensis,10681,self,98.84,1.58,true
+10682,Lapidilactobacillus gannanensis,GCF_003946675.1,assembly from type material,Lapidilactobacillus gannanensis,10682,self,98.96,0.3,true
+10682,Lapidilactobacillus gannanensis,GCF_042680365.1,assembly from type material,Lapidilactobacillus gannanensis,10682,self,98.96,0.3,true
+10683,Lacticaseibacillus hegangensis,GCF_003946465.1,assembly from type material,Lacticaseibacillus hegangensis,10683,self,98.61,0.93,true
+10683,Lacticaseibacillus hegangensis,GCF_042680405.1,assembly from type material,Lacticaseibacillus hegangensis,10683,self,98.61,0.93,true
+10684,Lapidilactobacillus mulanensis,GCF_003946215.1,assembly from type material,Lapidilactobacillus mulanensis,10684,self,99.35,1.8,true
+10684,Lapidilactobacillus mulanensis,GCF_042680025.1,assembly from type material,Lapidilactobacillus mulanensis,10684,self,99.35,1.8,true
+10685,Lacticaseibacillus suibinensis,GCF_003946175.1,assembly from type material,Lacticaseibacillus suibinensis,10685,self,99.13,0.76,true
+10686,Lapidilactobacillus wuchangensis,GCF_003946645.1,assembly from type material,Lapidilactobacillus wuchangensis,10686,self,99.29,0.33,true
+10687,Lacticaseibacillus yichunensis,GCF_003946405.1,assembly from type material,Lacticaseibacillus yichunensis,10687,self,98,0.63,true
+10687,Lacticaseibacillus yichunensis,GCF_042680385.1,assembly from type material,Lacticaseibacillus yichunensis,10687,self,98.39,0.63,true
+10688,Levilactobacillus enshiensis,GCF_007115095.1,assembly from type material,Levilactobacillus enshiensis,10688,self,99.35,1.39,true
+10690,Paucilactobacillus kaifaensis,GCF_005405145.1,assembly from type material,Paucilactobacillus kaifaensis,10690,self,72.63,0.22,false
+10691,Lactiplantibacillus songbeiensis,GCF_005405125.1,assembly from type material,Lactiplantibacillus songbeiensis,10691,self,99.02,2.04,true
+10691,Lactiplantibacillus songbeiensis,GCF_042680305.1,assembly from type material,Lactiplantibacillus songbeiensis,10691,self,99.02,2.04,true
+10692,Lactiplantibacillus dongliensis,GCF_005405105.1,assembly from type material,Lactiplantibacillus dongliensis,10692,self,99.02,2.04,true
+10692,Lactiplantibacillus dongliensis,GCF_042659475.1,assembly from type material,Lactiplantibacillus dongliensis,10692,self,99.02,2.04,true
+10693,Lactiplantibacillus daowaiensis,GCF_005405085.1,assembly from type material,Lactiplantibacillus daowaiensis,10693,self,89.54,0.65,false
+10693,Lactiplantibacillus daowaiensis,GCF_042659405.1,assembly from type material,Lactiplantibacillus daowaiensis,10693,self,99.35,1.96,true
+10694,Lactiplantibacillus nangangensis,GCF_005405065.1,assembly from type material,Lactiplantibacillus nangangensis,10694,self,99.02,0.74,true
+10694,Lactiplantibacillus nangangensis,GCF_042658865.1,assembly from type material,Lactiplantibacillus nangangensis,10694,self,99.02,0.74,true
+10695,Lactiplantibacillus daoliensis,GCF_005405005.1,assembly from type material,Lactiplantibacillus daoliensis,10695,self,99.35,0.74,true
+10695,Lactiplantibacillus daoliensis,GCF_042659385.1,assembly from type material,Lactiplantibacillus daoliensis,10695,self,99.35,0.74,true
+10696,Lactiplantibacillus pingfangensis,GCF_005404945.1,assembly from type material,Lactiplantibacillus pingfangensis,10696,self,99.35,0.74,true
+10697,Companilactobacillus zhongbaensis,GCF_003946515.1,assembly from type material,Companilactobacillus zhongbaensis,10697,self,99.13,1.47,true
+10698,Companilactobacillus mishanensis,GCF_003946505.1,assembly from type material,Companilactobacillus mishanensis,10698,self,99.13,0.24,true
+10698,Companilactobacillus mishanensis,GCF_042680505.1,assembly from type material,Companilactobacillus mishanensis,10698,self,99.13,0.24,true
+10699,Companilactobacillus hulinensis,GCF_003946555.1,assembly from type material,Companilactobacillus hulinensis,10699,self,99.13,0.08,true
+10700,Companilactobacillus jidongensis,GCF_003946575.1,assembly from type material,Companilactobacillus jidongensis,10700,self,99.13,0.22,true
+10701,Companilactobacillus baiquanensis,GCF_003946605.1,assembly from type material,Companilactobacillus baiquanensis,10701,self,98.85,1.14,true
+10701,Companilactobacillus baiquanensis,GCF_042659265.1,assembly from type material,Companilactobacillus baiquanensis,10701,self,98.85,1.14,true
+10702,Companilactobacillus kedongensis,GCF_003946625.1,assembly from type material,Companilactobacillus kedongensis,10702,self,98.85,1.35,true
+10703,Companilactobacillus keshanensis,GCF_003946205.1,assembly from type material,Companilactobacillus keshanensis,10703,self,98.85,1.35,true
+10703,Companilactobacillus keshanensis,GCF_042680465.1,assembly from type material,Companilactobacillus keshanensis,10703,self,98.94,1.35,true
+10704,Lapidilactobacillus bayanensis,GCF_003946695.1,assembly from type material,Lapidilactobacillus bayanensis,10704,self,98.61,1.39,true
+10705,Agrilactobacillus yilanensis,GCF_003946725.1,assembly from type material,Agrilactobacillus yilanensis,10705,self,99.02,2.48,true
+10705,Agrilactobacillus yilanensis,GCF_042680425.1,assembly from type material,Agrilactobacillus yilanensis,10705,self,99.02,2.48,true
+10706,Apilactobacillus kunkeei,GCF_001281265.1,assembly from type material,Apilactobacillus kunkeei,10706,self,97.88,1.31,true
+10706,Apilactobacillus kunkeei,GCF_001433825.1,assembly from type material,Apilactobacillus kunkeei,10706,self,97.88,1.31,true
+10707,Bombilactobacillus mellifer,GCF_000970795.1,assembly from type material,Bombilactobacillus mellifer,10707,self,98.4,0.65,true
+10707,Bombilactobacillus mellifer,GCF_042663165.1,assembly from type material,Bombilactobacillus mellifer,10707,self,98.4,0.65,true
+10708,Lactiplantibacillus plantarum,GCA_000615325.1,assembly from type material,Lactiplantibacillus plantarum subsp. plantarum,10876,homotypic,78.4,1.31,false
+10708,Lactiplantibacillus plantarum,GCA_900452585.1,assembly from type material,Lactiplantibacillus plantarum subsp. plantarum,10876,homotypic,86.79,1.63,false
+10708,Lactiplantibacillus plantarum,GCF_000143745.1,assembly from type material,Lactiplantibacillus plantarum subsp. plantarum,10876,homotypic,99.02,1.39,true
+10708,Lactiplantibacillus plantarum,GCF_001434175.1,assembly from type material,Lactiplantibacillus plantarum subsp. plantarum,10876,homotypic,99.02,1.39,true
+10708,Lactiplantibacillus plantarum,GCF_007989145.1,assembly from type material,Lactiplantibacillus plantarum subsp. plantarum,10876,homotypic,99.02,1.39,true
+10708,Lactiplantibacillus plantarum,GCF_014131735.1,assembly from type material,Lactiplantibacillus plantarum,10708,self,99.02,1.39,true
+10708,Lactiplantibacillus plantarum,GCF_051712885.1,assembly from type material,Lactiplantibacillus plantarum,10708,self,99.02,1.57,true
+10709,Fructilactobacillus fructivorans,GCF_000185465.1,assembly from type material,Fructilactobacillus fructivorans,10709,self,95.84,0.93,true
+10709,Fructilactobacillus fructivorans,GCF_001434095.1,assembly from type material,Fructilactobacillus fructivorans,10709,self,97.3,0.27,true
+10709,Fructilactobacillus fructivorans,GCF_003368395.1,assembly from type material,Fructilactobacillus fructivorans,10709,self,97.3,0.27,true
+10711,Lacticaseibacillus casei,GCA_000615205.1,assembly from type material,Lacticaseibacillus casei,10711,self,74.35,1.28,false
+10711,Lacticaseibacillus casei,GCF_000829055.1,assembly from type material,Lacticaseibacillus casei,10711,self,86.97,1.55,false
+10712,Schleiferilactobacillus perolens,GCF_001435585.1,assembly from type material,Schleiferilactobacillus perolens,10712,self,98.06,1.72,true
+10713,Liquorilactobacillus mali,GCF_000260415.1,assembly from type material,Liquorilactobacillus mali,10713,self,96.95,1.28,true
+10713,Liquorilactobacillus mali,GCF_000276905.1,assembly from type material,Liquorilactobacillus mali,10713,self,88.46,0.75,false
+10713,Liquorilactobacillus mali,GCF_001436535.1,assembly from type material,Liquorilactobacillus mali,10713,self,98.37,1.28,true
+10714,Ligilactobacillus salivarius,GCF_001435955.1,assembly from type material,Ligilactobacillus salivarius,10714,self,97.98,0.85,true
+10714,Ligilactobacillus salivarius,GCF_029823545.1,assembly from type material,Ligilactobacillus salivarius,10714,self,97.98,0.85,true
+10714,Ligilactobacillus salivarius,GCF_053470905.1,assembly from type material,Ligilactobacillus salivarius,10714,self,97.98,0.85,true
+10714,Ligilactobacillus salivarius,GCF_965136025.1,assembly from type material,Ligilactobacillus salivarius,10714,self,97.98,0.85,true
+10716,Paucilactobacillus vaccinostercus,GCF_001436295.1,assembly from type material,Paucilactobacillus vaccinostercus,10716,self,99.35,0.41,true
+10717,Companilactobacillus ginsenosidimutans,GCF_001050475.1,assembly from type material,Companilactobacillus ginsenosidimutans,10717,self,98.47,,unknown
+10718,Companilactobacillus halodurans,GCF_009600985.1,assembly from type material,Companilactobacillus halodurans,10718,self,99.13,5.88,false
+10722,Lentilactobacillus raoultii,GCF_042678925.1,assembly from type material,Lentilactobacillus raoultii,10722,self,99.35,0.54,true
+10722,Lentilactobacillus raoultii,GCF_900411375.1,assembly from type material,Lentilactobacillus raoultii,10722,self,98.69,0.33,true
+10723,Levilactobacillus acidifarinae,GCF_001434835.1,assembly from type material,Levilactobacillus acidifarinae,10723,self,99.35,0.65,true
+10723,Levilactobacillus acidifarinae,GCF_007991975.1,assembly from type material,Levilactobacillus acidifarinae,10723,self,99.35,0.65,true
+10723,Levilactobacillus acidifarinae,GCF_042433195.1,assembly from type material,Levilactobacillus acidifarinae,10723,self,99.35,0.65,true
+10723,Levilactobacillus acidifarinae,GCF_055379735.1,assembly from type material,Levilactobacillus acidifarinae,10723,self,99.35,0.65,true
+10724,Ligilactobacillus acidipiscis,GCF_001435755.1,assembly from type material,Ligilactobacillus acidipiscis,10724,self,97.98,0.98,true
+10724,Ligilactobacillus acidipiscis,GCF_042682085.1,assembly from type material,Ligilactobacillus acidipiscis,10724,self,97.84,0.22,true
+10725,Ligilactobacillus agilis,GCF_001436215.1,assembly from type material,Ligilactobacillus agilis,10725,self,98.35,0.98,true
+10726,Companilactobacillus alimentarius,GCF_001434745.1,assembly from type material,Companilactobacillus alimentarius,10726,self,98.9,1.31,true
+10726,Companilactobacillus alimentarius,GCF_002849895.1,assembly from type material,Companilactobacillus alimentarius,10726,self,98.9,1.31,true
+10726,Companilactobacillus alimentarius,GCF_007991795.1,assembly from type material,Companilactobacillus alimentarius,10726,self,98.9,1.31,true
+10727,Amylolactobacillus amylophilus,GCF_001311665.1,assembly from type material,Amylolactobacillus amylophilus,10727,self,51.53,1.61,false
+10727,Amylolactobacillus amylophilus,GCF_001436185.1,assembly from type material,Amylolactobacillus amylophilus,10727,self,98.04,1.39,true
+10727,Amylolactobacillus amylophilus,GCF_001936335.1,assembly from type material,Amylolactobacillus amylophilus,10727,self,98.04,5.09,false
+10727,Amylolactobacillus amylophilus,GCF_006540265.1,assembly from type material,Amylolactobacillus amylophilus,10727,self,98.04,1.39,true
+10728,Amylolactobacillus amylotrophicus,GCF_001434555.1,assembly from type material,Amylolactobacillus amylotrophicus,10728,self,98.04,1.39,true
+10729,Ligilactobacillus animalis,GCF_000183825.1,assembly from type material,Ligilactobacillus animalis,10729,self,95.59,,unknown
+10729,Ligilactobacillus animalis,GCF_001434535.1,assembly from type material,Ligilactobacillus animalis,10729,self,98.99,,unknown
+10730,Limosilactobacillus antri,GCF_000160835.1,assembly from type material,Limosilactobacillus antri,10730,self,99.35,0.08,true
+10730,Limosilactobacillus antri,GCF_001435475.1,assembly from type material,Limosilactobacillus antri,10730,self,99.35,0.08,true
+10731,Ligilactobacillus apodemi,GCF_000615885.1,assembly from type material,Ligilactobacillus apodemi,10731,self,83.73,0.33,false
+10731,Ligilactobacillus apodemi,GCF_001434405.1,assembly from type material,Ligilactobacillus apodemi,10731,self,99.14,0.33,true
+10732,Liquorilactobacillus aquaticus,GCF_001436755.1,assembly from type material,Liquorilactobacillus aquaticus,10732,self,98.8,0.33,true
+10733,Ligilactobacillus aviarius,GCF_001436315.1,assembly from type material,Ligilactobacillus aviarius subsp. aviarius,10733,autonym_fold,99.24,1.53,true
+10733,Ligilactobacillus aviarius,GCF_007989665.1,assembly from type material,Ligilactobacillus aviarius,10733,self,99.24,1.53,true
+10733,Ligilactobacillus aviarius,GCF_039521485.1,assembly from type material,Ligilactobacillus aviarius,10733,self,99.24,1.53,true
+10734,Ligilactobacillus araffinosus,GCF_001435375.1,assembly from type material,Ligilactobacillus araffinosus,10734,self,98.91,0.54,true
+10735,Loigolactobacillus bifermentans,GCF_001434575.1,assembly from type material,Loigolactobacillus bifermentans,10735,self,99.35,3.81,true
+10736,Companilactobacillus bobalius,GCF_001434855.1,assembly from type material,Companilactobacillus bobalius,10736,self,98.8,2.65,true
+10736,Companilactobacillus bobalius,GCF_002179915.1,assembly from type material,Companilactobacillus bobalius,10736,self,98.8,2.76,true
+10736,Companilactobacillus bobalius,GCF_009764355.1,assembly from type material,Companilactobacillus bobalius,10736,self,94.63,9.67,false
+10737,Liquorilactobacillus cacaonum,GCF_001436735.1,assembly from type material,Liquorilactobacillus cacaonum,10737,self,98.69,,unknown
+10738,Lacticaseibacillus camelliae,GCF_001311195.1,assembly from type material,Lacticaseibacillus camelliae,10738,self,54.44,0.33,false
+10738,Lacticaseibacillus camelliae,GCF_001436615.1,assembly from type material,Lacticaseibacillus camelliae,10738,self,98.79,1.17,true
+10739,Liquorilactobacillus capillatus,GCF_001434915.1,assembly from type material,Liquorilactobacillus capillatus,10739,self,99.02,1.2,true
+10741,Limosilactobacillus fermentum,GCF_000159215.1,assembly from type material,Limosilactobacillus fermentum,10741,self,96.53,0.92,true
+10741,Limosilactobacillus fermentum,GCF_005341425.1,assembly from type material,Limosilactobacillus fermentum,10741,self,96.47,1.03,true
+10741,Limosilactobacillus fermentum,GCF_013394085.1,assembly from type material,Limosilactobacillus fermentum,10741,self,96.47,1.03,true
+10741,Limosilactobacillus fermentum,GCF_029823225.1,assembly from type material,Limosilactobacillus fermentum,10741,self,96.47,0.92,true
+10741,Limosilactobacillus fermentum,GCF_053471145.1,assembly from type material,Limosilactobacillus fermentum,10741,self,96.47,0.92,true
+10742,Ligilactobacillus ceti,GCF_000423245.1,assembly from type material,Ligilactobacillus ceti,10742,self,97.71,1.09,true
+10742,Ligilactobacillus ceti,GCF_001438785.1,assembly from type material,Ligilactobacillus ceti,10742,self,97.71,1.09,true
+10743,Limosilactobacillus coleohominis,GCA_001435055.1,assembly from type material,Limosilactobacillus coleohominis,10743,self,,,unknown
+10744,Secundilactobacillus collinoides,GCF_001312845.1,assembly from type material,Secundilactobacillus collinoides,10744,self,51.98,1.42,false
+10744,Secundilactobacillus collinoides,GCF_001435975.1,assembly from type material,Secundilactobacillus collinoides,10744,self,97.93,1.31,true
+10745,Lapidilactobacillus concavus,GCF_001435835.1,assembly from type material,Lapidilactobacillus concavus,10745,self,99.17,0.16,true
+10745,Lapidilactobacillus concavus,GCF_007989025.1,assembly from type material,Lapidilactobacillus concavus,10745,self,99.17,0.16,true
+10747,Companilactobacillus crustorum,GCF_001434585.1,assembly from type material,Companilactobacillus crustorum,10747,self,98.8,1.74,true
+10747,Companilactobacillus crustorum,GCF_001438825.1,assembly from type material,Companilactobacillus crustorum,10747,self,99.13,1.74,true
+10747,Companilactobacillus crustorum,GCF_007992035.1,assembly from type material,Companilactobacillus crustorum,10747,self,99.13,1.74,true
+10747,Companilactobacillus crustorum,GCF_965211585.1,assembly from type material,Companilactobacillus crustorum,10747,self,98.69,1.74,true
+10748,Latilactobacillus curvatus,GCA_001311645.1,assembly from type material,Latilactobacillus curvatus,10748,self,45.5,2.81,false
+10748,Latilactobacillus curvatus,GCF_001435495.1,assembly from type material,Latilactobacillus curvatus,10748,self,97.28,1.73,true
+10748,Latilactobacillus curvatus,GCF_004101845.1,assembly from type material,Latilactobacillus curvatus,10748,self,98.69,0.74,true
+10748,Latilactobacillus curvatus,GCF_006540285.1,assembly from type material,Latilactobacillus curvatus,10748,self,98.69,0.08,true
+10749,Lapidilactobacillus dextrinicus,GCF_001436095.1,assembly from type material,Lapidilactobacillus dextrinicus,10749,self,98.58,1.52,true
+10750,Lentilactobacillus diolivorans,GCF_001434255.1,assembly from type material,Lentilactobacillus diolivorans,10750,self,99.02,0.11,true
+10750,Lentilactobacillus diolivorans,GCF_007992335.1,assembly from type material,Lentilactobacillus diolivorans,10750,self,99.02,0.11,true
+10751,Ligilactobacillus equi,GCF_000615765.1,assembly from type material,Ligilactobacillus equi,10751,self,79.41,2.17,false
+10751,Ligilactobacillus equi,GCF_001435735.1,assembly from type material,Ligilactobacillus equi,10751,self,99,1.63,true
+10752,Limosilactobacillus equigenerosi,GCF_001311375.1,assembly from type material,Limosilactobacillus equigenerosi,10752,self,59.57,0.33,false
+10752,Limosilactobacillus equigenerosi,GCF_001435245.1,assembly from type material,Limosilactobacillus equigenerosi,10752,self,97.95,0.41,true
+10752,Limosilactobacillus equigenerosi,GCF_001570685.1,assembly from type material,Limosilactobacillus equigenerosi,10752,self,97.95,0.41,true
+10753,Lactiplantibacillus fabifermentans,GCF_000498955.2,assembly from type material,Lactiplantibacillus fabifermentans,10753,self,99.02,1.09,true
+10754,Companilactobacillus farciminis,GCF_000184535.1,assembly from type material,Companilactobacillus farciminis,10754,self,94.51,2.71,true
+10754,Companilactobacillus farciminis,GCF_001434775.1,assembly from type material,Companilactobacillus farciminis,10754,self,99.13,2.61,true
+10754,Companilactobacillus farciminis,GCF_002706745.1,assembly from type material,Companilactobacillus farciminis,10754,self,99.13,3.27,true
+10754,Companilactobacillus farciminis,GCF_004354695.1,assembly from type material,Companilactobacillus farciminis,10754,self,99.13,2.61,true
+10755,Lentilactobacillus farraginis,GCF_000583655.1,assembly from type material,Lentilactobacillus farraginis,10755,self,76.55,0.33,false
+10755,Lentilactobacillus farraginis,GCF_001435875.1,assembly from type material,Lentilactobacillus farraginis,10755,self,99.35,0.33,true
+10756,Lentilactobacillus parabuchneri,GCF_001435315.1,assembly from type material,Lentilactobacillus parabuchneri,10756,self,98.96,0.65,true
+10756,Lentilactobacillus parabuchneri,GCF_001591885.1,assembly from type material,Lentilactobacillus parabuchneri,10756,self,98.96,0.65,true
+10756,Lentilactobacillus parabuchneri,GCF_029823065.1,assembly from type material,Lentilactobacillus parabuchneri,10756,self,98.96,0.65,true
+10758,Fructilactobacillus florum,GCF_001311215.1,assembly from type material,Fructilactobacillus florum,10758,self,52.56,1.18,false
+10758,Fructilactobacillus florum,GCF_001436645.1,assembly from type material,Fructilactobacillus florum,10758,self,97.91,0.16,true
+10759,Limosilactobacillus frumenti,GCF_001436045.1,assembly from type material,Limosilactobacillus frumenti,10759,self,99.25,,unknown
+10760,Latilactobacillus fuchuensis,GCA_000615805.1,assembly from type material,Latilactobacillus fuchuensis,10760,self,87.4,1.96,false
+10760,Latilactobacillus fuchuensis,GCF_001435065.1,assembly from type material,Latilactobacillus fuchuensis,10760,self,97.72,1.96,true
+10761,Limosilactobacillus gastricus,GCF_001434365.1,assembly from type material,Limosilactobacillus gastricus,10761,self,97.32,0.63,true
+10762,Liquorilactobacillus ghanensis,GCF_001435235.1,assembly from type material,Liquorilactobacillus ghanensis,10762,self,99.02,3.05,true
+10763,Latilactobacillus graminis,GCF_001436415.1,assembly from type material,Latilactobacillus graminis,10763,self,97.71,0.08,true
+10764,Levilactobacillus hammesii,GCF_001434395.1,assembly from type material,Levilactobacillus hammesii,10764,self,99.02,0.11,true
+10765,Schleiferilactobacillus harbinensis,GCF_000425885.1,assembly from type material,Schleiferilactobacillus harbinensis,10765,self,97.87,2.26,true
+10765,Schleiferilactobacillus harbinensis,GCF_001436325.1,assembly from type material,Schleiferilactobacillus harbinensis,10765,self,97.87,2.26,true
+10766,Ligilactobacillus hayakitensis,GCF_000615845.1,assembly from type material,Ligilactobacillus hayakitensis,10766,self,89.78,0.65,false
+10766,Ligilactobacillus hayakitensis,GCF_001434455.1,assembly from type material,Ligilactobacillus hayakitensis,10766,self,97.06,,unknown
+10767,Lentilactobacillus hilgardii,GCF_000159315.1,assembly from type material,Lentilactobacillus hilgardii,10767,self,98.69,0.44,true
+10767,Lentilactobacillus hilgardii,GCF_001434655.1,assembly from type material,Lentilactobacillus hilgardii,10767,self,99.35,0.44,true
+10767,Lentilactobacillus hilgardii,GCF_004354795.1,assembly from type material,Lentilactobacillus hilgardii,10767,self,99.35,0.44,true
+10768,Liquorilactobacillus hordei,GCF_001434845.1,assembly from type material,Liquorilactobacillus hordei,10768,self,98.37,0.08,true
+10768,Liquorilactobacillus hordei,GCF_019443985.1,assembly from type material,Liquorilactobacillus hordei,10768,self,98.04,0.08,true
+10769,Limosilactobacillus ingluviei,GCF_001435775.1,assembly from type material,Limosilactobacillus ingluviei,10769,self,98.15,0.38,true
+10770,Lentilactobacillus kefiri,GCA_001311745.1,assembly from type material,Lentilactobacillus kefiri,10770,self,43.35,0.22,false
+10770,Lentilactobacillus kefiri,GCF_001436175.1,assembly from type material,Lentilactobacillus kefiri,10770,self,78.1,,false
+10770,Lentilactobacillus kefiri,GCF_007989105.1,assembly from type material,Lentilactobacillus kefiri,10770,self,98.37,,unknown
+10770,Lentilactobacillus kefiri,GCF_039535765.1,assembly from type material,Lentilactobacillus kefiri,10770,self,98.37,,unknown
+10771,Secundilactobacillus kimchicus,GCF_001313205.1,assembly from type material,Secundilactobacillus kimchicus,10771,self,36.37,0.84,false
+10771,Secundilactobacillus kimchicus,GCF_001433995.1,assembly from type material,Secundilactobacillus kimchicus,10771,self,98.8,0.41,true
+10772,Companilactobacillus kimchii,GCF_001311095.1,assembly from type material,Companilactobacillus kimchii,10772,self,88.32,3.46,false
+10772,Companilactobacillus kimchii,GCF_001435445.1,assembly from type material,Companilactobacillus kimchii,10772,self,98.8,3.46,true
+10772,Companilactobacillus kimchii,GCF_002191155.1,assembly from type material,Companilactobacillus kimchii,10772,self,98.8,3.46,true
+10772,Companilactobacillus kimchii,GCF_009764365.1,assembly from type material,Companilactobacillus kimchii,10772,self,98.8,20.78,false
+10773,Lentilactobacillus kisonensis,GCF_001311425.1,assembly from type material,Lentilactobacillus kisonensis,10773,self,52.23,0.98,false
+10773,Lentilactobacillus kisonensis,GCF_001434135.1,assembly from type material,Lentilactobacillus kisonensis,10773,self,99.35,,unknown
+10774,Levilactobacillus koreensis,GCF_001435525.1,assembly from type material,Levilactobacillus koreensis,10774,self,99.35,0.74,true
+10775,Fructilactobacillus lindneri,GCA_001311115.1,assembly from type material,Fructilactobacillus lindneri,10775,self,80.64,,false
+10775,Fructilactobacillus lindneri,GCF_001438685.1,assembly from type material,Fructilactobacillus lindneri,10775,self,97.58,0.82,true
+10775,Fructilactobacillus lindneri,GCF_002907375.1,assembly from type material,Fructilactobacillus lindneri,10775,self,97.91,0.82,true
+10775,Fructilactobacillus lindneri,GCF_900167245.1,assembly from type material,Fructilactobacillus lindneri,10775,self,97.69,0.82,true
+10776,Lacticaseibacillus manihotivorans,GCF_001311155.1,assembly from type material,Lacticaseibacillus manihotivorans,10776,self,38.88,1.31,false
+10776,Lacticaseibacillus manihotivorans,GCF_001435035.1,assembly from type material,Lacticaseibacillus manihotivorans,10776,self,99.23,0.76,true
+10777,Companilactobacillus mindensis,GCF_001434275.1,assembly from type material,Companilactobacillus mindensis,10777,self,99.13,2.81,true
+10777,Companilactobacillus mindensis,GCF_007992055.1,assembly from type material,Companilactobacillus mindensis,10777,self,99.11,2.81,true
+10778,Limosilactobacillus mucosae,GCF_001436025.1,assembly from type material,Limosilactobacillus mucosae,10778,self,99.02,,unknown
+10778,Limosilactobacillus mucosae,GCF_043386705.1,assembly from type material,Limosilactobacillus mucosae,10778,self,99.02,,unknown
+10778,Limosilactobacillus mucosae,GCF_965136895.1,assembly from type material,Limosilactobacillus mucosae,10778,self,99.02,,unknown
+10779,Ligilactobacillus murinus,GCF_001436015.1,assembly from type material,Ligilactobacillus murinus,10779,self,99.05,0.33,true
+10779,Ligilactobacillus murinus,GCF_001591685.1,assembly from type material,Ligilactobacillus murinus,10779,self,99.05,0.33,true
+10779,Ligilactobacillus murinus,GCF_039534855.1,assembly from type material,Ligilactobacillus murinus,10779,self,99.05,0.33,true
+10780,Liquorilactobacillus nagelii,GCF_001434225.1,assembly from type material,Liquorilactobacillus nagelii,10780,self,99.35,2.07,true
+10780,Liquorilactobacillus nagelii,GCF_019444005.1,assembly from type material,Liquorilactobacillus nagelii,10780,self,99.35,2.07,true
+10781,Levilactobacillus namurensis,GCF_001434785.1,assembly from type material,Levilactobacillus namurensis,10781,self,100,,unknown
+10781,Levilactobacillus namurensis,GCF_007992015.1,assembly from type material,Levilactobacillus namurensis,10781,self,100,,unknown
+10781,Levilactobacillus namurensis,GCF_042678765.1,assembly from type material,Levilactobacillus namurensis,10781,self,100,,unknown
+10782,Companilactobacillus nantensis,GCF_001435815.1,assembly from type material,Companilactobacillus nantensis,10782,self,99.13,2.07,true
+10782,Companilactobacillus nantensis,GCF_007991935.1,assembly from type material,Companilactobacillus nantensis,10782,self,99.13,2.07,true
+10783,Companilactobacillus nodensis,GCF_000615905.1,assembly from type material,Companilactobacillus nodensis,10783,self,90.83,0.98,true
+10783,Companilactobacillus nodensis,GCF_001435555.1,assembly from type material,Companilactobacillus nodensis,10783,self,99.13,,unknown
+10783,Companilactobacillus nodensis,GCF_001592065.1,assembly from type material,Companilactobacillus nodensis,10783,self,99.13,,unknown
+10784,Secundilactobacillus odoratitofui,GCF_001313185.1,assembly from type material,Secundilactobacillus odoratitofui,10784,self,48.09,1.11,false
+10784,Secundilactobacillus odoratitofui,GCF_001434895.1,assembly from type material,Secundilactobacillus odoratitofui,10784,self,98.47,0.41,true
+10785,Liquorilactobacillus oeni,GCF_001436275.1,assembly from type material,Liquorilactobacillus oeni,10785,self,99.35,0.65,true
+10786,Paucilactobacillus oligofermentans,GCF_001434315.1,assembly from type material,Paucilactobacillus oligofermentans,10786,self,99.35,0.11,true
+10787,Limosilactobacillus oris,GCF_001434465.1,assembly from type material,Limosilactobacillus oris,10787,self,99.35,0.08,true
+10788,Lentilactobacillus otakiensis,GCA_001311395.1,assembly from type material,Lentilactobacillus otakiensis,10788,self,55.9,,false
+10788,Lentilactobacillus otakiensis,GCF_000415925.1,assembly from type material,Lentilactobacillus otakiensis,10788,self,97.9,,unknown
+10788,Lentilactobacillus otakiensis,GCF_001434145.1,assembly from type material,Lentilactobacillus otakiensis,10788,self,98.2,,unknown
+10789,Apilactobacillus ozensis,GCF_001311485.1,assembly from type material,Apilactobacillus ozensis,10789,self,41.88,3.24,false
+10789,Apilactobacillus ozensis,GCF_001435995.1,assembly from type material,Apilactobacillus ozensis,10789,self,97.33,0.98,true
+10790,Limosilactobacillus panis,GCF_001027985.1,assembly from type material,Limosilactobacillus panis,10790,self,99.13,1.17,true
+10790,Limosilactobacillus panis,GCF_001435935.1,assembly from type material,Limosilactobacillus panis,10790,self,99.13,0.74,true
+10791,Lacticaseibacillus pantheris,GCF_001311175.1,assembly from type material,Lacticaseibacillus pantheris,10791,self,55.78,0.11,false
+10791,Lacticaseibacillus pantheris,GCF_001435155.1,assembly from type material,Lacticaseibacillus pantheris,10791,self,98.68,1.17,true
+10791,Lacticaseibacillus pantheris,GCF_001591865.1,assembly from type material,Lacticaseibacillus pantheris,10791,self,98.68,1.17,true
+10792,Levilactobacillus parabrevis,GCF_000383435.1,assembly from type material,Levilactobacillus parabrevis,10792,self,99.02,,unknown
+10792,Levilactobacillus parabrevis,GCF_001434055.1,assembly from type material,Levilactobacillus parabrevis,10792,self,99.35,,unknown
+10792,Levilactobacillus parabrevis,GCF_001437515.1,assembly from type material,Levilactobacillus parabrevis,10792,self,99.35,,unknown
+10794,Secundilactobacillus paracollinoides,GCF_001311135.1,assembly from type material,Secundilactobacillus paracollinoides,10794,self,64.92,1.53,false
+10794,Secundilactobacillus paracollinoides,GCF_001435115.1,assembly from type material,Secundilactobacillus paracollinoides,10794,self,98.39,0.98,true
+10795,Lentilactobacillus parafarraginis,GCF_001311355.1,assembly from type material,Lentilactobacillus parafarraginis,10795,self,72.28,0.22,false
+10795,Lentilactobacillus parafarraginis,GCF_001435895.1,assembly from type material,Lentilactobacillus parafarraginis,10795,self,98.96,0.22,true
+10796,Lentilactobacillus parakefiri,GCF_002157585.1,assembly from type material,Lentilactobacillus parakefiri,10796,self,98.37,,unknown
+10796,Lentilactobacillus parakefiri,GCF_004354625.1,assembly from type material,Lentilactobacillus parakefiri,10796,self,98.37,,unknown
+10796,Lentilactobacillus parakefiri,GCF_039535645.1,assembly from type material,Lentilactobacillus parakefiri,10796,self,98.37,,unknown
+10797,Companilactobacillus paralimentarius,GCF_000615725.1,assembly from type material,Companilactobacillus paralimentarius,10797,self,87.54,1.56,false
+10797,Companilactobacillus paralimentarius,GCF_001434985.1,assembly from type material,Companilactobacillus paralimentarius,10797,self,99.13,2.21,true
+10797,Companilactobacillus paralimentarius,GCF_009764345.1,assembly from type material,Companilactobacillus paralimentarius,10797,self,99.13,1.56,true
+10798,Lactiplantibacillus paraplantarum,GCF_001435655.1,assembly from type material,Lactiplantibacillus paraplantarum,10798,self,99.35,1.93,true
+10798,Lactiplantibacillus paraplantarum,GCF_003641145.1,assembly from type material,Lactiplantibacillus paraplantarum,10798,self,99.35,1.72,true
+10798,Lactiplantibacillus paraplantarum,GCF_007991915.1,assembly from type material,Lactiplantibacillus paraplantarum,10798,self,99.35,1.93,true
+10799,Levilactobacillus paucivorans,GCF_001437125.1,assembly from type material,Levilactobacillus paucivorans,10799,self,99.13,,unknown
+10800,Lactiplantibacillus pentosus,GCF_001433755.1,assembly from type material,Lactiplantibacillus pentosus,10800,self,97.39,1.88,true
+10800,Lactiplantibacillus pentosus,GCF_003641185.1,assembly from type material,Lactiplantibacillus pentosus,10800,self,99.35,1.88,true
+10800,Lactiplantibacillus pentosus,GCF_004354685.1,assembly from type material,Lactiplantibacillus pentosus,10800,self,99.35,1.88,true
+10800,Lactiplantibacillus pentosus,GCF_007991835.1,assembly from type material,Lactiplantibacillus pentosus,10800,self,99.35,1.88,true
+10801,Ligilactobacillus pobuzihii,GCF_000349725.1,assembly from type material,Ligilactobacillus pobuzihii,10801,self,97.71,1.09,true
+10801,Ligilactobacillus pobuzihii,GCF_001433815.1,assembly from type material,Ligilactobacillus pobuzihii,10801,self,97.71,0.87,true
+10801,Ligilactobacillus pobuzihii,GCF_001438865.1,assembly from type material,Ligilactobacillus pobuzihii,10801,self,98.37,0.87,true
+10801,Ligilactobacillus pobuzihii,GCF_007991295.1,assembly from type material,Ligilactobacillus pobuzihii,10801,self,98.37,0.87,true
+10802,Limosilactobacillus pontis,GCF_001435345.1,assembly from type material,Limosilactobacillus pontis,10802,self,98.53,,unknown
+10804,Loigolactobacillus rennini,GCF_001436505.1,assembly from type material,Loigolactobacillus rennini,10804,self,99.23,3.21,true
+10806,Furfurilactobacillus rossiae,GCF_000428925.1,assembly from type material,Furfurilactobacillus rossiae,10806,self,98,1.96,true
+10806,Furfurilactobacillus rossiae,GCF_001435135.1,assembly from type material,Furfurilactobacillus rossiae,10806,self,98,1.96,true
+10807,Ligilactobacillus ruminis,GCF_001008755.1,assembly from type material,Ligilactobacillus ruminis,10807,self,93.84,1.4,true
+10807,Ligilactobacillus ruminis,GCF_001436475.1,assembly from type material,Ligilactobacillus ruminis,10807,self,94.05,1.4,true
+10807,Ligilactobacillus ruminis,GCF_001591905.1,assembly from type material,Ligilactobacillus ruminis,10807,self,94.8,1.4,true
+10807,Ligilactobacillus ruminis,GCF_900113455.1,assembly from type material,Ligilactobacillus ruminis,10807,self,94.75,2.1,true
+10808,Ligilactobacillus saerimneri,GCF_000423265.1,assembly from type material,Ligilactobacillus saerimneri,10808,self,98.69,,unknown
+10808,Ligilactobacillus saerimneri,GCF_001435165.1,assembly from type material,Ligilactobacillus saerimneri,10808,self,98.6,,unknown
+10809,Fructilactobacillus sanfranciscensis,GCF_001436035.1,assembly from type material,Fructilactobacillus sanfranciscensis,10809,self,98.28,1.59,true
+10809,Fructilactobacillus sanfranciscensis,GCF_002907365.1,assembly from type material,Fructilactobacillus sanfranciscensis,10809,self,98.28,0.81,true
+10809,Fructilactobacillus sanfranciscensis,GCF_003369815.1,assembly from type material,Fructilactobacillus sanfranciscensis,10809,self,98.28,1.2,true
+10809,Fructilactobacillus sanfranciscensis,GCF_039535745.1,assembly from type material,Fructilactobacillus sanfranciscensis,10809,self,98.15,0.54,true
+10810,Liquorilactobacillus satsumensis,GCA_001312045.1,assembly from type material,Liquorilactobacillus satsumensis,10810,self,56.38,1.31,false
+10810,Liquorilactobacillus satsumensis,GCF_001435195.1,assembly from type material,Liquorilactobacillus satsumensis,10810,self,99.35,0.87,true
+10811,Limosilactobacillus secaliphilus,GCF_001437055.1,assembly from type material,Limosilactobacillus secaliphilus,10811,self,97.62,0.65,true
+10812,Levilactobacillus senmaizukei,GCF_001436675.1,assembly from type material,Levilactobacillus senmaizukei,10812,self,98.37,,unknown
+10812,Levilactobacillus senmaizukei,GCF_001592085.1,assembly from type material,Levilactobacillus senmaizukei,10812,self,98.37,,unknown
+10813,Lacticaseibacillus sharpeae,GCF_001311055.1,assembly from type material,Lacticaseibacillus sharpeae,10813,self,70.76,0.3,false
+10813,Lacticaseibacillus sharpeae,GCF_001436225.1,assembly from type material,Lacticaseibacillus sharpeae,10813,self,97.96,0.74,true
+10814,Furfurilactobacillus siliginis,GCF_001437435.1,assembly from type material,Furfurilactobacillus siliginis,10814,self,98.91,0.74,true
+10814,Furfurilactobacillus siliginis,GCF_007989765.1,assembly from type material,Furfurilactobacillus siliginis,10814,self,98.91,0.74,true
+10815,Secundilactobacillus similis,GCF_001311075.1,assembly from type material,Secundilactobacillus similis,10815,self,67.1,0.82,false
+10815,Secundilactobacillus similis,GCF_001436595.1,assembly from type material,Secundilactobacillus similis,10815,self,99.13,0.95,true
+10815,Secundilactobacillus similis,GCF_039538585.1,assembly from type material,Secundilactobacillus similis,10815,self,99.13,0.95,true
+10816,Levilactobacillus spicheri,GCF_001435095.1,assembly from type material,Levilactobacillus spicheri,10816,self,99.35,,unknown
+10816,Levilactobacillus spicheri,GCF_007991955.1,assembly from type material,Levilactobacillus spicheri,10816,self,99.35,,unknown
+10817,Liquorilactobacillus sucicola,GCF_000612445.1,assembly from type material,Liquorilactobacillus sucicola,10817,self,85.85,,false
+10817,Liquorilactobacillus sucicola,GCF_001436705.1,assembly from type material,Liquorilactobacillus sucicola,10817,self,99.02,,unknown
+10818,Paucilactobacillus suebicus,GCF_000260395.1,assembly from type material,Paucilactobacillus suebicus,10818,self,98.47,,unknown
+10818,Paucilactobacillus suebicus,GCF_001434475.1,assembly from type material,Paucilactobacillus suebicus,10818,self,98.69,,unknown
+10819,Lentilactobacillus sunkii,GCF_001435575.1,assembly from type material,Lentilactobacillus sunkii,10819,self,99.02,0.65,true
+10820,Lacticaseibacillus thailandensis,GCF_001312865.1,assembly from type material,Lacticaseibacillus thailandensis,10820,self,58.68,2.18,false
+10820,Lacticaseibacillus thailandensis,GCF_001436135.1,assembly from type material,Lacticaseibacillus thailandensis,10820,self,98.9,0.98,true
+10821,Companilactobacillus tucceti,GCF_001434665.1,assembly from type material,Companilactobacillus tucceti,10821,self,98.29,1.35,true
+10823,Liquorilactobacillus uvarum,GCF_001434935.1,assembly from type material,Liquorilactobacillus uvarum,10823,self,99.35,1.63,true
+10824,Limosilactobacillus vaginalis,GCF_000159435.1,assembly from type material,Limosilactobacillus vaginalis,10824,self,99.35,1.76,true
+10824,Limosilactobacillus vaginalis,GCF_001435915.1,assembly from type material,Limosilactobacillus vaginalis,10824,self,99.35,0.65,true
+10825,Companilactobacillus versmoldensis,GCF_000260455.1,assembly from type material,Companilactobacillus versmoldensis,10825,self,98.26,1.33,true
+10825,Companilactobacillus versmoldensis,GCF_001434295.1,assembly from type material,Companilactobacillus versmoldensis,10825,self,99.13,0.89,true
+10826,Liquorilactobacillus vini,GCF_000255495.1,assembly from type material,Liquorilactobacillus vini,10826,self,96.32,0.31,true
+10826,Liquorilactobacillus vini,GCF_001435395.1,assembly from type material,Liquorilactobacillus vini,10826,self,96.62,0.22,true
+10827,Levilactobacillus zymae,GCF_001434115.1,assembly from type material,Levilactobacillus zymae,10827,self,99.35,0.65,true
+10827,Levilactobacillus zymae,GCF_007991995.1,assembly from type material,Levilactobacillus zymae,10827,self,99.35,0.65,true
+10827,Levilactobacillus zymae,GCF_963243745.1,assembly from type material,Levilactobacillus zymae,10827,self,99.35,0.65,true
+10828,Companilactobacillus futsaii,GCF_001435505.1,assembly from type material,Companilactobacillus futsaii,10828,self,98.47,2.07,true
+10829,Lacticaseibacillus saniviri,GCF_001311785.1,assembly from type material,Lacticaseibacillus saniviri,10829,self,59.29,1.2,false
+10829,Lacticaseibacillus saniviri,GCF_001437465.1,assembly from type material,Lacticaseibacillus saniviri,10829,self,99.02,0.54,true
+10830,Lentilactobacillus senioris,GCF_001312065.1,assembly from type material,Lentilactobacillus senioris,10830,self,58.93,1.87,false
+10830,Lentilactobacillus senioris,GCF_001436555.1,assembly from type material,Lentilactobacillus senioris,10830,self,99.35,1.06,true
+10831,Lacticaseibacillus nasuensis,GCF_001311255.1,assembly from type material,Lacticaseibacillus nasuensis,10831,self,48.6,0.63,false
+10831,Lacticaseibacillus nasuensis,GCF_001434705.1,assembly from type material,Lacticaseibacillus nasuensis,10831,self,99.23,0.95,true
+10832,Lactiplantibacillus xiangfangensis,GCF_001438845.1,assembly from type material,Lactiplantibacillus xiangfangensis,10832,self,99.02,1.72,true
+10833,Lacticaseibacillus brantae,GCF_001436115.1,assembly from type material,Lacticaseibacillus brantae,10833,self,99.16,,unknown
+10834,Companilactobacillus kimchiensis,GCF_001438805.1,assembly from type material,Companilactobacillus kimchiensis,10834,self,99.13,2.94,true
+10835,Loigolactobacillus backii,GCF_003946275.1,assembly from type material,Loigolactobacillus backii,10835,self,99.33,3.92,true
+10836,Lacticaseibacillus porcinae,GCF_003946305.1,assembly from type material,Lacticaseibacillus porcinae,10836,self,99.23,0.84,true
+10837,Schleiferilactobacillus shenzhenensis,GCF_000469325.1,assembly from type material,Schleiferilactobacillus shenzhenensis,10837,self,98.17,1.82,true
+10838,Paucilactobacillus hokkaidonensis,GCF_000829395.1,assembly from type material,Paucilactobacillus hokkaidonensis,10838,self,99.29,1.63,true
+10838,Paucilactobacillus hokkaidonensis,GCF_001311505.1,assembly from type material,Paucilactobacillus hokkaidonensis,10838,self,48.44,0.33,false
+10838,Paucilactobacillus hokkaidonensis,GCF_001437505.1,assembly from type material,Paucilactobacillus hokkaidonensis,10838,self,99.29,1.63,true
+10839,Lentilactobacillus curieae,GCF_000785105.2,assembly from type material,Lentilactobacillus curieae,10839,self,99.35,,unknown
+10840,Secundilactobacillus oryzae,GCF_000740055.1,assembly from type material,Secundilactobacillus oryzae,10840,self,98.69,0.08,true
+10840,Secundilactobacillus oryzae,GCF_001311525.1,assembly from type material,Secundilactobacillus oryzae,10840,self,53.09,0.41,false
+10840,Secundilactobacillus oryzae,GCF_055396815.1,assembly from type material,Secundilactobacillus oryzae,10840,self,98.69,0.08,true
+10841,Levilactobacillus yonginensis,GCF_003946265.1,assembly from type material,Levilactobacillus yonginensis,10841,self,98.69,0.65,true
+10842,Loigolactobacillus iwatensis,GCF_003950295.1,assembly from type material,Loigolactobacillus iwatensis,10842,self,99.33,4.58,true
+10843,Companilactobacillus heilongjiangensis,GCF_000831645.3,assembly from type material,Companilactobacillus heilongjiangensis,10843,self,98.97,1.82,true
+10843,Companilactobacillus heilongjiangensis,GCF_005405325.1,assembly from type material,Companilactobacillus heilongjiangensis,10843,self,99.13,1.82,true
+10844,Ligilactobacillus faecis,GCF_055385235.1,assembly from type material,Ligilactobacillus faecis,10844,self,98.94,0.16,true
+10845,Secundilactobacillus silagei,GCF_001313225.1,assembly from type material,Secundilactobacillus silagei,10845,self,51.52,2.04,false
+10845,Secundilactobacillus silagei,GCF_002217945.1,assembly from type material,Secundilactobacillus silagei,10845,self,98.8,,unknown
+10845,Secundilactobacillus silagei,GCF_004354595.1,assembly from type material,Secundilactobacillus silagei,10845,self,98.8,,unknown
+10846,Lactiplantibacillus mudanjiangensis,GCF_005405385.1,assembly from type material,Lactiplantibacillus mudanjiangensis,10846,self,99.02,1.17,true
+10847,Lacticaseibacillus songhuajiangensis,GCF_003946025.1,assembly from type material,Lacticaseibacillus songhuajiangensis,10847,self,99.02,1.72,true
+10848,Paucilactobacillus nenjiangensis,GCF_005405445.1,assembly from type material,Paucilactobacillus nenjiangensis,10848,self,99.35,1.2,true
+10849,Bombilactobacillus bombi,GCF_042432605.1,assembly from type material,Bombilactobacillus bombi,10849,self,98.89,,unknown
+10849,Bombilactobacillus bombi,GCF_964340835.1,assembly from type material,Bombilactobacillus bombi,10849,self,98.89,,unknown
+10850,Companilactobacillus furfuricola,GCF_003946325.1,assembly from type material,Companilactobacillus furfuricola,10850,self,98.47,1.14,true
+10851,Liquorilactobacillus sicerae,GCF_029916425.1,assembly from type material,Liquorilactobacillus sicerae,10851,self,99.02,2.79,true
+10852,Apilactobacillus apinorum,GCF_042664855.1,assembly from type material,Apilactobacillus apinorum,10852,self,97.71,0.98,true
+10853,Bombilactobacillus mellis,GCF_000967245.1,assembly from type material,Bombilactobacillus mellis,10853,self,98.89,0.33,true
+10853,Bombilactobacillus mellis,GCF_042676405.1,assembly from type material,Bombilactobacillus mellis,10853,self,98.54,0.33,true
+10855,Limosilactobacillus gorillae,GCF_001293735.1,assembly from type material,Limosilactobacillus gorillae,10855,self,99.02,,unknown
+10856,Companilactobacillus formosensis,GCF_003573535.1,assembly from type material,Companilactobacillus formosensis,10856,self,99.13,2.07,true
+10856,Companilactobacillus formosensis,GCF_005405305.1,assembly from type material,Companilactobacillus formosensis,10856,self,99.13,2.07,true
+10857,Secundilactobacillus mixtipabuli,GCF_002217925.1,assembly from type material,Secundilactobacillus mixtipabuli,10857,self,98.47,0.74,true
+10858,Lactiplantibacillus plajomi,GCF_005405405.1,assembly from type material,Lactiplantibacillus plajomi,10858,self,99.02,1.06,true
+10858,Lactiplantibacillus plajomi,GCF_039545015.1,assembly from type material,Lactiplantibacillus plajomi,10858,self,99.02,1.06,true
+10859,Lactiplantibacillus modestisalitolerans,GCF_005405425.1,assembly from type material,Lactiplantibacillus modestisalitolerans,10859,self,99.02,1.72,true
+10861,Lactiplantibacillus herbarum,GCF_001039045.1,assembly from type material,Lactiplantibacillus herbarum,10861,self,96.38,2.37,true
+10862,Paucilactobacillus wasatchensis,GCF_000876205.1,assembly from type material,Paucilactobacillus wasatchensis,10862,self,99.26,0.33,true
+10863,Companilactobacillus insicii,GCF_003946015.1,assembly from type material,Companilactobacillus insicii,10863,self,99.13,0.08,true
+10865,Fructilactobacillus ixorae,GCF_024029915.1,assembly from type material,Fructilactobacillus ixorae,10865,self,99.22,0.16,true
+10866,Limosilactobacillus caviae,GCF_014635905.1,assembly from type material,Limosilactobacillus caviae,10866,self,99.35,,unknown
+10866,Limosilactobacillus caviae,GCF_050433465.1,assembly from type material,Limosilactobacillus caviae,10866,self,99.35,,unknown
+10867,Levilactobacillus cerevisiae,GCF_003946245.1,assembly from type material,Levilactobacillus cerevisiae,10867,self,99.29,1.08,true
+10868,Secundilactobacillus silagincola,GCF_002583405.1,assembly from type material,Secundilactobacillus silagincola,10868,self,97.17,0.74,true
+10869,Secundilactobacillus pentosiphilus,GCF_002217985.1,assembly from type material,Secundilactobacillus pentosiphilus,10869,self,98.47,1.06,true
+10870,Furfurilactobacillus curtus,GCF_045862785.1,assembly from type material,Furfurilactobacillus curtus,10870,self,98.49,,unknown
+10870,Furfurilactobacillus curtus,GCF_054657915.1,assembly from type material,Furfurilactobacillus curtus,10870,self,98.49,,unknown
+10872,Secundilactobacillus malefermentans,GCF_000260775.1,assembly from type material,Secundilactobacillus malefermentans,10872,self,98.69,0.33,true
+10872,Secundilactobacillus malefermentans,GCF_001436395.1,assembly from type material,Secundilactobacillus malefermentans,10872,self,98.69,0.33,true
+10872,Secundilactobacillus malefermentans,GCF_004354735.1,assembly from type material,Secundilactobacillus malefermentans,10872,self,98.69,0.33,true
+10873,Agrilactobacillus composti,GCF_000583695.1,assembly from type material,Agrilactobacillus composti,10873,self,78.38,4.14,false
+10873,Agrilactobacillus composti,GCF_001436375.1,assembly from type material,Agrilactobacillus composti,10873,self,98.53,2.72,true
+10874,Dellaglioa algida,GCF_001434695.1,assembly from type material,Dellaglioa algida,10874,self,96.98,0.65,true
+10875,Levilactobacillus brevis,GCF_000469365.1,assembly from type material,Levilactobacillus brevis,10875,self,96.88,5.84,false
+10875,Levilactobacillus brevis,GCF_001433855.1,assembly from type material,Levilactobacillus brevis,10875,self,98.13,5.03,false
+10875,Levilactobacillus brevis,GCF_900475625.1,assembly from type material,Levilactobacillus brevis,10875,self,98.13,5.03,false
+10875,Levilactobacillus brevis,GCF_965136155.1,assembly from type material,Levilactobacillus brevis,10875,self,98.13,5,true
+10877,Latilactobacillus sakei subsp. sakei,GCA_000615365.1,assembly from type material,Latilactobacillus sakei subsp. sakei,10877,self,86.54,,false
+10877,Latilactobacillus sakei subsp. sakei,GCF_001434065.1,assembly from type material,Latilactobacillus sakei subsp. sakei,10877,self,97.97,,unknown
+10877,Latilactobacillus sakei subsp. sakei,GCF_002370355.1,assembly from type material,Latilactobacillus sakei subsp. sakei,10877,self,97.86,,unknown
+10877,Latilactobacillus sakei subsp. sakei,GCF_004354475.1,assembly from type material,Latilactobacillus sakei subsp. sakei,10877,self,97.97,,unknown
+10877,Latilactobacillus sakei subsp. sakei,GCF_007989165.1,assembly from type material,Latilactobacillus sakei subsp. sakei,10877,self,98.3,,unknown
+10877,Latilactobacillus sakei subsp. sakei,GCF_029823535.1,assembly from type material,Latilactobacillus sakei,10710,homotypic,97.97,,unknown
+10879,Loigolactobacillus coryniformis subsp. coryniformis,GCF_000166795.1,assembly from type material,Loigolactobacillus coryniformis subsp. coryniformis,10879,self,97.61,3.73,true
+10879,Loigolactobacillus coryniformis subsp. coryniformis,GCF_001433765.1,assembly from type material,Loigolactobacillus coryniformis subsp. coryniformis,10879,self,99,4.6,true
+10879,Loigolactobacillus coryniformis subsp. coryniformis,GCF_002706425.1,assembly from type material,Loigolactobacillus coryniformis subsp. coryniformis,10879,self,98.35,4.6,true
+10880,Loigolactobacillus coryniformis subsp. torquens,GCF_000184285.1,assembly from type material,Loigolactobacillus coryniformis subsp. torquens,10880,self,90.08,4.42,true
+10880,Loigolactobacillus coryniformis subsp. torquens,GCF_001435425.1,assembly from type material,Loigolactobacillus coryniformis subsp. torquens,10880,self,98.56,4.6,true
+10880,Loigolactobacillus coryniformis subsp. torquens,GCF_002706705.1,assembly from type material,Loigolactobacillus coryniformis subsp. torquens,10880,self,99,4.6,true
+10881,Latilactobacillus sakei subsp. carnosus,GCF_001435715.1,assembly from type material,Latilactobacillus sakei subsp. carnosus,10881,self,98.69,,unknown
+10881,Latilactobacillus sakei subsp. carnosus,GCF_007992315.1,assembly from type material,Latilactobacillus sakei subsp. carnosus,10881,self,98.69,,unknown
+10881,Latilactobacillus sakei subsp. carnosus,GCF_042679265.1,assembly from type material,Latilactobacillus sakei subsp. carnosus,10881,self,98.69,,unknown
+10882,Lacticaseibacillus paracasei subsp. paracasei,GCF_000159495.1,assembly from type material,Lacticaseibacillus paracasei subsp. paracasei,10882,self,97.23,0.74,true
+10882,Lacticaseibacillus paracasei subsp. paracasei,GCF_000829035.1,assembly from type material,Lacticaseibacillus paracasei subsp. paracasei,10882,self,96.71,4.74,true
+10882,Lacticaseibacillus paracasei subsp. paracasei,GCF_001436385.1,assembly from type material,Lacticaseibacillus paracasei subsp. paracasei,10882,self,96.39,1.19,true
+10882,Lacticaseibacillus paracasei subsp. paracasei,GCF_004354655.1,assembly from type material,Lacticaseibacillus paracasei subsp. paracasei,10882,self,96.71,2.52,true
+10882,Lacticaseibacillus paracasei subsp. paracasei,GCF_007989125.1,assembly from type material,Lacticaseibacillus paracasei subsp. paracasei,10882,self,96.56,0.74,true
+12970,Companilactobacillus suantsaicola,GCF_004745525.1,assembly from type material,Companilactobacillus suantsaicola,12970,self,99.13,1.39,true
+12997,Lactiplantibacillus garii,GCF_003885105.1,assembly from type material,Lactiplantibacillus garii,12997,self,99.35,0.74,true
+12998,Levilactobacillus suantsaiihabitans,GCF_004745505.1,assembly from type material,Levilactobacillus suantsaiihabitans,12998,self,99.35,0.08,true
+14603,Lacticaseibacillus zhaodongensis,GCF_009687905.1,assembly from type material,Lacticaseibacillus zhaodongensis,14603,self,98.86,1.06,true
+14604,Lactiplantibacillus argentoratensis,GCF_001435215.1,assembly from type material,Lactiplantibacillus argentoratensis,14604,self,99.35,1.39,true
+14604,Lactiplantibacillus argentoratensis,GCF_003641165.1,assembly from type material,Lactiplantibacillus argentoratensis,14604,self,99.35,1.39,true
+14604,Lactiplantibacillus argentoratensis,GCF_007991855.1,assembly from type material,Lactiplantibacillus argentoratensis,14604,self,99.35,1.39,true
+14609,Lentilactobacillus kribbianus,GCF_013184075.1,assembly from type material,Lentilactobacillus kribbianus,14609,self,99.35,0.98,true
+14713,Lentilactobacillus buchneri subsp. silagei,GCF_013167835.1,assembly from type material,Lentilactobacillus buchneri subsp. silagei,14713,self,99.02,,unknown
+14843,Lentilactobacillus buchneri subsp. buchneri,GCF_001434735.1,assembly from type material,Lentilactobacillus buchneri,10715,homotypic,98.76,,unknown
+14843,Lentilactobacillus buchneri subsp. buchneri,GCF_004354745.1,assembly from type material,Lentilactobacillus buchneri,10715,homotypic,98.76,,unknown
+14843,Lentilactobacillus buchneri subsp. buchneri,GCF_009495475.1,assembly from type material,Lentilactobacillus buchneri,10715,homotypic,99.02,,unknown
+14843,Lentilactobacillus buchneri subsp. buchneri,GCF_018314255.1,assembly from type material,Lentilactobacillus buchneri,10715,homotypic,98.76,,unknown
+17517,Leuconostoc falkenbergense,GCF_014634805.1,assembly from type material,Leuconostoc falkenbergense,17517,self,99.22,0.09,true
+17517,Leuconostoc falkenbergense,GCF_029823155.1,assembly from type material,Leuconostoc falkenbergense,17517,self,99.22,0.07,true
+17745,Companilactobacillus pabuli,GCF_014058425.1,assembly from type material,Companilactobacillus pabuli,17745,self,99.13,1.31,true
+17755,Limosilactobacillus agrestis,GCF_014145585.1,assembly from type material,Limosilactobacillus agrestis,17755,self,99.13,,unknown
+17756,Limosilactobacillus albertensis,GCF_014145555.1,assembly from type material,Limosilactobacillus albertensis,17756,self,99.35,1.31,true
+17757,Limosilactobacillus balticus,GCF_014145615.1,assembly from type material,Limosilactobacillus balticus,17757,self,99.35,1.31,true
+17758,Limosilactobacillus fastidiosus,GCF_014145505.1,assembly from type material,Limosilactobacillus fastidiosus,17758,self,99.25,,unknown
+17759,Limosilactobacillus rudii,GCF_014145455.1,assembly from type material,Limosilactobacillus rudii,17759,self,98.69,0.65,true
+17792,Limosilactobacillus reuteri subsp. murium,GCF_000179455.1,assembly from type material,Limosilactobacillus reuteri subsp. murium,17792,self,99.35,0.3,true
+17793,Limosilactobacillus reuteri subsp. porcinus,GCF_036621895.1,assembly from type material,Limosilactobacillus reuteri subsp. porcinus,17793,self,98.69,,unknown
+17794,Limosilactobacillus reuteri subsp. reuteri,GCF_000010005.1,assembly from type material,Limosilactobacillus reuteri subsp. reuteri,17794,self,98.42,0.65,true
+17794,Limosilactobacillus reuteri subsp. reuteri,GCF_000016825.1,assembly from type material,Limosilactobacillus reuteri subsp. reuteri,17794,self,98.69,0.65,true
+17794,Limosilactobacillus reuteri subsp. reuteri,GCF_001434615.1,assembly from type material,Limosilactobacillus reuteri subsp. reuteri,17794,self,99.22,0.65,true
+17794,Limosilactobacillus reuteri subsp. reuteri,GCF_054729175.1,assembly from type material,Limosilactobacillus reuteri subsp. reuteri,17794,self,99.35,0.65,true
+17795,Limosilactobacillus reuteri subsp. rodentium,GCF_000168255.1,assembly from type material,Limosilactobacillus reuteri subsp. rodentium,17795,self,98.91,,unknown
+17796,Limosilactobacillus reuteri subsp. suis,GCA_000236455.2,assembly from type material,Limosilactobacillus reuteri subsp. suis,17796,self,98.32,0.87,true
+18090,Secundilactobacillus folii,GCF_009720675.1,assembly from type material,Secundilactobacillus folii,18090,self,98.8,0.78,true
+18282,Bombilactobacillus apium,GCF_013385145.1,assembly from type material,Bombilactobacillus apium,18282,self,99.16,0.65,true
+18378,Limosilactobacillus portuensis,GCF_014838735.1,assembly from type material,Limosilactobacillus portuensis,18378,self,98.93,0.98,true
+18379,Limosilactobacillus urinaemulieris,GCF_014838745.1,assembly from type material,Limosilactobacillus urinaemulieris,18379,self,98.82,0.65,true
+18676,Apilactobacillus bombintestini,GCF_003627035.1,assembly from type material,Apilactobacillus bombintestini,18676,self,97.33,0.65,true
+18880,Lacticaseibacillus absianus,GCF_013407595.1,assembly from type material,Lacticaseibacillus absianus,18880,self,99.17,1.25,true
+20082,Apilactobacillus nanyangensis,GCF_016861915.1,assembly from type material,Apilactobacillus nanyangensis,20082,self,97.88,1.31,true
+20118,Lacticaseibacillus mingshuiensis,GCF_016861785.1,assembly from type material,Lacticaseibacillus mingshuiensis,20118,self,98.39,0.63,true
+20118,Lacticaseibacillus mingshuiensis,GCF_042680185.1,assembly from type material,Lacticaseibacillus mingshuiensis,20118,self,98.39,0.63,true
+20119,Lacticaseibacillus suilingensis,GCF_016861845.1,assembly from type material,Lacticaseibacillus suilingensis,20119,self,99.35,1.5,true
+20119,Lacticaseibacillus suilingensis,GCF_042680235.1,assembly from type material,Lacticaseibacillus suilingensis,20119,self,99.35,1.5,true
+20120,Lactobacillus corticis,GCF_018327645.1,assembly from type material,Lactobacillus corticis,20120,self,98.39,0.16,true
+20122,Levilactobacillus andaensis,GCF_016861695.1,assembly from type material,Levilactobacillus andaensis,20122,self,99.02,0.21,true
+20123,Levilactobacillus lanxiensis,GCF_016861655.1,assembly from type material,Levilactobacillus lanxiensis,20123,self,99.29,0.87,true
+20123,Levilactobacillus lanxiensis,GCF_042680325.1,assembly from type material,Levilactobacillus lanxiensis,20123,self,99.29,0.87,true
+20124,Levilactobacillus wangkuiensis,GCF_016861605.1,assembly from type material,Levilactobacillus wangkuiensis,20124,self,99.29,0.97,true
+20146,Secundilactobacillus hailunensis,GCF_005405185.1,assembly from type material,Secundilactobacillus hailunensis,20146,self,98.47,,unknown
+20146,Secundilactobacillus hailunensis,GCF_042659345.1,assembly from type material,Secundilactobacillus hailunensis,20146,self,97.28,,unknown
+20147,Secundilactobacillus yichangensis,GCF_016861565.1,assembly from type material,Secundilactobacillus yichangensis,20147,self,98.47,0.41,true
+24232,Lentilactobacillus kosonis,GCF_003864335.1,assembly from type material,Lentilactobacillus kosonis,24232,self,63.81,0.74,false
+25616,Lentilactobacillus fungorum,GCF_016860605.1,assembly from type material,Lentilactobacillus fungorum,25616,self,99.35,,unknown
+25826,Latilactobacillus fragifolii,GCF_905332535.1,assembly from type material,Latilactobacillus fragifolii,25826,self,98.69,,unknown
+26424,Fructobacillus broussonetiae,GCF_018437275.1,assembly from type material,Fructobacillus broussonetiae,26424,self,90.15,0.16,true
+26425,Fructobacillus papyriferae,GCF_018437225.1,assembly from type material,Fructobacillus papyriferae,26425,self,90.37,,unknown
+26426,Fructobacillus papyrifericola,GCF_018437235.1,assembly from type material,Fructobacillus papyrifericola,26426,self,89.52,0.65,false
+26427,Fructobacillus parabroussonetiae,GCF_018437265.1,assembly from type material,Fructobacillus parabroussonetiae,26427,self,91.35,0.33,true
+26431,Lactobacillus huangpiensis,GCF_019972815.1,assembly from type material,Lactobacillus huangpiensis,26431,self,97.74,0.16,true
+26432,Lactobacillus laiwuensis,GCF_019972835.1,assembly from type material,Lactobacillus laiwuensis,26432,self,97.74,0.3,true
+28048,Periweissella ghanensis,GCF_023657365.1,assembly from type material,Periweissella ghanensis,28048,self,96.06,0.76,true
+28048,Periweissella ghanensis,GCF_918814755.1,assembly from type material,Periweissella ghanensis,28048,self,96.06,0.76,true
+28166,Periweissella beninensis,GCF_016908275.1,assembly from type material,Periweissella beninensis,28166,self,95.67,0.98,true
+28166,Periweissella beninensis,GCF_023701865.1,assembly from type material,Periweissella beninensis,28166,self,95.67,0.98,true
+28167,Periweissella cryptocerci,GCF_004358325.1,assembly from type material,Periweissella cryptocerci,28167,self,98.35,1.45,true
+28168,Periweissella fabalis,GCF_012396505.1,assembly from type material,Periweissella fabalis,28168,self,96.71,0.44,true
+28168,Periweissella fabalis,GCF_023657345.1,assembly from type material,Periweissella fabalis,28168,self,96.71,0.44,true
+28168,Periweissella fabalis,GCF_053758645.1,assembly from type material,Periweissella fabalis,28168,self,96.55,0.44,true
+28169,Periweissella fabaria,GCF_023657385.1,assembly from type material,Periweissella fabaria,28169,self,97.04,0.87,true
+28169,Periweissella fabaria,GCF_918814575.1,assembly from type material,Periweissella fabaria,28169,self,97.04,0.87,true
+28348,Agrilactobacillus fermenti,GCF_021030645.1,assembly from type material,Agrilactobacillus fermenti,28348,self,98.9,2.61,true
+28390,Lentilactobacillus rapi subsp. dabitei,GCF_019049135.1,assembly from type material,Lentilactobacillus dabitei,41192,homotypic,99.02,,unknown
+28939,Furfurilactobacillus milii,GCF_021654115.1,assembly from type material,Furfurilactobacillus milii,28939,self,98,2.61,true
+28943,Lentilactobacillus laojiaonis,GCF_020616595.1,assembly from type material,Lentilactobacillus laojiaonis,28943,self,96.08,0.41,true
+29031,Apilactobacillus xinyiensis,GCF_019656235.1,assembly from type material,Apilactobacillus xinyiensis,29031,self,97.33,0.33,true
+29032,Apilactobacillus zhangqiuensis,GCF_019656215.1,assembly from type material,Apilactobacillus zhangqiuensis,29032,self,97.79,1.09,true
+29411,Secundilactobacillus angelensis,GCF_012641075.1,assembly from type material,Secundilactobacillus angelensis,29411,self,98.47,0.08,true
+29889,Lentilactobacillus rapi subsp. rapi,GCF_001311445.1,assembly from type material,Lentilactobacillus rapi,10803,homotypic,48.13,0.84,false
+29889,Lentilactobacillus rapi subsp. rapi,GCF_001436255.1,assembly from type material,Lentilactobacillus rapi,10803,homotypic,99.02,,unknown
+29889,Lentilactobacillus rapi subsp. rapi,GCF_007992555.1,assembly from type material,Lentilactobacillus rapi,10803,homotypic,99.02,,unknown
+30157,Apilactobacillus apisilvae,GCF_023380225.1,assembly from type material,Apilactobacillus apisilvae,30157,self,97.16,,unknown
+30158,Bombilactobacillus folatiphilus,GCF_023380265.1,assembly from type material,Bombilactobacillus folatiphilus,30158,self,96.75,,unknown
+30159,Bombilactobacillus thymidiniphilus,GCF_023380245.1,assembly from type material,Bombilactobacillus thymidiniphilus,30159,self,98.51,0.33,true
+3041,Lactobacillus nasalidis,GCF_016587775.1,assembly from type material,Lactobacillus nasalidis,3041,self,97.39,4.62,true
+31299,Fructobacillus cardui,GCF_023218935.1,assembly from type material,Fructobacillus cardui,31299,self,90.83,0.33,true
+31316,Ligilactobacillus pabuli,GCF_022836475.1,assembly from type material,Ligilactobacillus pabuli,31316,self,98.31,0.22,true
+31589,Dellaglioa carnosa,GCF_026948345.1,assembly from type material,Dellaglioa carnosa,31589,self,96.98,0.65,true
+31774,Fructobacillus apis,GCF_023893635.1,assembly from type material,Fructobacillus apis,31774,self,89.41,0.16,false
+31778,Lacticaseibacillus kribbianus,GCF_020180945.1,assembly from type material,Lacticaseibacillus kribbianus,31778,self,98.03,0.52,true
+3289,Weissella coleopterorum,GCF_011304355.1,assembly from type material,Weissella coleopterorum,3289,self,95.42,1.95,true
+35155,Lapidilactobacillus luobeiensis,GCF_024345205.1,assembly from type material,Lapidilactobacillus luobeiensis,35155,self,99.27,0.33,true
+35156,Levilactobacillus humaensis,GCF_024345185.1,assembly from type material,Levilactobacillus humaensis,35156,self,99.35,,unknown
+36028,Holzapfeliella floricola,GCF_001311465.1,assembly from type material,Holzapfeliella floricola,36028,self,40.56,1.05,false
+36028,Holzapfeliella floricola,GCF_001436605.1,assembly from type material,Holzapfeliella floricola,36028,self,96.14,1.31,true
+36891,Fructilactobacillus carniphilus,GCF_024029675.1,assembly from type material,Fructilactobacillus carniphilus,36891,self,99.03,0.16,true
+36892,Fructilactobacillus cliffordii,GCF_024029355.1,assembly from type material,Fructilactobacillus cliffordii,36892,self,99.16,0.16,true
+36893,Fructilactobacillus hinvesii,GCF_024029435.1,assembly from type material,Fructilactobacillus hinvesii,36893,self,99.16,0.25,true
+36894,Fructilactobacillus myrtifloralis,GCF_024029335.1,assembly from type material,Fructilactobacillus myrtifloralis,36894,self,99.22,0.16,true
+36895,Fructobacillus americanaquae,GCF_024029775.1,assembly from type material,Fructobacillus americanaquae,36895,self,91.7,0.33,true
+37083,Ligilactobacillus ubinensis,GCF_024160875.1,assembly from type material,Ligilactobacillus ubinensis,37083,self,98.34,1.63,true
+37157,Lacticaseibacillus parakribbianus,GCF_025490915.1,assembly from type material,Lacticaseibacillus parakribbianus,37157,self,98.68,0.52,true
+37511,Nicoliella spurrieriana,GCF_023380205.1,assembly from type material,Nicoliella spurrieriana,37511,self,97.16,,unknown
+37675,Levilactobacillus yiduensis,GCF_024718525.1,assembly from type material,Levilactobacillus yiduensis,37675,self,99.35,0.08,true
+37725,Weissella fangxianensis,GCF_024718545.1,assembly from type material,Weissella fangxianensis,37725,self,97.6,2.06,true
+39701,Lactiplantibacillus carotarum,GCF_947539765.1,assembly from type material,Lactiplantibacillus carotarum,39701,self,80.33,0.98,false
+39702,Limosilactobacillus kribbianus,GCF_026413145.1,assembly from type material,Limosilactobacillus kribbianus,39702,self,99.13,1.96,true
+40611,Lactobacillus agrestimuris,GCF_943193025.1,assembly from type material,Lactobacillus agrestimuris,40611,self,97.53,0.16,true
+40615,Limosilactobacillus agrestimuris,GCF_943193105.1,assembly from type material,Limosilactobacillus agrestimuris,40615,self,99.35,0.65,true
+40616,Limosilactobacillus caecicola,GCF_943192935.1,assembly from type material,Limosilactobacillus caecicola,40616,self,99.35,,unknown
+40665,Ligilactobacillus cholophilus,GCF_030389495.1,assembly from type material,Ligilactobacillus cholophilus,40665,self,99.24,2.26,true
+40855,Lactobacillus isalae,GCF_947539375.1,assembly from type material,Lactobacillus isalae,40855,self,98.71,0.48,true
+41970,Lactiplantibacillus brownii,GCF_031085375.1,assembly from type material,Lactiplantibacillus brownii,41970,self,99.02,1.06,true
+43247,Ligilactobacillus hohenheimensis,GCF_947381805.1,assembly from type material,Ligilactobacillus hohenheimensis,43247,self,97.71,1.53,true
+43248,Limosilactobacillus difficilis,GCF_947387495.1,assembly from type material,Limosilactobacillus difficilis,43248,self,99.69,,unknown
+43249,Limosilactobacillus galli,GCF_947381495.1,assembly from type material,Limosilactobacillus galli,43249,self,99.25,,unknown
+43250,Limosilactobacillus pulli,GCF_947381555.1,assembly from type material,Limosilactobacillus pulli,43250,self,99.02,,unknown
+43251,Limosilactobacillus viscerum,GCF_947387525.1,assembly from type material,Limosilactobacillus viscerum,43251,self,99.25,0.41,true
+43270,Limosilactobacillus avium,GCF_947381485.1,assembly from type material,Limosilactobacillus avium,43270,self,99.35,0.74,true
+43750,Convivina praedatoris,GCF_933208505.1,assembly from type material,Convivina praedatoris,43750,self,92.41,0.08,true
+43772,Lactobacillus xylocopicola,GCF_033096005.1,assembly from type material,Lactobacillus xylocopicola,43772,self,96.13,0.24,true
+43773,Xylocopilactobacillus apis,GCF_033095965.1,assembly from type material,Xylocopilactobacillus apis,43773,self,92.68,,unknown
+43775,Xylocopilactobacillus apicola,GCF_033095985.1,assembly from type material,Xylocopilactobacillus apicola,43775,self,92.82,1.96,true
+44989,Lactobacillus juensis,GCF_036246285.1,assembly from type material,Lactobacillus juensis,44989,self,97.74,0.48,true
+44990,Lactobacillus rizhaonensis,GCF_036246345.1,assembly from type material,Lactobacillus rizhaonensis,44990,self,97.74,0.16,true
+45041,Lactiplantibacillus paraxiangfangensis,GCF_036246185.1,assembly from type material,Lactiplantibacillus paraxiangfangensis,45041,self,99.02,1.31,true
+46263,Fructobacillus evanidus,GCF_963580165.1,assembly from type material,Fructobacillus evanidus,46263,self,91.81,0.52,true
+46334,Lacticaseibacillus pabuli,GCF_028736235.1,assembly from type material,Lacticaseibacillus pabuli,46334,self,99.35,1.72,true
+46549,Weissella fermenti,GCF_025908565.2,assembly from type material,Weissella fermenti,46549,self,98.73,,unknown
+46842,Lactobacillus delbrueckii subsp. allosunkii,GCF_001190005.1,assembly from type material,Lactobacillus delbrueckii subsp. allosunkii,46842,self,97.55,1,true
+46842,Lactobacillus delbrueckii subsp. allosunkii,GCF_001888965.1,assembly from type material,Lactobacillus delbrueckii subsp. allosunkii,46842,self,97.49,1,true
+49305,Lacticaseibacillus salsurivasis,GCF_036246225.1,assembly from type material,Lacticaseibacillus salsurivasis,49305,self,99.35,0.84,true
+49306,Companilactobacillus muriivasis,GCF_036246245.1,assembly from type material,Companilactobacillus muriivasis,49306,self,99.13,1.82,true
+49322,Eupransor demetentiae,GCF_963930865.1,assembly from type material,Eupransor demetentiae,49322,self,92.02,0.08,true
+50592,Lacticaseibacillus parahuelsenbergensis,GCF_030770265.1,assembly from type material,Lacticaseibacillus parahuelsenbergensis,50592,self,98.91,0.76,true
+50593,Lacticaseibacillus styriensis,GCF_030770295.1,assembly from type material,Lacticaseibacillus styriensis,50593,self,98.91,0.11,true
+52554,Nicoliella lavandulae,GCF_037546185.1,assembly from type material,Nicoliella lavandulae,52554,self,97.49,0.65,true
+53168,Lactobacillus amylovorus subsp. amylovorus,GCF_001433985.1,assembly from type material,Lactobacillus amylovorus,777250,homotypic,83.5,2.31,false
+53168,Lactobacillus amylovorus subsp. amylovorus,GCF_002706375.1,assembly from type material,Lactobacillus amylovorus,777250,homotypic,83.5,3.91,false
+5393,Leuconostoc litchii,GCF_008107645.1,assembly from type material,Leuconostoc litchii,5393,self,99.91,0.62,true
+5393,Leuconostoc litchii,GCF_030161775.1,assembly from type material,Leuconostoc litchii,5393,self,83.17,1.1,false
+543,Weissella muntiaci,GCF_008107635.1,assembly from type material,Weissella muntiaci,543,self,97.53,3.76,true
+5493,Acetilactobacillus jinshanensis,GCF_004359375.1,assembly from type material,Acetilactobacillus jinshanensis,5493,self,91.98,1.33,true
+55631,Lactobacillus amylovorus subsp. animalium,GCF_036245395.1,assembly from type material,Lactobacillus amylovorus subsp. animalium,55631,self,89.03,1.95,false
+56840,Holzapfeliella saturejae,GCF_037546065.1,assembly from type material,Holzapfeliella saturejae,56840,self,96.14,0.98,true
+57070,Lentilactobacillus terminaliae,GCF_026913205.2,assembly from type material,Lentilactobacillus terminaliae,57070,self,99.02,0.08,true
+57222,Lapidilactobacillus salsurivasis,GCF_054785215.1,assembly from type material,Lapidilactobacillus salsurivasis,57222,self,98.83,0.08,true
+57223,Secundilactobacillus muriivasis,GCF_054785195.1,assembly from type material,Secundilactobacillus muriivasis,57223,self,99.02,0.82,true
+57227,Lacticaseibacillus jixiensis,GCF_042847315.1,assembly from type material,Lacticaseibacillus jixiensis,57227,self,99.18,1.28,true
+5731,Lactobacillus xujianguonis,GCF_004009905.1,assembly from type material,Lactobacillus xujianguonis,5731,self,99.68,0.16,true
+5860,Lactobacillus mulieris,GCF_007095465.1,assembly from type material,Lactobacillus mulieris,5860,self,98.71,0.23,true
+62840,Fructilactobacillus frigidiflavus,GCF_044007575.1,assembly from type material,Fructilactobacillus frigidiflavus,62840,self,96.85,0.49,true
+62841,Levilactobacillus lettrarii,GCF_044053895.1,assembly from type material,Levilactobacillus lettrarii,62841,self,99.35,1.39,true
+64725,Limosilactobacillus allomucosae,GCF_039906175.1,assembly from type material,Limosilactobacillus allomucosae,64725,self,99.02,,unknown
+64736,Levilactobacillus tujiorum,GCF_012641185.1,assembly from type material,Levilactobacillus tujiorum,64736,self,99.29,,unknown
+66150,Lacticaseibacillus salsurae,GCF_045862175.1,assembly from type material,Lacticaseibacillus salsurae,66150,self,98.9,0.84,true
+66151,Levilactobacillus muriae,GCF_045862015.1,assembly from type material,Levilactobacillus muriae,66151,self,99.35,,unknown
+66434,Dellaglioa kimchii,GCF_046115505.1,assembly from type material,Dellaglioa kimchii,66434,self,96.33,0.65,true
+66671,Lacticaseibacillus suihuaensis,GCF_054785075.1,assembly from type material,Lacticaseibacillus suihuaensis,66671,self,98.68,0.84,true
+66908,Leuconostoc aquikimchii,GCF_040838325.1,assembly from type material,Leuconostoc aquikimchii,66908,self,99.17,0.39,true
+67932,Oenococcus sicerae,GCF_004102045.2,assembly from type material,Oenococcus sicerae,67932,self,89.83,2.52,false
+68927,Apilactobacillus intestinapis,GCF_049166695.1,assembly from type material,Apilactobacillus intestinapis,68927,self,97.88,1.96,true
+69573,Furfurilactobacillus cerevisiae,GCF_048961765.1,assembly from type material,Furfurilactobacillus cerevisiae,69573,self,97.34,,unknown
+69792,Apilactobacillus pseudapinorum,GCF_040369555.1,assembly from type material,Apilactobacillus pseudapinorum,69792,self,97.71,0.98,true
+70342,Furfurilactobacillus entadae,GCF_045862745.1,assembly from type material,Furfurilactobacillus entadae,70342,self,98.58,,unknown
+71196,Limosilactobacillus secundus,GCF_020784695.1,assembly from type material,Limosilactobacillus secundus,71196,self,97.56,0.88,true
+71205,Limosilactobacillus reuteri subsp. pararodentium,GCF_000179435.1,assembly from type material,Limosilactobacillus reuteri subsp. pararodentium,71205,self,99.35,,unknown
+71206,Limosilactobacillus reuteri subsp. peregrinus,GCF_020785115.1,assembly from type material,Limosilactobacillus reuteri subsp. peregrinus,71206,self,99.35,,unknown
+71207,Limosilactobacillus reuteri subsp. simiae,GCF_020784875.1,assembly from type material,Limosilactobacillus reuteri subsp. simiae,71207,self,99.35,0.65,true
+71885,Daquilactobacillus linshuiensis,GCF_052828685.1,assembly from type material,Daquilactobacillus linshuiensis,71885,self,97.43,,unknown
+71891,Paucilactobacillus salsurae,GCF_054784995.1,assembly from type material,Paucilactobacillus salsurae,71891,self,99.35,0.74,true
+72397,Latilactobacillus parasakei,GCF_049674265.1,assembly from type material,Latilactobacillus parasakei,72397,self,98.69,0.19,true
+72662,Companilactobacillus miaonis,GCF_036913615.1,assembly from type material,Companilactobacillus miaonis,72662,self,99.13,1.39,true
+7329,Weissella sagaensis,GCF_005405285.1,assembly from type material,Weissella sagaensis,7329,self,97.99,0.39,true
+7329,Weissella sagaensis,GCF_042659285.1,assembly from type material,Weissella sagaensis,7329,self,97.99,0.39,true
+7694,Lacticaseibacillus huelsenbergensis,GCF_029726355.1,assembly from type material,Lacticaseibacillus huelsenbergensis,7694,self,98.91,0.84,true
+777242,Lactobacillus acetotolerans,GCA_001311725.1,assembly from type material,Lactobacillus acetotolerans,777242,self,28.73,0.09,false
+777242,Lactobacillus acetotolerans,GCF_001436775.1,assembly from type material,Lactobacillus acetotolerans,777242,self,98.06,0.7,true
+777242,Lactobacillus acetotolerans,GCF_014648715.1,assembly from type material,Lactobacillus acetotolerans,777242,self,98.06,0.7,true
+777244,Lactobacillus acidophilus,GCA_000615165.1,assembly from type material,Lactobacillus acidophilus,777244,self,89,0.09,false
+777244,Lactobacillus acidophilus,GCF_000469705.1,assembly from type material,Lactobacillus acidophilus,777244,self,95.29,0.32,true
+777244,Lactobacillus acidophilus,GCF_000786395.1,assembly from type material,Lactobacillus acidophilus,777244,self,94.67,0.26,true
+777244,Lactobacillus acidophilus,GCF_001433895.1,assembly from type material,Lactobacillus acidophilus,777244,self,95.13,0.26,true
+777244,Lactobacillus acidophilus,GCF_001591845.1,assembly from type material,Lactobacillus acidophilus,777244,self,95.37,0.26,true
+777244,Lactobacillus acidophilus,GCF_003047065.1,assembly from type material,Lactobacillus acidophilus,777244,self,95.63,0.77,true
+777244,Lactobacillus acidophilus,GCF_034298135.1,assembly from type material,Lactobacillus acidophilus,777244,self,95.66,0.26,true
+777248,Lactobacillus amylolyticus,GCF_000178475.1,assembly from type material,Lactobacillus amylolyticus,777248,self,97.1,0.81,true
+777248,Lactobacillus amylolyticus,GCF_001435665.1,assembly from type material,Lactobacillus amylolyticus,777248,self,97.1,0.81,true
+777248,Lactobacillus amylolyticus,GCF_004354545.1,assembly from type material,Lactobacillus amylolyticus,777248,self,97.1,0.81,true
+777285,Lactobacillus crispatus,GCA_001311685.1,assembly from type material,Lactobacillus crispatus,777285,self,34.05,0.27,false
+777285,Lactobacillus crispatus,GCF_001434005.1,assembly from type material,Lactobacillus crispatus,777285,self,95.73,0.55,true
+777285,Lactobacillus crispatus,GCF_002088015.1,assembly from type material,Lactobacillus crispatus,777285,self,95.59,0.55,true
+777285,Lactobacillus crispatus,GCF_008694755.1,assembly from type material,Lactobacillus crispatus,777285,self,95.73,0.55,true
+777285,Lactobacillus crispatus,GCF_018987235.1,assembly from type material,Lactobacillus crispatus,777285,self,95.59,1.12,true
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCA_001311275.1,assembly from type material,Lactobacillus delbrueckii subsp. bulgaricus,777292,self,45.98,,false
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_000056065.1,assembly from type material,Lactobacillus delbrueckii subsp. bulgaricus,777292,self,97.42,,unknown
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_001437195.1,assembly from type material,Lactobacillus delbrueckii subsp. bulgaricus,777292,self,97.42,,unknown
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_006539405.1,assembly from type material,Lactobacillus delbrueckii subsp. bulgaricus,777292,self,97.16,,unknown
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_029823585.1,assembly from type material,Lactobacillus delbrueckii subsp. bulgaricus,777292,self,95.63,,unknown
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_053471205.1,assembly from type material,Lactobacillus delbrueckii subsp. bulgaricus,777292,self,95.63,,unknown
+777293,Lactobacillus delbrueckii subsp. delbrueckii,GCA_000615095.1,assembly from type material,Lactobacillus delbrueckii subsp. delbrueckii,777293,self,71.38,0.55,false
+777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_001433875.1,assembly from type material,Lactobacillus delbrueckii subsp. delbrueckii,777293,self,89.93,0.88,false
+777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_001908495.1,assembly from type material,Lactobacillus delbrueckii subsp. delbrueckii,777293,self,90.06,1.79,true
+777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_006740305.1,assembly from type material,Lactobacillus delbrueckii subsp. delbrueckii,777293,self,98.99,0.13,true
+777294,Lactobacillus delbrueckii subsp. indicus,GCF_001189855.1,assembly from type material,Lactobacillus delbrueckii subsp. indicus,777294,self,96.68,0.89,true
+777294,Lactobacillus delbrueckii subsp. indicus,GCF_001435795.1,assembly from type material,Lactobacillus delbrueckii subsp. indicus,777294,self,96.68,0.89,true
+777294,Lactobacillus delbrueckii subsp. indicus,GCF_001908415.1,assembly from type material,Lactobacillus delbrueckii subsp. indicus,777294,self,96.68,1.2,true
+777295,Lactobacillus delbrueckii subsp. lactis,GCF_000192165.1,assembly from type material,Lactobacillus delbrueckii subsp. lactis,777295,self,96.87,,unknown
+777295,Lactobacillus delbrueckii subsp. lactis,GCF_001434635.1,assembly from type material,Lactobacillus delbrueckii subsp. lactis,777295,self,96.82,,unknown
+777295,Lactobacillus delbrueckii subsp. lactis,GCF_002278095.1,assembly from type material,Lactobacillus delbrueckii subsp. lactis,777295,self,95.93,,unknown
+777310,Lactobacillus gallinarum,GCA_000614735.1,assembly from type material,Lactobacillus gallinarum,777310,self,88.28,0.16,false
+777310,Lactobacillus gallinarum,GCF_001434975.1,assembly from type material,Lactobacillus gallinarum,777310,self,99.03,0.16,true
+777311,Lactobacillus gasseri,GCA_000615125.1,assembly from type material,Lactobacillus gasseri,777311,self,92.08,0.27,true
+777311,Lactobacillus gasseri,GCF_000014425.1,assembly from type material,Lactobacillus gasseri,777311,self,99.5,0.27,true
+777311,Lactobacillus gasseri,GCF_008868295.1,assembly from type material,Lactobacillus gasseri,777311,self,99.15,0.27,true
+777311,Lactobacillus gasseri,GCF_029823575.1,assembly from type material,Lactobacillus gasseri,777311,self,99.53,0.27,true
+777311,Lactobacillus gasseri,GCF_040050875.1,assembly from type material,Lactobacillus gasseri,777311,self,96.83,0.27,true
+777311,Lactobacillus gasseri,GCF_053471245.1,assembly from type material,Lactobacillus gasseri,777311,self,99.53,0.27,true
+777311,Lactobacillus gasseri,GCF_900452355.1,assembly from type material,Lactobacillus gasseri,777311,self,99.53,0.31,true
+777317,Lactobacillus hamsteri,GCF_000615445.1,assembly from type material,Lactobacillus hamsteri,777317,self,91.4,0.24,true
+777317,Lactobacillus hamsteri,GCF_001434515.1,assembly from type material,Lactobacillus hamsteri,777317,self,98.39,0.24,true
+777317,Lactobacillus hamsteri,GCF_039538625.1,assembly from type material,Lactobacillus hamsteri,777317,self,98.39,0.24,true
+777319,Lactobacillus helveticus,GCF_000160855.1,assembly from type material,Lactobacillus helveticus,777319,self,97.36,0.03,true
+777319,Lactobacillus helveticus,GCF_001434945.1,assembly from type material,Lactobacillus helveticus,777319,self,96.68,0.03,true
+777319,Lactobacillus helveticus,GCF_015698225.1,assembly from type material,Lactobacillus helveticus,777319,self,96.68,0.03,true
+777319,Lactobacillus helveticus,GCF_029823695.1,assembly from type material,Lactobacillus helveticus,777319,self,96.91,0.03,true
+777324,Lactobacillus iners,GCF_000160875.1,assembly from type material,Lactobacillus iners,777324,self,99.61,0.4,true
+777324,Lactobacillus iners,GCF_001435015.1,assembly from type material,Lactobacillus iners,777324,self,98.01,0.4,true
+777326,Lactobacillus intestinalis,GCF_001435325.1,assembly from type material,Lactobacillus intestinalis,777326,self,99.03,0.16,true
+777326,Lactobacillus intestinalis,GCF_024397795.1,assembly from type material,Lactobacillus intestinalis,777326,self,99.03,0.16,true
+777326,Lactobacillus intestinalis,GCF_039535535.1,assembly from type material,Lactobacillus intestinalis,777326,self,92.58,0.16,true
+777327,Lactobacillus jensenii,GCF_001436455.1,assembly from type material,Lactobacillus jensenii,777327,self,96.39,2.39,true
+777327,Lactobacillus jensenii,GCF_018094625.1,assembly from type material,Lactobacillus jensenii,777327,self,96.57,2.39,true
+777327,Lactobacillus jensenii,GCF_053471185.1,assembly from type material,Lactobacillus jensenii,777327,self,96.57,2.39,true
+777328,Lactobacillus johnsonii,GCF_000159355.1,assembly from type material,Lactobacillus johnsonii,777328,self,96.36,0.94,true
+777328,Lactobacillus johnsonii,GCF_001433975.1,assembly from type material,Lactobacillus johnsonii,777328,self,96.36,0.75,true
+777329,Lactobacillus kalixensis,GCF_001434335.1,assembly from type material,Lactobacillus kalixensis,777329,self,99.03,0.81,true
+777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCA_000615685.1,assembly from type material,Lactobacillus kefiranofaciens subsp. kefiranofaciens,777332,self,83.94,0.34,false
+777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_001435275.1,assembly from type material,Lactobacillus kefiranofaciens subsp. kefiranofaciens,777332,self,98.71,0.56,true
+777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_039521585.1,assembly from type material,Lactobacillus kefiranofaciens subsp. kefiranofaciens,777332,self,98.06,0.61,true
+777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_900103655.1,assembly from type material,Lactobacillus kefiranofaciens,777331,homotypic,98.71,0.56,true
+777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCA_001311335.1,assembly from type material,Lactobacillus kefiranofaciens subsp. kefirgranum,777333,self,53.76,,false
+777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCF_001434195.1,assembly from type material,Lactobacillus kefiranofaciens subsp. kefirgranum,777333,self,98.87,0.38,true
+777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCF_039535625.1,assembly from type material,Lactobacillus kefiranofaciens subsp. kefirgranum,777333,self,98.87,0.38,true
+777337,Lactobacillus kitasatonis,GCF_000615285.1,assembly from type material,Lactobacillus kitasatonis,777337,self,88.74,0.16,false
+777337,Lactobacillus kitasatonis,GCF_001434435.1,assembly from type material,Lactobacillus kitasatonis,777337,self,99.03,0.16,true
+777340,Lactobacillus leichmannii,GCF_024701915.1,assembly from type material,Lactobacillus leichmannii,777340,self,99.03,0.16,true
+777371,Lactobacillus pasteurii,GCF_000297025.1,assembly from type material,Lactobacillus pasteurii,777371,self,98.39,0.16,true
+777371,Lactobacillus pasteurii,GCF_001433915.1,assembly from type material,Lactobacillus pasteurii,777371,self,98.39,0.16,true
+777371,Lactobacillus pasteurii,GCF_004354755.1,assembly from type material,Lactobacillus pasteurii,777371,self,98.39,0.16,true
+777380,Lactobacillus psittaci,GCF_000425905.1,assembly from type material,Lactobacillus psittaci,777380,self,98.06,0.16,true
+777380,Lactobacillus psittaci,GCF_001435695.1,assembly from type material,Lactobacillus psittaci,777380,self,98.06,0.16,true
+777383,Lactobacillus rhamnosus,GCA_000615245.1,assembly from type material,Lacticaseibacillus rhamnosus,10740,homotypic,84.27,0.33,false
+777383,Lactobacillus rhamnosus,GCF_001435405.1,assembly from type material,Lacticaseibacillus rhamnosus,10740,homotypic,99.06,0.54,true
+777383,Lactobacillus rhamnosus,GCF_002849515.1,assembly from type material,Lacticaseibacillus rhamnosus,10740,homotypic,99.05,1.16,true
+777383,Lactobacillus rhamnosus,GCF_007990855.1,assembly from type material,Lacticaseibacillus rhamnosus,10740,homotypic,98.82,0.45,true
+777383,Lactobacillus rhamnosus,GCF_900636965.1,assembly from type material,Lacticaseibacillus rhamnosus,10740,homotypic,98.86,0.45,true
+777404,Lactobacillus ultunensis,GCF_000159415.1,assembly from type material,Lactobacillus ultunensis,777404,self,98.23,0.81,true
+777404,Lactobacillus ultunensis,GCF_001436305.1,assembly from type material,Lactobacillus ultunensis,777404,self,98.23,0.81,true
+777536,Leuconostoc carnosum,GCF_014207505.1,assembly from type material,Leuconostoc carnosum,777536,self,98.25,0.52,true
+777536,Leuconostoc carnosum,GCF_019655915.1,assembly from type material,Leuconostoc carnosum,777536,self,98.25,0.05,true
+777536,Leuconostoc carnosum,GCF_053758825.1,assembly from type material,Leuconostoc carnosum,777536,self,98.25,0.52,true
+777537,Leuconostoc citreum,GCF_004354555.1,assembly from type material,Leuconostoc citreum,777537,self,99.65,1.63,true
+777537,Leuconostoc citreum,GCF_008326545.1,assembly from type material,Leuconostoc citreum,777537,self,99.65,1.49,true
+777541,Leuconostoc fallax,GCF_000165675.1,assembly from type material,Leuconostoc fallax,777541,self,78.69,1.44,false
+777541,Leuconostoc fallax,GCF_004354645.1,assembly from type material,Leuconostoc fallax,777541,self,97.28,1.83,true
+777541,Leuconostoc fallax,GCF_053758865.1,assembly from type material,Leuconostoc fallax,777541,self,97.28,1.83,true
+777545,Leuconostoc gasicomitatum,GCF_000196855.1,assembly from type material,Leuconostoc gasicomitatum,777545,self,99.22,,unknown
+777545,Leuconostoc gasicomitatum,GCF_019655955.1,assembly from type material,Leuconostoc gasicomitatum,777545,self,99.22,,unknown
+777545,Leuconostoc gasicomitatum,GCF_030161455.1,assembly from type material,Leuconostoc gasicomitatum,777545,self,99.22,,unknown
+777547,Leuconostoc inhae,GCF_019656015.1,assembly from type material,Leuconostoc inhae,777547,self,99.13,1.17,true
+777547,Leuconostoc inhae,GCF_054053905.1,assembly from type material,Leuconostoc inhae,777547,self,99.08,1.17,true
+777548,Leuconostoc lactis,GCF_014651235.1,assembly from type material,Leuconostoc lactis,777548,self,97.96,0.05,true
+777548,Leuconostoc lactis,GCF_019656035.1,assembly from type material,Leuconostoc lactis,777548,self,97.69,0.05,true
+777548,Leuconostoc lactis,GCF_054053885.1,assembly from type material,Leuconostoc lactis,777548,self,98.13,0.05,true
+777551,Leuconostoc mesenteroides subsp. cremoris,GCF_000160595.1,assembly from type material,Leuconostoc mesenteroides subsp. cremoris,777551,self,91.89,0.19,true
+777551,Leuconostoc mesenteroides subsp. cremoris,GCF_007992255.1,assembly from type material,Leuconostoc mesenteroides subsp. cremoris,777551,self,91.44,0.19,true
+777551,Leuconostoc mesenteroides subsp. cremoris,GCF_053759745.1,assembly from type material,Leuconostoc mesenteroides subsp. cremoris,777551,self,90.98,0.19,true
+777552,Leuconostoc mesenteroides subsp. dextranicum,GCF_001047695.1,assembly from type material,Leuconostoc mesenteroides subsp. dextranicum,777552,self,93.49,2.91,true
+777552,Leuconostoc mesenteroides subsp. dextranicum,GCF_007990145.1,assembly from type material,Leuconostoc mesenteroides subsp. dextranicum,777552,self,93.33,1.45,true
+777552,Leuconostoc mesenteroides subsp. dextranicum,GCF_053759705.1,assembly from type material,Leuconostoc mesenteroides subsp. dextranicum,777552,self,93.46,1.45,true
+777553,Leuconostoc mesenteroides subsp. mesenteroides,GCF_000014445.1,assembly from type material,Leuconostoc mesenteroides subsp. mesenteroides,777553,self,98.56,0.19,true
+777553,Leuconostoc mesenteroides subsp. mesenteroides,GCF_007990165.1,assembly from type material,Leuconostoc mesenteroides subsp. mesenteroides,777553,self,97.69,0.19,true
+777553,Leuconostoc mesenteroides subsp. mesenteroides,GCF_029823215.1,assembly from type material,Leuconostoc mesenteroides,777549,homotypic,98.41,1.1,true
+777553,Leuconostoc mesenteroides subsp. mesenteroides,GCF_053758445.1,assembly from type material,Leuconostoc mesenteroides subsp. mesenteroides,777553,self,98.6,0.19,true
+777553,Leuconostoc mesenteroides subsp. mesenteroides,GCF_900461615.1,assembly from type material,Leuconostoc mesenteroides,777549,homotypic,98.11,1.1,true
+777558,Leuconostoc pseudomesenteroides,GCF_012396745.1,assembly from type material,Leuconostoc pseudomesenteroides,777558,self,98.76,0.68,true
+777558,Leuconostoc pseudomesenteroides,GCF_014634745.1,assembly from type material,Leuconostoc pseudomesenteroides,777558,self,98.57,0.68,true
+777558,Leuconostoc pseudomesenteroides,GCF_016127255.1,assembly from type material,Leuconostoc pseudomesenteroides,777558,self,98.76,0.68,true
+777558,Leuconostoc pseudomesenteroides,GCF_029823355.1,assembly from type material,Leuconostoc pseudomesenteroides,777558,self,98.76,0.68,true
+777558,Leuconostoc pseudomesenteroides,GCF_053758765.1,assembly from type material,Leuconostoc pseudomesenteroides,777558,self,98.57,0.68,true
+778968,Oenococcus kitaharae,GCF_000241055.1,assembly from type material,Oenococcus kitaharae,778968,self,98.05,0.07,true
+778968,Oenococcus kitaharae,GCF_000428085.1,assembly from type material,Oenococcus kitaharae,778968,self,98.05,0.07,true
+778968,Oenococcus kitaharae,GCF_054053805.1,assembly from type material,Oenococcus kitaharae,778968,self,98.05,0.07,true
+778969,Oenococcus oeni,GCF_000309445.1,assembly from type material,Oenococcus oeni,778969,self,97.35,0.89,true
+778969,Oenococcus oeni,GCF_000372485.1,assembly from type material,Oenococcus oeni,778969,self,97.35,0.89,true
+779168,Paralactobacillus selangorensis,GCF_001436805.1,assembly from type material,Lactobacillus selangorensis,789589,homotypic,97.93,1.3,true
+779168,Paralactobacillus selangorensis,GCF_001437205.1,assembly from type material,Lactobacillus selangorensis,789589,homotypic,97.93,0.98,true
+779204,Pediococcus acidilactici,GCF_000146325.1,assembly designated as neotype,Pediococcus acidilactici,779204,self,96.1,0.36,true
+779204,Pediococcus acidilactici,GCF_012396515.1,assembly designated as neotype,Pediococcus acidilactici,779204,self,96.1,0.36,true
+779204,Pediococcus acidilactici,GCF_014651255.1,assembly designated as neotype,Pediococcus acidilactici,779204,self,96.56,0.36,true
+779204,Pediococcus acidilactici,GCF_016726765.1,assembly designated as neotype,Pediococcus acidilactici,779204,self,96.1,0.36,true
+779204,Pediococcus acidilactici,GCF_029823335.1,assembly designated as neotype,Pediococcus acidilactici,779204,self,96.1,0.36,true
+779204,Pediococcus acidilactici,GCF_053758745.1,assembly designated as neotype,Pediococcus acidilactici,779204,self,96.56,0.36,true
+779205,Pediococcus cellicola,GCF_001438655.1,assembly from type material,Pediococcus cellicola,779205,self,87.27,7.64,false
+779205,Pediococcus cellicola,GCF_007989045.1,assembly from type material,Pediococcus cellicola,779205,self,87.27,7.64,false
+779205,Pediococcus cellicola,GCF_042657445.1,assembly from type material,Pediococcus cellicola,779205,self,87.27,7.64,false
+779207,Pediococcus claussenii,GCF_000237995.1,assembly from type material,Pediococcus claussenii,779207,self,99.67,0.36,true
+779207,Pediococcus claussenii,GCF_001436905.1,assembly from type material,Pediococcus claussenii,779207,self,99.67,0.36,true
+779208,Pediococcus damnosus,GCF_001437255.1,assembly from type material,Pediococcus damnosus,779208,self,90.26,8.34,false
+779208,Pediococcus damnosus,GCF_039535515.1,assembly from type material,Pediococcus damnosus,779208,self,90.26,9.05,false
+779212,Pediococcus inopinatus,GCF_001438725.1,assembly from type material,Pediococcus inopinatus,779212,self,91.18,9.02,false
+779212,Pediococcus inopinatus,GCF_002982135.1,assembly from type material,Pediococcus inopinatus,779212,self,91.18,9.73,false
+779213,Pediococcus parvulus,GCF_007990205.1,assembly from type material,Pediococcus parvulus,779213,self,90.37,5.6,false
+779213,Pediococcus parvulus,GCF_014651215.1,assembly from type material,Pediococcus parvulus,779213,self,90.19,5.46,false
+779213,Pediococcus parvulus,GCF_053758685.1,assembly from type material,Pediococcus parvulus,779213,self,90.37,5.46,false
+779214,Pediococcus pentosaceus,GCF_001437285.1,assembly from type material,Pediococcus pentosaceus,779214,self,93.8,1.77,true
+779214,Pediococcus pentosaceus,GCF_004354495.1,assembly from type material,Pediococcus pentosaceus,779214,self,93.8,2.29,true
+779214,Pediococcus pentosaceus,GCF_007992275.1,assembly from type material,Pediococcus pentosaceus,779214,self,93.8,1.77,true
+779214,Pediococcus pentosaceus,GCF_016127775.1,assembly from type material,Pediococcus pentosaceus,779214,self,93.8,1.26,true
+779214,Pediococcus pentosaceus,GCF_029823395.1,assembly from type material,Pediococcus pentosaceus,779214,self,93.8,1.77,true
+779214,Pediococcus pentosaceus,GCF_054053745.1,assembly from type material,Pediococcus pentosaceus,779214,self,93.8,1.77,true
+779219,Pediococcus stilesii,GCF_001437075.1,assembly from type material,Pediococcus stilesii,779219,self,97.51,4.82,true
+783089,Weissella cibaria,GCF_000193635.1,assembly from type material,Weissella cibaria,783089,self,98.77,,unknown
+783089,Weissella cibaria,GCF_005405525.1,assembly from type material,Weissella cibaria,783089,self,98.77,,unknown
+783090,Weissella confusa,GCF_001436895.1,assembly from type material,Weissella confusa,783090,self,98.53,0.58,true
+783090,Weissella confusa,GCF_053758465.1,assembly from type material,Weissella confusa,783090,self,98.73,0.58,true
+783090,Weissella confusa,GCF_965135865.1,assembly from type material,Weissella confusa,783090,self,98.73,0.58,true
+783091,Weissella halotolerans,GCF_000420365.1,assembly from type material,Weissella halotolerans,783091,self,98.28,,unknown
+783091,Weissella halotolerans,GCF_001436865.1,assembly from type material,Weissella halotolerans,783091,self,98.28,,unknown
+783092,Weissella hellenica,GCF_005405545.1,assembly from type material,Weissella hellenica,783092,self,97.69,0.26,true
+783092,Weissella hellenica,GCF_006540065.1,assembly from type material,Weissella hellenica,783092,self,97.69,0.26,true
+783092,Weissella hellenica,GCF_012396435.1,assembly from type material,Weissella hellenica,783092,self,97.69,0.26,true
+783092,Weissella hellenica,GCF_054053625.1,assembly from type material,Weissella hellenica,783092,self,97.69,0.26,true
+783093,Weissella kandleri,GCF_001438705.1,assembly from type material,Weissella kandleri,783093,self,97.53,0.07,true
+783095,Weissella koreensis,GCF_000277645.1,assembly from type material,Weissella koreensis,783095,self,98.05,15.14,false
+783096,Weissella minor,GCF_001437425.1,assembly from type material,Weissella minor,783096,self,98.63,1.63,true
+783097,Weissella paramesenteroides,GCF_000160575.1,assembly from type material,Weissella paramesenteroides,783097,self,98.77,,unknown
+783097,Weissella paramesenteroides,GCF_053758625.1,assembly from type material,Weissella paramesenteroides,783097,self,98.77,,unknown
+783098,Weissella soli,GCF_001761545.1,assembly from type material,Weissella soli,783098,self,98.03,2,true
+783098,Weissella soli,GCF_007991555.1,assembly from type material,Weissella soli,783098,self,98.03,2,true
+783098,Weissella soli,GCF_012396465.1,assembly from type material,Weissella soli,783098,self,98.03,2,true
+783098,Weissella soli,GCF_054053585.1,assembly from type material,Weissella soli,783098,self,98.03,2,true
+783099,Weissella thailandensis,GCF_003363255.1,assembly from type material,Weissella thailandensis,783099,self,97.6,1.58,true
+783099,Weissella thailandensis,GCF_005405465.1,assembly from type material,Weissella thailandensis,783099,self,97.6,1.58,true
+783099,Weissella thailandensis,GCF_007992575.1,assembly from type material,Weissella thailandensis,783099,self,97.6,1.58,true
+783099,Weissella thailandensis,GCF_012396385.1,assembly from type material,Weissella thailandensis,783099,self,97.6,1.58,true
+783099,Weissella thailandensis,GCF_042431685.1,assembly from type material,Weissella thailandensis,783099,self,97.6,1.58,true
+783099,Weissella thailandensis,GCF_053758525.1,assembly from type material,Weissella thailandensis,783099,self,97.6,1.58,true
+783100,Weissella viridescens,GCA_900460455.1,assembly from type material,Weissella viridescens,783100,self,38.72,1.89,false
+783100,Weissella viridescens,GCF_001437355.1,assembly from type material,Weissella viridescens,783100,self,95.35,1.21,true
+783100,Weissella viridescens,GCF_001460875.1,assembly from type material,Weissella viridescens,783100,self,94.58,1.39,true
+783100,Weissella viridescens,GCF_053758495.1,assembly from type material,Weissella viridescens,783100,self,95.45,1.21,true
+784155,Leuconostoc kimchii,GCF_000092505.1,assembly from type material,Leuconostoc kimchii,784155,self,98.01,0.06,true
+785578,Pediococcus ethanolidurans,GCF_001437405.1,assembly from type material,Pediococcus ethanolidurans,785578,self,91.8,9.33,false
+785578,Pediococcus ethanolidurans,GCF_007991575.1,assembly from type material,Pediococcus ethanolidurans,785578,self,91.8,9.33,false
+785578,Pediococcus ethanolidurans,GCF_900111205.1,assembly from type material,Pediococcus ethanolidurans,785578,self,91.77,9.33,false
+786444,Pediococcus siamensis,GCF_047220215.1,assembly from type material,Pediococcus siamensis,786444,self,89.57,6.47,false
+787000,Leuconostoc holzapfelii,GCF_012396485.1,assembly from type material,Leuconostoc holzapfelii,787000,self,99.13,0.83,true
+787000,Leuconostoc holzapfelii,GCF_019655995.1,assembly from type material,Leuconostoc holzapfelii,787000,self,99.13,0.83,true
+787000,Leuconostoc holzapfelii,GCF_053758845.1,assembly from type material,Leuconostoc holzapfelii,787000,self,99.13,0.83,true
+787521,Fructobacillus fructosus,GCF_000185045.1,assembly from type material,Fructobacillus fructosus,787521,self,90.17,,unknown
+787521,Fructobacillus fructosus,GCF_001047095.2,assembly from type material,Fructobacillus fructosus,787521,self,91.15,,unknown
+787521,Fructobacillus fructosus,GCF_001438695.1,assembly from type material,Fructobacillus fructosus,787521,self,90.5,,unknown
+787522,Fructobacillus ficulneus,GCF_001047075.2,assembly from type material,Fructobacillus ficulneus,787522,self,91.46,1.17,true
+787523,Fructobacillus durionis,GCF_042652945.1,assembly from type material,Fructobacillus durionis,787523,self,91.68,0.65,true
+787523,Fructobacillus durionis,GCF_900112405.1,assembly from type material,Fructobacillus durionis,787523,self,91.68,0.65,true
+787524,Fructobacillus pseudoficulneus,GCF_001047115.2,assembly from type material,Fructobacillus pseudoficulneus,787524,self,92.48,0.49,true
+787524,Fructobacillus pseudoficulneus,GCF_900108455.1,assembly from type material,Fructobacillus pseudoficulneus,787524,self,92.69,0.49,true
+787651,Pediococcus argentinicus,GCF_001437605.1,assembly from type material,Pediococcus argentinicus,787651,self,91.34,3.38,true
+787651,Pediococcus argentinicus,GCF_007992295.1,assembly from type material,Pediococcus argentinicus,787651,self,91.34,3.38,true
+787651,Pediococcus argentinicus,GCF_012396535.1,assembly from type material,Pediococcus argentinicus,787651,self,91.34,4.04,true
+787651,Pediococcus argentinicus,GCF_053758425.1,assembly from type material,Pediococcus argentinicus,787651,self,90.62,3.33,true
+787854,Leuconostoc palmae,GCF_019656075.1,assembly from type material,Leuconostoc palmae,787854,self,96.58,0.08,true
+787854,Leuconostoc palmae,GCF_053759585.1,assembly from type material,Leuconostoc palmae,787854,self,96.58,0.08,true
+788055,Lactobacillus taiwanensis,GCF_001436695.1,assembly from type material,Lactobacillus taiwanensis,788055,self,99.35,0.16,true
+788332,Lactobacillus equicursoris,GCA_001311765.1,assembly from type material,Lactobacillus equicursoris,788332,self,43.7,,false
+788332,Lactobacillus equicursoris,GCF_000312645.1,assembly from type material,Lactobacillus equicursoris,788332,self,99.03,3,true
+788332,Lactobacillus equicursoris,GCF_001434815.1,assembly from type material,Lactobacillus equicursoris,788332,self,99.03,0.65,true
+789139,Fructobacillus tropaeoli,GCF_001047135.2,assembly from type material,Fructobacillus tropaeoli,789139,self,90.93,0.63,true
+789562,Weissella ceti,GCF_018394055.1,assembly from type material,Weissella ceti,789562,self,98.14,0.09,true
+789697,Lactobacillus gigeriorum,GCF_000296855.1,assembly from type material,Lactobacillus gigeriorum,789697,self,98.39,0.18,true
+789697,Lactobacillus gigeriorum,GCF_001436575.1,assembly from type material,Lactobacillus gigeriorum,789697,self,98.39,0.16,true
+789871,Leuconostoc miyukkimchii,GCF_019656055.1,assembly from type material,Leuconostoc miyukkimchii,789871,self,99.22,0.94,true
+790436,Lactobacillus hominis,GCF_000296835.1,assembly from type material,Lactobacillus hominis,790436,self,96.43,0.16,true
+790436,Lactobacillus hominis,GCF_001436125.1,assembly from type material,Lactobacillus hominis,790436,self,96.43,0.16,true
+790630,Weissella oryzae,GCF_000691805.2,assembly from type material,Weissella oryzae,790630,self,97.53,1.2,true
+790985,Weissella diestrammenae,GCF_014397255.1,assembly from type material,Weissella diestrammenae,790985,self,95.83,1.66,true
+791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_000387565.1,assembly from type material,Lactobacillus delbrueckii subsp. jakobsenii,791167,self,98.3,,unknown
+791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_001437485.1,assembly from type material,Lactobacillus delbrueckii subsp. jakobsenii,791167,self,98.93,,unknown
+791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_001888925.1,assembly from type material,Lactobacillus delbrueckii subsp. jakobsenii,791167,self,98.93,1.51,true
+791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_004354615.1,assembly from type material,Lactobacillus delbrueckii subsp. jakobsenii,791167,self,98.93,,unknown
+791484,Lactobacillus apis,GCF_002837055.1,assembly from type material,Lactobacillus apis,791484,self,92.07,0.32,true
+791484,Lactobacillus apis,GCF_014635365.1,assembly from type material,Lactobacillus apis,791484,self,97.74,0.32,true
+791678,Leuconostoc gelidum subsp. gelidum,GCF_000166715.1,assembly from type material,Leuconostoc gelidum subsp. gelidum,791678,self,97.46,0.46,true
+791680,Leuconostoc gelidum subsp. aenigmaticum,GCF_019655935.1,assembly from type material,Leuconostoc gelidum subsp. aenigmaticum,791680,self,88.44,6.32,false
+791680,Leuconostoc gelidum subsp. aenigmaticum,GCF_020089505.1,assembly from type material,Leuconostoc gelidum subsp. aenigmaticum,791680,self,88.44,6.32,false
+791680,Leuconostoc gelidum subsp. aenigmaticum,GCF_054053925.1,assembly from type material,Leuconostoc gelidum subsp. aenigmaticum,791680,self,88.44,6.34,false
+791838,Lactobacillus rodentium,GCF_003423665.1,assembly from type material,Lactobacillus rodentium,791838,self,95.38,0.16,true
+791838,Lactobacillus rodentium,GCF_024622425.1,assembly from type material,Lactobacillus rodentium,791838,self,95.16,0.16,true
+791838,Lactobacillus rodentium,GCF_042432715.1,assembly from type material,Lactobacillus rodentium,791838,self,95.38,0.16,true
+792161,Lactobacillus melliventris,GCF_042679465.1,assembly from type material,Lactobacillus melliventris,792161,self,97.74,0.99,true
+792162,Lactobacillus kimbladii,GCF_042664975.1,assembly from type material,Lactobacillus kimbladii,792162,self,97.66,0.78,true
+792164,Lactobacillus kullabergensis,GCF_042663105.1,assembly from type material,Lactobacillus kullabergensis,792164,self,97.48,0.78,true
+792325,Weissella uvarum,GCF_016908785.1,assembly from type material,Weissella uvarum,792325,self,97.01,1.55,true
+792325,Weissella uvarum,GCF_023657405.1,assembly from type material,Weissella uvarum,792325,self,97.01,1.55,true
+792760,Oenococcus alcoholitolerans,GCA_000769695.1,assembly from type material,Oenococcus alcoholitolerans,792760,self,,,unknown
+792971,Convivina intestini,GCF_003096575.1,assembly from type material,Convivina intestini,792971,self,91.53,0.08,true
+792972,Lactobacillus bombicola,GCF_002916915.1,assembly from type material,Lactobacillus bombicola,792972,self,97.42,0.16,true
+792972,Lactobacillus bombicola,GCF_900112665.1,assembly from type material,Lactobacillus bombicola,792972,self,97.42,0.16,true
+792973,Weissella bombi,GCF_005405505.1,assembly from type material,Weissella bombi,792973,self,97.95,0.15,true
+792973,Weissella bombi,GCF_900094835.1,assembly from type material,Weissella bombi,792973,self,97.95,0.15,true
+793096,Leuconostoc rapi,GCF_016908715.1,assembly from type material,Leuconostoc rapi,793096,self,98.85,1.81,true
+793096,Leuconostoc rapi,GCF_019656095.1,assembly from type material,Leuconostoc rapi,793096,self,98.85,1.81,true
+795089,Lactobacillus colini,GCF_017874575.1,assembly from type material,Lactobacillus colini,795089,self,98.39,0.16,true
+795520,Leuconostoc mesenteroides subsp. jonggajibkimchii,GCF_001886915.1,assembly from type material,Leuconostoc mesenteroides subsp. jonggajibkimchii,795520,self,92.85,0.61,true
+795521,Leuconostoc suionicum,GCF_001891125.1,assembly from type material,Leuconostoc suionicum,795521,self,98.66,0.55,true
+795521,Leuconostoc suionicum,GCF_053758785.1,assembly from type material,Leuconostoc suionicum,795521,self,98.66,0.55,true
+797958,Lactobacillus paragasseri,GCF_003307275.1,assembly from type material,Lactobacillus paragasseri,797958,self,99.27,0.16,true
+797958,Lactobacillus paragasseri,GCF_003584685.1,assembly from type material,Lactobacillus paragasseri,797958,self,99.27,0.16,true
+797958,Lactobacillus paragasseri,GCF_029823055.1,assembly from type material,Lactobacillus paragasseri,797958,self,99.27,0.16,true
+9809,Philodulcilactobacillus myokonensis,GCF_027923585.1,assembly from type material,Philodulcilactobacillus myokonensis,9809,self,96.02,0.33,true
+9834,Limosilactobacillus caccae,GCF_900156885.1,assembly from type material,Limosilactobacillus caccae,9834,self,99.35,,unknown

@@ -1,0 +1,23 @@
+name: ltdb_classifier
+# Channels: conda-forge and bioconda only. The Anaconda "defaults" channel was listed here but
+# supplied zero of this environment's packages (verified: 53 conda-forge, 3 pypi, 2 bioconda), so
+# it is dropped. Listing it gained nothing and required accepting Anaconda's Terms of Service,
+# which carries commercial-use conditions.
+channels:
+  - conda-forge
+  - bioconda
+# Every dependency is pinned. An unpinned entry makes two builds of this file two different
+# environments, and the version that produced a deposited result is then unrecoverable.
+dependencies:
+  - numpy=2.4.6
+  - pytest=9.1.1
+  - pandas=3.0.3
+  - biopython=1.87
+  - scikit-learn=1.9.0
+  - fastani=1.34
+  - scipy=1.17.1
+  - vsearch=2.31.0
+  - python=3.11
+  - pip
+  - pip:
+      - parasail==1.3.4

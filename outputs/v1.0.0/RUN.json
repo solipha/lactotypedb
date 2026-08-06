@@ -1,0 +1,79 @@
+{
+  "locked_snapshot_date": "2026-07-11",
+  "outputs": {
+    "changelog_v1.0.0.csv": "59cb97725820d8c0897c637f347be994d97a228d4a88d5c47b2795de90b5478d",
+    "deliverables_summary.csv": "1918ae2adf800e0833778ffb3311d804f6ff837a4a2b24d1ee91f74d13e6672e",
+    "lactotypedb.fasta": "1692c05f9c17e92ae18b6a7eb05672a86ad50819af8ccd3f7a2ce8314d8d69d5",
+    "regions/README.md": "3e843ea2ee6fb0581dbc375dd6d6ce2af34b7be11babcc30a3a132945a5c05aa",
+    "regions/fallback/V1-V2.fasta": "302f96483043c59c1cb61541b5e27ba7f0ddc158992ea127f44e98e61d22628c",
+    "regions/fallback/V1-V3.fasta": "4c78344d9c2515348838321fa06990e8b90d8a63d81d5bfd1395dca66ee96052",
+    "regions/fallback/V3-V4.fasta": "611d415b842a65dabe4a5fb5aa4540ec19848ee3392ec7020e8535a1ca11539c",
+    "regions/fallback/V3-V5.fasta": "99de7335bdb7cbbc6c8e6b04678edd46c35c3fe418232ad362ce1e5f29f3b5b9",
+    "regions/fallback/V3.fasta": "89725a1f333c08d555c981045e07ed53267cd791183053f59dde28b849cce9d5",
+    "regions/fallback/V4-V5.fasta": "109ee1f5454458710f0939f56f8e867162aaf8356a69e53421edeb11dbd5dfd2",
+    "regions/fallback/V4.fasta": "f80cb8117010a2e569efd9d20ab962fedffdf4f9f42113b66e47a199f5584b7d",
+    "regions/fallback/V5-V6.fasta": "559765843f9ad83291d434c0d9d6c8c10ffd596be88e0f74c63773fd709904a4",
+    "regions/fallback/V6.fasta": "b8a67a4af41c4e2b4c6b313921453cb64f4ba3708507b0ff155a6317de0be73f",
+    "regions/fallback_pool.fasta": "736b5c127d4029df00750fd856e3ec9a29618372f4bd466eecbc50ba322427fb",
+    "regions/reference/V1-V2.fasta": "cc4ce66917b7a1ce99c5947e1cbc58defbd1f397b1b741735d58a05e24cf6bf2",
+    "regions/reference/V1-V3.fasta": "094799ad84ed1e158b1e0e1a9168b2eb5824f7aeb8dedd4d561d82ecb32064a5",
+    "regions/reference/V3-V4.fasta": "a36722b1a0a0511587a0de89e409bf05c910ab10e54c8cbd6bac38eaad0db6d4",
+    "regions/reference/V3-V5.fasta": "c1db1973a0c0ad37ac74aede0ba4614d2d5f65a48f357335ef82f796104456e8",
+    "regions/reference/V3.fasta": "b468d1764ff0204a8fca02e76654f855fe5cbf980f78766dfea752974a06c6e8",
+    "regions/reference/V4-V5.fasta": "0797d6961c2ecf3a36b477c83211ffbab4b03376975a625552342c1a22f8ee32",
+    "regions/reference/V4.fasta": "dd3b555bd333f5f4774bc4fbc60bda4c1cee30899eea741d600ce6c745298a96",
+    "regions/reference/V5-V6.fasta": "c3c76b6484835dfd7238097b5754fcdd10a11f67ca36ffd90af51a53e3320c6b",
+    "regions/reference/V6.fasta": "a43d58563d21cffa7c3421653d8b0d65f76d5ba42d129d7a3ffbc5e165421161",
+    "tables/ani_coherence_type_genomes.csv": "aafc72654c361e4947a95609b499f836e70f3fbdabd9fa4864946a4646bc31bc",
+    "tables/ani_type_genome_pairs.csv": "488a8c12791598afeec704d0b2ada71773e906e764d242a01d8aa3b2057843be",
+    "tables/assemblies.csv": "a980b88846334298cc06952b5e40b04faf50cb954e6214bcd85ab273873b46f2",
+    "tables/codes.csv": "dccdb79e31d0e0cf6266fcb4b6e66b69bc441e2fed91325dc44aacfd650a2179",
+    "tables/database_ledger.csv": "3b382297ad533f7c14ceaaf80d3d21d5f627cb2976a21014c4dfd282c5681c05",
+    "tables/database_universe_accounting.csv": "166e42a1725f1db71218d8c2f985be0df5fcea5686902815a58e0e76cb5d61a1",
+    "tables/database_universe_counts.csv": "4d1635740d4067d5a3ee0ee72f6b65c710e232d01ae851f0bbbdcf611e82128e",
+    "tables/fallback_pool.csv": "755870f2066d05f4b9dea26a4e6c0561fb9fb2de3ea4ca232417223765680f1c",
+    "tables/fallback_regions.csv": "3fc7d5f3be2b6f2eae7aa2aef231fdadb629a8b40b9bf0a4b0c5d3cc5c420624",
+    "tables/genome_ledger.csv": "39e7edf5879571ba15c9e0776f4c19a0e1490289724882ec65709dad0fed6e54",
+    "tables/operon_concordance.csv": "caac354cd2dc9dd4d6bf8343d597c1bb3e8949e03b2877a1e2a4f2f47aa33f83",
+    "tables/operons.csv": "68d8eee0e0d859875aeb6fa9fd1e5b4c0b4f1300be2f7636a53af274db0313db",
+    "tables/qc_contaminated_genomes.csv": "5bb10950b734a32da6726861f59dd03494669acff891bc43e4cbf8f9a0292050",
+    "tables/representative_genome.csv": "89254b0f58f7240322a34dd88bc73e5aa82d65f7149130a32a46d40325bcb428",
+    "tables/representatives.csv": "b96bcf1928e61c5fcf1f73e8e00cc83b0e415bd200d37d8117f7133d3234f7ec",
+    "tables/staging.csv": "16340f3292884108feefc65785d85c6d8fc2a2edfe041d8ff85cdddd468af653",
+    "tables/synonyms.csv": "b011a1b812886e8b47f8ec74c71c1a478558b3734e722a52fb4063cdba08e63e",
+    "tables/type_genome_ranking.csv": "7511f5cfacce2b55f0a847155c89042b43e74ce62d4e69aec150ee4d9be1e65f",
+    "tables/type_genomes.csv": "b9d9c48c2414e45ac54b038c712086936f56bdb763eb1b7a094cb6818f9f0253"
+  },
+  "sources": {
+    "assembly": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/ncbi_assembly/assembly_raw.json",
+      "sha256": "920e8624397ecfee2f7fb82803652b175db23c50203e278e4df8de0f5430711a"
+    },
+    "insdc_16s": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/insdc_16s/insdc_16s.fasta",
+      "sha256": "0ef95407f3c994d3b4121a4cabaf3a39ec72355e3386c4ba9a3e1b5ad86ab77f"
+    },
+    "lpsn": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/lpsn/lpsn_raw.json",
+      "sha256": "6b8b1ab71a87b320a55e0e184546fc949b4bd0c77b929fae2b30abd5e8fb07b5"
+    },
+    "nucleotide": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/lpsn_16s/lpsn_16s.fasta",
+      "sha256": "fb40b84ae6504db4ef6272674c9cc0c7bb6380aa073755183d94042082e98bf5"
+    },
+    "pgap": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/pgap/pgap.tar",
+      "sha256": "de932fece47fd7c96e5fe5325b07916a4c668462b807726a2d3c63266b56bb96"
+    },
+    "refseq_nr": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/refseq_nr/refseq_nr_16s.fasta",
+      "sha256": "cb45872cfab6855ab77a6387db14cf972fd8d1537c91b79d8a8c6bb288be273f"
+    }
+  }
+}

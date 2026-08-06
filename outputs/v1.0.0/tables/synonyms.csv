@@ -1,0 +1,340 @@
+syn_lpsn_id,syn_name,syn_status_kind,correct_lpsn_id,correct_name,relation,hops,shared_type_strains
+10626,Lactobacillus argentoratensis,synonym,14604,Lactiplantibacillus argentoratensis,homotypic,1,CCUG 50787;CIP 108320;DK0 22;DKO 22;DSM 16365;JCM 16169
+10657,Apilactobacillus kosoi,synonym,10644,Apilactobacillus micheneri,heterotypic,1,
+10710,Latilactobacillus sakei,correct name,10877,Latilactobacillus sakei subsp. sakei,homotypic,0,ATCC 15521;CCUG 30501;CIP 103139;DSM 20017;IFO 15893;LMG 13558;LMG 9468;NBIMCC 3453;NBRC 15893
+10715,Lentilactobacillus buchneri,correct name,14843,Lentilactobacillus buchneri subsp. buchneri,homotypic,0,CCUG 21532;CIP 103023;DSM 20057;JCM 1115;LMG 6892;NCAIM B.01145;NRRL B-1837;VKM B-1599
+10719,Companilactobacillus salsicarnum,synonym,10698,Companilactobacillus mishanensis,heterotypic,1,
+10740,Lacticaseibacillus rhamnosus,synonym,777383,Lactobacillus rhamnosus,homotypic,1,ATCC 7469;CCUG 21452;CIP A157;DSM 20021;IFO 3425;JCM 1136;LMG 6400;NBIMCC 1010;NBRC 3425;NCAIM B.01147;NCCB 46033;NCDO 243;NCFB 243;NCIB 6375;NCIMB 6375;NCTC 12953;NRRL B-442;VKM B-57;VKM B-574
+10746,Loigolactobacillus coryniformis,correct name,10879,Loigolactobacillus coryniformis subsp. coryniformis,homotypic,0,ATCC 25602;CCUG 30666;CIP 103133;DSM 20001;JCM 1164;LMG 9196;NRRL B-4391
+10757,Holzapfelia floricola,synonym,36028,Holzapfeliella floricola,homotypic,1,DSM 23037;JCM 16512;LMG 29183;NRIC 774;Ryu1-2
+10793,Lacticaseibacillus paracasei,correct name,10882,Lacticaseibacillus paracasei subsp. paracasei,homotypic,0,ATCC 25302;CCUG 32212;CIP 103918;DSM 20008;DSM 20020;DSM 5622;IFO 15889;JCM 8130;LMG 13087;NBIMCC 8458;NBRC 15889;NCDO 151;NCFB 151;NCIMB 700151
+10803,Lentilactobacillus rapi,correct name,29889,Lentilactobacillus rapi subsp. rapi,homotypic,0,DSM 19907;JCM 15042;NRIC 743;YIT 11204
+10805,Limosilactobacillus reuteri,correct name,17794,Limosilactobacillus reuteri subsp. reuteri,homotypic,0,ATCC 23272;CCUG 33624;CIP 101887;DSM 20016;F 275;IFO 15892;JCM 1112;LMG 13557;LMG 9213;NBIMCC 9069;NBRC 15892;NRRL B-14171
+10822,Lactobacillus kaifaensis,synonym,10690,Paucilactobacillus kaifaensis,homotypic,1,778-3;CCM 8929;LMG 31177;NCIMB 15191
+10871,Lactobacillus songbeiensis,synonym,10691,Lactiplantibacillus songbeiensis,homotypic,1,398-2;CCM 8931;LMG 31174;NCIMB 15189
+10876,Lactiplantibacillus plantarum subsp. plantarum,synonym of its species,10708,Lactiplantibacillus plantarum,homotypic,0,ATCC 14917;CCUG 30503;CIP 103151;DSM 20174;IFO 15891;JCM 1149;LMG 6907;NBRC 15891;NCIB 11974;NCIMB 11974;NRRL B-4496
+10883,Lactiplantibacillus plantarum subsp. argentoratensis,synonym,14604,Lactiplantibacillus argentoratensis,homotypic,1,CCUG 50787;CIP 108320;DK0 22;DKO 22;DSM 16365;JCM 16169
+10943,Lactobacillus uvarum,synonym,10823,Liquorilactobacillus uvarum,homotypic,1,8;CECT 7335;DSM 19971;JCM 16870;Lb8
+10944,Lactobacillus malefermentans,synonym,10872,Secundilactobacillus malefermentans,homotypic,1,CCUG 32206;CIP 103367;DSM 5705;IFO 15905;JCM 12497;LMG 11455;NBRC 15905;NCDO 1410;NCFB 1410;NCIMB 701410;Strain D2 MF1
+10945,Lactobacillus dongliensis,synonym,10692,Lactiplantibacillus dongliensis,homotypic,1,218-3;CCM 8932;LMG 31173;NCIMB 15184
+10946,Lactobacillus daowaiensis,synonym,10693,Lactiplantibacillus daowaiensis,homotypic,1,203-3;CCM 8933;LMG 31172;NCIMB 15183
+10947,Lactobacillus nangangensis,synonym,10694,Lactiplantibacillus nangangensis,homotypic,1,381-7;CCM 8930;NCIMB 15186
+10948,Lactobacillus daoliensis,synonym,10695,Lactiplantibacillus daoliensis,homotypic,1,116-1A;CCM 8934;LMG 31171;NCIMB 15181
+10949,Lactobacillus pingfangensis,synonym,10696,Lactiplantibacillus pingfangensis,homotypic,1,382-1;CCM 8935;LMG 31176;NCIMB 15187
+11069,Lactobacillus halodurans,synonym,10718,Companilactobacillus halodurans,homotypic,1,DSM 109452;LMG 31402;TMW 1.2172
+11070,Lactobacillus salsicarnum,synonym,10698,Companilactobacillus mishanensis,heterotypic,1,
+18766,Companilactobacillus suantsaicola,synonym,12970,Companilactobacillus suantsaicola,homotypic,1,BCRC 81127;NBRC 113530;R7
+18767,Levilactobacillus suantsaiihabitans,synonym,12998,Levilactobacillus suantsaiihabitans,homotypic,1,BCRC 81129;NBRC 113532;R19
+18769,Lactiplantibacillus garii,synonym,12997,Lactiplantibacillus garii,homotypic,1,DSM 108249;FI11369;NCIMB 15148
+18884,Lactobacillus buchneri subsp. buchneri,synonym,14843,Lentilactobacillus buchneri subsp. buchneri,homotypic,1,CCUG 21532;CIP 103023;DSM 20057;JCM 1115;LMG 6892;NCAIM B.01145;NRRL B-1837;VKM B-1599
+30167,Nicolia spurrieriana,synonym,37511,Nicoliella spurrieriana,homotypic,1,LMG 32134;NBRC 114992;SGEP1_A5
+37312,Lactobacillus futsaii subsp. futsaii,synonym,,,out_of_family,1,
+38999,Philodulcilactobacillus myokoensis,misspelling,9809,Philodulcilactobacillus myokonensis,homotypic,1,DSM 112857;NBRC 115064;WR16-4
+41192,Lentilactobacillus dabitei,synonym,28390,Lentilactobacillus rapi subsp. dabitei,homotypic,1,GDMCC 1.2566;IMAU80584;JCM 34647
+4647,Lactobacillus futsaii subsp. chongqingii,misspelling,37313,Lactobacillus futsaii subsp. chongqingensis,homotypic,1,CCTCC AB 2017187;CQ16Z1;Chongqingii CQ16Z1;KCTC 21089
+51251,Lacticaseibacillus zeae subsp. zeae,in need of a replacement,,Lacticaseibacillus zeae,out_of_scope,0,
+5226,Lactobacillus zhachilii,synonym,10664,Companilactobacillus zhachilii,homotypic,1,GDMCC 1.1417;HBUAS52074;KCTC 21106
+5235,Lactobacillus mulengensis,synonym,10665,Levilactobacillus mulengensis,homotypic,1,112-3;CCM 8909;KCTC 21123;LMG 31049;NCIMB 15174
+5236,Lactobacillus fujinensis,synonym,10666,Levilactobacillus fujinensis,homotypic,1,218-6;CCM 8908;KCTC 21134;LMG 31067;NCIMB 15171
+5237,Lactobacillus tongjiangensis,synonym,10667,Levilactobacillus tongjiangensis,homotypic,1,218-10;CCM 8905;KCTC 21135;LMG 31055;NCIMB 15167
+5238,Lactobacillus fuyuanensis,synonym,10668,Levilactobacillus fuyuanensis,homotypic,1,244-4;CCM 8906;KCTC 21137;LMG 31052;NCIMB 15168
+5239,Lactobacillus tangyuanensis,synonym,10669,Levilactobacillus tangyuanensis,homotypic,1,137-3;CCM 8907;KCTC 21125;LMG 31053;NCIMB 15170
+5240,Lactobacillus huananensis,synonym,10670,Levilactobacillus huananensis,homotypic,1,151-2B;CCM 8913;KCTC 21129;LMG 31063;NCIMB 15164
+5241,Lactobacillus lindianensis,synonym,10671,Levilactobacillus lindianensis,homotypic,1,220-4;CCM 8902;KCTC 21136;NCIMB 15163
+5242,Lactobacillus zhaoyuanensis,synonym,10672,Loigolactobacillus zhaoyuanensis,homotypic,1,187-3;CCM 8910;NCIMB 15172
+5243,Lactobacillus jiayinensis,synonym,10673,Loigolactobacillus jiayinensis,homotypic,1,257-1;CCM 8904;LMG 31065;NCIMB 15166
+5244,Lactobacillus baoqingensis,synonym,10674,Lacticaseibacillus baoqingensis,homotypic,1,47-3;CCM 8903;LMG 31064;NCIMB 15165
+5245,Lactobacillus jixianensis,synonym,10675,Lacticaseibacillus jixianensis,homotypic,1,159-4;CCM 8911;NCIMB 15175
+53169,Lactobacillus amylovorus subsp. animalis,synonym,55631,Lactobacillus amylovorus subsp. animalium,homotypic,1,BF125;DSM 115528;MAFF 212522
+5328,Lactobacillus huachuanensis,synonym,10676,Companilactobacillus huachuanensis,homotypic,1,395-6.2;CCM 8927;LMG 31179;NCIMB 15188
+5334,Weissella cryptocerci,synonym,28167,Periweissella cryptocerci,homotypic,1,26KH-42;KACC 18423;NBRC 113066
+5516,Lactobacillus zhongbaensis,synonym,10697,Companilactobacillus zhongbaensis,homotypic,1,CCM 8892;LMG 31045;M1575;NCIMB 15149
+5517,Lactobacillus mishanensis,synonym,10698,Companilactobacillus mishanensis,homotypic,1,256-3;CCM 8901;LMG 31048;NCIMB 15160
+5518,Lactobacillus hulinensis,synonym,10699,Companilactobacillus hulinensis,homotypic,1,8-1(1);CCM 8898;KCTC 21115;LMG 31047;NCIMB 15156
+5519,Lactobacillus jidongensis,synonym,10700,Companilactobacillus jidongensis,homotypic,1,204-8;CCM 8900;KCTC 21133;LMG 31054;NCIMB 15159
+5520,Lactobacillus baiquanensis,synonym,10701,Companilactobacillus baiquanensis,homotypic,1,184-8;CCM 8895;KCTC 21131;LMG 31050;NCIMB 15152
+5521,Lactobacillus kedongensis,synonym,10702,Companilactobacillus kedongensis,homotypic,1,116-2;CCM 8899;KCTC 21124;LMG 31051;NCIMB 15158
+5522,Lactobacillus keshanensis,synonym,10703,Companilactobacillus keshanensis,homotypic,1,33-7;CCM 8936;KCTC 21118;LMG 31166;NCIMB 15153
+5523,Lactobacillus bayanensis,synonym,10704,Lapidilactobacillus bayanensis,homotypic,1,54-5;CCM 8894;NCIMB 15151
+5524,Lactobacillus yilanensis,synonym,10705,Agrilactobacillus yilanensis,homotypic,1,54-2;CCM 8896;KCTC 21120;LMG 31058;NCIMB 15154
+69311,Lactobacillus maltaromaticus,synonym,,,out_of_family,1,
+70938,Leuconostoc dextranicus,misspelling,777552,Leuconostoc mesenteroides subsp. dextranicum,homotypic,2,ATCC 19255;CCUG 21966;CCUG 30065;CIP 102423;DSM 20484;JCM 9700;LMG 6908;NBIMCC 1397;NBRC 100495;NCAIM B.01658;NCDO 529;NCIB 12007;NCIMB 12007;NRRL B-3469;VKM B-1225
+7276,Lactobacillus achengensis,synonym,10678,Lapidilactobacillus achengensis,homotypic,1,247-4;CCM 8897;CCTCC AB 2018410;LMG 31059;NCIMB 15155
+7277,Lactobacillus angrenensis,synonym,10679,Levilactobacillus angrenensis,homotypic,1,CCM 8893;CCTCC AB 2018402;LMG 31046;M1530-1;NCIMB 15150
+7278,Lactobacillus binensis,synonym,10680,Loigolactobacillus binensis,homotypic,1,735-2;CCM 8925;LMG 31186;NCIMB 15190
+7279,Lactobacillus daqingensis,synonym,10681,Lacticaseibacillus daqingensis,homotypic,1,143-4(a);CCM 8948;CCTCC 2018390;JCM 33273;NCIMB 15173
+7280,Lactobacillus gannanensis,synonym,10682,Lapidilactobacillus gannanensis,homotypic,1,143-1;CCM 8937;CCTCC AB 2018409;NCIMB 15157
+7281,Lactobacillus hegangensis,synonym,10683,Lacticaseibacillus hegangensis,homotypic,1,73-4;CCM 8912;CCTCC AB 2018407;NCIMB 15177
+7282,Lactobacillus mulanensis,synonym,10684,Lapidilactobacillus mulanensis,homotypic,1,143-6;CCM 8951;CCTCC AB 2018411;JCM 33274;NCIMB 15162
+7283,Lactobacillus suibinensis,synonym,10685,Lacticaseibacillus suibinensis,homotypic,1,247-3;JCM 33275;NCIMB 15176
+7284,Lactobacillus wuchangensis,synonym,10686,Lapidilactobacillus wuchangensis,homotypic,1,17-4;CCM 8946;CCTCC AB 2018406;JCM 33271;NCIMB 15161
+7285,Lactobacillus yichunensis,synonym,10687,Lacticaseibacillus yichunensis,homotypic,1,33-1;CCM 8947;CCTCC 2018405;JCM 33272;NCIMB 15169
+7496,Lactobacillus bombintestini,synonym,18676,Apilactobacillus bombintestini,homotypic,1,BHWM-4;KACC 19317;NBRC 113067
+7497,Lactobacillus buchneri subsp. silagei,synonym,14713,Lentilactobacillus buchneri subsp. silagei,homotypic,1,DSM 107969;JCM 32599;SG 162
+7498,Lactobacillus zhaodongensis,synonym,14603,Lacticaseibacillus zhaodongensis,homotypic,1,1206-1;CCM 8981;CCTCC AB 2019200;LMG 31620
+7592,Lactobacillus suantsaicola,synonym,12970,Companilactobacillus suantsaicola,homotypic,1,BCRC 81127;NBRC 113530;R7
+7593,Lactobacillus suantsaiihabitans,synonym,12998,Levilactobacillus suantsaiihabitans,homotypic,1,BCRC 81129;NBRC 113532;R19
+7691,Lactobacillus garii,synonym,12997,Lactiplantibacillus garii,homotypic,1,DSM 108249;FI11369;NCIMB 15148
+777243,Lactobacillus acidipiscis,synonym,10724,Ligilactobacillus acidipiscis,homotypic,1,CCUG 46556;CIP 106750;FS60-1;HSCC 1411;JCM 10692;NBRC 102163;NRIC 300;PCU 207;TISTR 1386
+777245,Lactobacillus agilis,synonym,10725,Ligilactobacillus agilis,homotypic,1,CCUG 31450;CIP 101264;DSM 20509;JCM 1187;LMG 9186;NRRL B-14856
+777246,Lactobacillus algidus,synonym,10874,Dellaglioa algida,homotypic,1,CIP 106688;DSM 15638;IP 106688;JCM 10491;LMG 19872;M6A9
+777247,Lactobacillus alimentarius,synonym,10726,Companilactobacillus alimentarius,homotypic,1,ATCC 29643;CCUG 30672;CIP 102986;DSM 20249;JCM 1095;LMG 9187;NBIMCC 3315
+777249,Lactobacillus amylophilus,synonym,10727,Amylolactobacillus amylophilus,homotypic,1,ATCC 49845;CCUG 30137;CIP 102988;DSM 20533;IFO 15881;JCM 1125;LMG 6900;NBRC 15881;NCAIM B.01457;NRRL B-4437;NRRL B-4476
+777250,Lactobacillus amylovorus,correct name,53168,Lactobacillus amylovorus subsp. amylovorus,homotypic,0,ATCC 33620;CCUG 27201;CIP 102989;DSM 20531;JCM 1126;LMG 9496;NBIMCC 3349;NCAIM B.01458;NRRL B-4540
+777251,Lactobacillus animalis,synonym,10729,Ligilactobacillus animalis,homotypic,1,1535;ATCC 35046;CCUG 33906;CIP 103152;DSM 20602;IFO 15882;JCM 5670;LMG 9843;NBRC 15882;NCDO 2425;NCFB 2425;NCIMB 13278;NRRL B-14176
+777252,Lactobacillus antri,synonym,10730,Limosilactobacillus antri,homotypic,1,CCUG 48456;DSM 16041;JCM 15950;Kx146A4;LMG 22111
+777253,Lactobacillus apodemi,synonym,10731,Ligilactobacillus apodemi,homotypic,1,ASB1;CIP 108913;DSM 16634;JCM 16172
+777255,Lactobacillus arizonensis,synonym,10708,Lactiplantibacillus plantarum,heterotypic,1,
+777256,Lactobacillus aviarius subsp. araffinosus,synonym,10734,Ligilactobacillus araffinosus,homotypic,1,ATCC 43235;CCUG 32231;CIP 103145;DSM 20653;JCM 5667;Strain ML2
+777257,Lactobacillus aviarius subsp. aviarius,orphaned subspecies,10733,Ligilactobacillus aviarius,homotypic,1,ATCC 43234;CCUG 32230;CIP 103144;DSM 20655;JCM 5666;LMG 10753;NBRC 102162;Strain 75
+777258,Lactobacillus backii,synonym,10835,Loigolactobacillus backii,homotypic,1,DSM 18080;JCM 18665;L1062;LMG 23555
+777259,Lactobacillus bavaricus,synonym,10877,Latilactobacillus sakei subsp. sakei,heterotypic,1,
+777260,Lactobacillus bifermentans,synonym,10735,Loigolactobacillus bifermentans,homotypic,1,ATCC 35409;CCUG 32234;CIP 102811;DSM 20003;JCM 1094;LMG 9845
+777263,Lactobacillus brevis,synonym,10875,Levilactobacillus brevis,homotypic,1,14 Bb14T;Bb14;CCUG 30670;CIP 102806;DSM 20054;JCM 1059;LMG 6906;LMG 7944;NBIMCC 3448;NCTC 13728;NCTC 13768;NRRL B-4527
+777265,Lactobacillus buchneri,synonym,14843,Lentilactobacillus buchneri subsp. buchneri,homotypic,1,CCUG 21532;CIP 103023;DSM 20057;JCM 1115;LMG 6892;NCAIM B.01145;NRRL B-1837;VKM B-1599
+777266,Lactobacillus bulgaricus,synonym,777292,Lactobacillus delbrueckii subsp. bulgaricus,homotypic,1,ATCC 11842;CCUG 41390;CIP 101027;DSM 20081;IFO 13953;JCM 1002;LMG 13551;LMG 6901;NBIMCC 1132;NBRC 13953;NCTC 12712;VKM B-1923
+777267,Lactobacillus carnis,synonym,,,out_of_family,1,
+777268,Lactobacillus casei,synonym,10711,Lacticaseibacillus casei,homotypic,1,ATCC 393T;BCRC 10697;CCRC 10697;CCUG 21451;CECT 475;CIP 103137;DSM 20011;Hucker03;IAM 12473;IFO 15883;KCTC 3109;LMG 6904;NBIMCC 3485;NBRC 15883;NCIB 11970;NCIMB 11970;NRRL B-1922;Orla-Jensen 7;OrlandL-323;Tittsler303
+777269,Lactobacillus casei subsp. alactosus,synonym,777272,Lactobacillus casei subsp. pseudoplantarum,heterotypic,1,
+777270,Lactobacillus casei subsp. casei,orphaned subspecies,10711,Lacticaseibacillus casei,homotypic,1,ATCC 393T;BCRC 10697;CCRC 10697;CCUG 21451;CECT 475;CIP 103137;DSM 20011;Hucker03;IAM 12473;IFO 15883;KCTC 3109;LMG 6904;NBIMCC 3485;NBRC 15883;NCIB 11970;NCIMB 11970;NRRL B-1922;Orla-Jensen 7;OrlandL-323;Tittsler303
+777273,Lactobacillus casei subsp. rhamnosus,synonym,777383,Lactobacillus rhamnosus,homotypic,1,ATCC 7469;CCUG 21452;CIP A157;DSM 20021;IFO 3425;JCM 1136;LMG 6400;NBIMCC 1010;NBRC 3425;NCAIM B.01147;NCCB 46033;NCDO 243;NCFB 243;NCIB 6375;NCIMB 6375;NCTC 12953;NRRL B-442;VKM B-57;VKM B-574
+777274,Lactobacillus casei subsp. tolerans,synonym,10878,Lacticaseibacillus paracasei subsp. tolerans,homotypic,1,7/74;ATCC 25599;CCUG 34829;CIP 102994;CIP 103024;DSM 20258;IFO 15906;JCM 1171;LMG 9191;NBRC 15906;NCDO 2774;NCFB 2774;NCIB 9709;NCIMB 9709;formerly NCDO 2742;formerly NCFB 2774
+777275,Lactobacillus catenaformis,synonym,,,out_of_family,1,
+777277,Lactobacillus cellobiosus,synonym,10741,Limosilactobacillus fermentum,heterotypic,1,
+777279,Lactobacillus coleohominis,synonym,10743,Limosilactobacillus coleohominis,homotypic,1,CCUG 44007;CIP 106820;DSM 14060;JCM 11550
+777280,Lactobacillus collinoides,synonym,10744,Secundilactobacillus collinoides,homotypic,1,ATCC 27612;CCUG 32259;CIP 103008;DSM 20515;JCM 1123;LMG 9194
+777281,Lactobacillus concavus,synonym,10745,Lapidilactobacillus concavus,homotypic,1,C-5-1;CGMCC 1.5017;DSM 17758;JCM 14153;LMG 22739
+777282,Lactobacillus confusus,synonym,783090,Weissella confusa,homotypic,1,ATCC 10881;BCRC 14002;CCRC 14002;CCUG 30113;CIP 103172;CIP 54.169;DSM 20196;JCM 1093;LMG 9497;NCDO 1586;NCFB 1586;NCIB 9311;NCIMB 9311;NRRL B-1064;TCC 10881
+777283,Lactobacillus coryniformis subsp. coryniformis,synonym,10879,Loigolactobacillus coryniformis subsp. coryniformis,homotypic,1,ATCC 25602;CCUG 30666;CIP 103133;DSM 20001;JCM 1164;LMG 9196;NRRL B-4391
+777284,Lactobacillus coryniformis subsp. torquens,synonym,10880,Loigolactobacillus coryniformis subsp. torquens,homotypic,1,ATCC 25600;CCUG 30667;CIP 103134;DSM 20004;JCM 1166;LMG 9197;NRRL B-4390
+777286,Lactobacillus curvatus,synonym,10748,Latilactobacillus curvatus,homotypic,1,ATCC 25601;CCUG 30669;CIP 102992;DSM 20019;IFO 15884;JCM 1096;LMG 13553;LMG 9198;NBIMCC 3452;NBRC 15884;NRRL B-4562
+777287,Lactobacillus curvatus subsp. curvatus,orphaned subspecies,10748,Latilactobacillus curvatus,homotypic,1,ATCC 25601;CCUG 30669;CIP 102992;DSM 20019;IFO 15884;JCM 1096;LMG 13553;LMG 9198;NBIMCC 3452;NBRC 15884;NRRL B-4562
+777288,Lactobacillus curvatus subsp. melibiosus,synonym,10881,Latilactobacillus sakei subsp. carnosus,heterotypic,1,
+777289,Lactobacillus cypricasei,synonym,10724,Ligilactobacillus acidipiscis,heterotypic,1,
+777291,Lactobacillus delbrueckii,correct name,777293,Lactobacillus delbrueckii subsp. delbrueckii,homotypic,0,ATCC 9649;CCUG 34222;CIP 57.8;DSM 20074;IFO 3202;JCM 1012;LMG 6412;NBIMCC 2449;NBRC 3202;NCDO 213;NCFB 213;NCIB 8130;NCIMB 8130;NRRL B-763;VKM B-1596
+777296,Lactobacillus diolivorans,synonym,10750,Lentilactobacillus diolivorans,homotypic,1,DSM 14421;JCM 12183;JKD6;LMG 19667
+777297,Lactobacillus divergens,synonym,,,out_of_family,1,
+777298,Lactobacillus durianis,synonym,10716,Paucilactobacillus vaccinostercus,heterotypic,1,
+777299,Lactobacillus equi,synonym,10751,Ligilactobacillus equi,homotypic,1,ATCC BAA-261;CCUG 47129;DSM 15833;JCM 10991;YIT 455
+777301,Lactobacillus farciminis,synonym,10754,Companilactobacillus farciminis,homotypic,1,ATCC 29644;CCUG 30671;CIP 103136;DSM 20184;JCM 1097;LMG 9200;NRRL B-4566
+777302,Lactobacillus ferintoshensis,synonym,10756,Lentilactobacillus parabuchneri,heterotypic,1,
+777303,Lactobacillus fermentum,synonym,10741,Limosilactobacillus fermentum,homotypic,1,ATCC 14931;CCUG 30138;CIP 102980;DSM 20052;IFO 15885;JCM 1173;LMG 6902;NBIMCC 9086;NBRC 15885;NCCB 46038;NCDO 1750;NCFB 1750;NCIB 11840;NCIMB 11840;NRRL B-4524
+777306,Lactobacillus fructivorans,synonym,10709,Fructilactobacillus fructivorans,homotypic,1,ATCC 8288;CCUG 32260;CIP 103042;DSM 20203;IFO 13954;JCM 1117;KCTC 3543;LMG 9201;NBRC 13954;NRRL B-1841
+777307,Lactobacillus fructosus,synonym,787521,Fructobacillus fructosus,homotypic,1,ATCC 13162;CCUG 32246;CIP 102985;DSM 20349;IFO 3516;JCM 1119;LMG 9498;NBRC 3516;NCIB 10784;NCIMB 10784;NRIC 1058;NRRL B-2041
+777308,Lactobacillus frumenti,synonym,10759,Limosilactobacillus frumenti,homotypic,1,CIP 106922;DSM 13145;JCM 11122;LMG 19473;TMW 1.666
+777309,Lactobacillus fuchuensis,synonym,10760,Latilactobacillus fuchuensis,homotypic,1,B5M10;CCUG 47133;DSM 14340;JCM 11249
+777312,Lactobacillus gastricus,synonym,10761,Limosilactobacillus gastricus,homotypic,1,CCUG 48454;DSM 16045;JCM 15952;Kx156A7;LMG 22113
+777313,Lactobacillus graminis,synonym,10763,Latilactobacillus graminis,homotypic,1,ATCC 51150;CCUG 32238;CIP 105164;DSM 20719;G90;G90(1);JCM 9503;LMG 9825;NRRL B-14857
+777315,Lactobacillus halotolerans,synonym,783091,Weissella halotolerans,homotypic,1,ATCC 35410;BCRC 14050;CCRC 14050;CCUG 33457;CECT 573;CIP 103005;DSM 20190;JCM 1114;LMG 9469;NRIC 1627;R61
+777316,Lactobacillus hammesii,synonym,10764,Levilactobacillus hammesii,homotypic,1,CCUG 51325;CIP 108387;DSM 16381;JCM 16170;LP38;TMW 1.1236
+777318,Lactobacillus harbinensis,synonym,10765,Schleiferilactobacillus harbinensis,homotypic,1,AHU 1762;DSM 16991;JCM 16178;NBRC 100982;SBT 10908
+777320,Lactobacillus heterohiochii,synonym,10709,Fructilactobacillus fructivorans,heterotypic,1,
+777321,Lactobacillus hilgardii,synonym,10767,Lentilactobacillus hilgardii,homotypic,1,ATCC 8290;CCUG 30140;CIP 103007;DSM 20176;IFO 15886;JCM 1155;LMG 6895;NBIMCC 3445;NBRC 15886;NRRL B-1843
+777322,Lactobacillus homohiochii,synonym,10709,Fructilactobacillus fructivorans,heterotypic,1,
+777325,Lactobacillus ingluviei,synonym,10769,Limosilactobacillus ingluviei,homotypic,1,CCUG 45722;JCM 12531;KR3;LMG 20380
+777330,Lactobacillus kandleri,synonym,783093,Weissella kandleri,homotypic,1,ATCC 51149;BCRC 14624;CCRC 14624;CCUG 32237;CIP 102809;DSM 20593;JCM 5817;L250;LMG 18979;NCDO 2753;NCFB 2753;NCIMB 702753;NRIC 1628
+777331,Lactobacillus kefiranofaciens,correct name,777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,homotypic,0,ATCC 43761;CCUG 32248;CIP 103307;DSM 5016;JCM 6985;LMG 19149;WT-2B
+777334,Lactobacillus kefirgranum,synonym,777333,Lactobacillus kefiranofaciens subsp. kefirgranum,homotypic,1,ATCC 51647;CCUG 39467;CCUG 49353;CIP 104241;DSM 10550;GCL 1701;JCM 8572;LMG 15132
+777335,Lactobacillus kefiri,synonym,10770,Lentilactobacillus kefiri,homotypic,1,A/K;ATCC 35411;CCUG 30673;CIP 103006;DSM 20587;IFO 15888;JCM 5818;LMG 9480;NBRC 15888
+777336,Lactobacillus kimchii,synonym,10772,Companilactobacillus kimchii,homotypic,1,AP1077;ATCC BAA-131;CCUG 45370;CIP 107019;DSM 13961;JCM 10707;KCTC 8903P;MT-1077
+777338,Lactobacillus kunkeei,synonym,10706,Apilactobacillus kunkeei,homotypic,1,ATCC 700308;DSM 12361;JCM 16173;strain YH-15
+777339,Lactobacillus lactis,synonym,777295,Lactobacillus delbrueckii subsp. lactis,homotypic,1,ATCC 12315;CCUG 31454;CIP 101028;DSM 20072;JCM 1248;LMG 7942;NBIMCC 1012;NBRC 102622;NRRL B-4525
+777341,Lactobacillus lindneri,synonym,10775,Fructilactobacillus lindneri,homotypic,1,CIP 102983;DSM 20690;JCM 11027;KPA;LMG 14528
+777344,Lactobacillus mali,synonym,10713,Liquorilactobacillus mali,homotypic,1,ATCC 27053;CCUG 30141;CCUG 32228;CIP 103142;DSM 20444;JCM 1116;LMG 6899;NBRC 102159;NCIB 10560;NCIMB 10560;NRRL B-4563;VKM B-1600
+777345,Lactobacillus maltaromicus,misspelling,,,out_of_family,2,
+777346,Lactobacillus manihotivorans,synonym,10776,Lacticaseibacillus manihotivorans,homotypic,1,CCUG 42894;CIP 105851;DSM 13343;JCM 12514;LMG 18010;OND 32
+777347,Lactobacillus mindensis,synonym,10777,Companilactobacillus mindensis,homotypic,1,CCUG 48642;DSM 14500;JCM 12532;LMG 21508;TMW 1.80
+777348,Lactobacillus minor,synonym,783096,Weissella minor,homotypic,1,3;ATCC 35412;DSM 20014
+777349,Lactobacillus minutus,synonym,,,out_of_family,1,
+777351,Lactobacillus mucosae,synonym,10778,Limosilactobacillus mucosae,homotypic,1,CCUG 43179;CIP 106485;DSM 13345;JCM 12515;S32
+777352,Lactobacillus murinus,synonym,10779,Ligilactobacillus murinus,homotypic,1,313;ATCC 35020;CCUG 33904;CIP 104818;CNRZ 220;DSM 20452;IFO 14221;JCM 1717;LMG 14189;NBIMCC 9068;NBRC 14221
+777353,Lactobacillus nagelii,synonym,10780,Liquorilactobacillus nagelii,homotypic,1,ATCC 700692;CCUG 43575;DSM 13675;JCM 12492;LuE10
+777354,Lactobacillus nantensis,synonym,10782,Companilactobacillus nantensis,homotypic,1,CIP 108546;DSM 16982;JCM 16171;LP33;TMW 1.1265
+777355,Lactobacillus oligofermentans,synonym,10786,Paucilactobacillus oligofermentans,homotypic,1,AMKR18;CCUG 52263;DSM 15707;JCM 16175;LMG 22743
+777356,Lactobacillus oris,synonym,10787,Limosilactobacillus oris,homotypic,1,5A1;5A1 of Hayward;ATCC 49062;CCUG 37396;CIP 103255;CIP 105162;DSM 4864;JCM 11028;JCM 7507;LMG 9848;NCDO 2160;NCFB 2160;NCIB 8831;NCIMB 8831
+777358,Lactobacillus panis,synonym,10790,Limosilactobacillus panis,homotypic,1,CCUG 37482;DSM 6035;JCM 11053
+777359,Lactobacillus pantheris,synonym,10791,Lacticaseibacillus pantheris,homotypic,1,A24-2-1;CGMCC 1.2826;DSM 15945;JCM 12539;LMG 21017
+777360,Lactobacillus parabrevis,synonym,10792,Levilactobacillus parabrevis,homotypic,1,ATCC 53295;LMG 11984
+777361,Lactobacillus parabuchneri,synonym,10756,Lentilactobacillus parabuchneri,homotypic,1,6E;ATCC 49374;CCUG 32261;CIP 103368;DSM 5707;JCM 12493;LMG 11457;NCDO 2748;NCFB 2748;NCIB 8838;NCIMB 8838
+777362,Lactobacillus paracasei subsp. paracasei,synonym,10882,Lacticaseibacillus paracasei subsp. paracasei,homotypic,1,ATCC 25302;CCUG 32212;CIP 103918;DSM 20008;DSM 20020;DSM 5622;IFO 15889;JCM 8130;LMG 13087;NBIMCC 8458;NBRC 15889;NCDO 151;NCFB 151;NCIMB 700151
+777363,Lactobacillus paracasei subsp. tolerans,synonym,10878,Lacticaseibacillus paracasei subsp. tolerans,homotypic,1,7/74;ATCC 25599;CCUG 34829;CIP 102994;CIP 103024;DSM 20258;IFO 15906;JCM 1171;LMG 9191;NBRC 15906;NCDO 2774;NCFB 2774;NCIB 9709;NCIMB 9709;formerly NCDO 2742;formerly NCFB 2774
+777364,Lactobacillus paracollinoides,synonym,10794,Secundilactobacillus paracollinoides,homotypic,1,DSM 15502;JCM 11969;LA2
+777365,Lactobacillus parakefir,misspelling,10796,Lentilactobacillus parakefiri,homotypic,2,ATCC 51648;CCUG 39468;CIP 104242;DSM 10551;GCL 1731;IFO 15890;JCM 8573;LMG 15133;NBRC 15890
+777366,Lactobacillus parakefiri,synonym,10796,Lentilactobacillus parakefiri,homotypic,1,ATCC 51648;CCUG 39468;CIP 104242;DSM 10551;GCL 1731;IFO 15890;JCM 8573;LMG 15133;NBRC 15890
+777367,Lactobacillus paralimentarius,synonym,10797,Companilactobacillus paralimentarius,homotypic,1,CCUG 43349;CIP 106794;DSM 13238;JCM 10415;LMG 19152;TB 1
+777368,Lactobacillus paraplantarum,synonym,10798,Lactiplantibacillus paraplantarum,homotypic,1,ATCC 700211;CCUG 35983;CIP 104668;CNRZ 1885;CST 10961;DSM 10667;JCM 12533;LMG 16673;NRRL B-23115
+777369,Lactobacillus parafarraginis,synonym,10795,Lentilactobacillus parafarraginis,homotypic,1,DSM 18390;JCM 14109;NRIC 677
+777372,Lactobacillus pentosus,synonym,10800,Lactiplantibacillus pentosus,homotypic,1,ATCC 8041;CCUG 33455;CIP 103156;DSM 20314;JCM 1558;LMG 10755;NCAIM B.01727;NCCB 32014;NCDO 363;NCFB 363;NCIB 8026;NCIMB 8026;NRRL B-227;NRRL B-473
+777373,Lactobacillus perolens,synonym,10712,Schleiferilactobacillus perolens,homotypic,1,DSM 12744;JCM 12534;L 532;L 533T;LMG 18936
+777374,Lactobacillus piscicola,synonym,,,out_of_family,1,
+777375,Lactobacillus plantarum,synonym,10708,Lactiplantibacillus plantarum,homotypic,1,ATCC 14917;CCUG 30503;CIP 103151;DSM 20174;IFO 15891;JCM 1149;LMG 6907;NBRC 15891;NCIB 11974;NCIMB 11974;NRRL B-4496
+777376,Lactobacillus plantarum subsp. argentoratensis,synonym,14604,Lactiplantibacillus argentoratensis,homotypic,1,CCUG 50787;CIP 108320;DK0 22;DKO 22;DSM 16365;JCM 16169
+777377,Lactobacillus plantarum subsp. plantarum,synonym,10708,Lactiplantibacillus plantarum,homotypic,1,ATCC 14917;CCUG 30503;CIP 103151;DSM 20174;IFO 15891;JCM 1149;LMG 6907;NBRC 15891;NCIB 11974;NCIMB 11974;NRRL B-4496
+777379,Lactobacillus pontis,synonym,10802,Limosilactobacillus pontis,homotypic,1,ATCC 51518;CCUG 33456;CIP 104232;DSM 8475;JCM 11051;LMG 14187;LTH 2587
+777381,Lactobacillus rennini,synonym,10804,Loigolactobacillus rennini,homotypic,1,CECT 5922;DSM 20253;JCM 14279
+777382,Lactobacillus reuteri,synonym,17794,Limosilactobacillus reuteri subsp. reuteri,homotypic,1,ATCC 23272;CCUG 33624;CIP 101887;DSM 20016;F 275;IFO 15892;JCM 1112;LMG 13557;LMG 9213;NBIMCC 9069;NBRC 15892;NRRL B-14171
+777384,Lactobacillus rimae,synonym,,,out_of_family,1,
+777385,Lactobacillus rossiae,synonym,10806,Furfurilactobacillus rossiae,homotypic,1,ATCC BAA-822;CS1;DSM 15814;JCM 16176
+777386,Lactobacillus ruminis,synonym,10807,Ligilactobacillus ruminis,homotypic,1,ATCC 27780;CCUG 39465;CIP 103153;DSM 20403;JCM 1152;LMG 10756;NBRC 102161;NRRL B-14853
+777387,Lactobacillus saerimneri,synonym,10808,Ligilactobacillus saerimneri,homotypic,1,CCUG 48462;DSM 16049;GDA154;JCM 15955;LMG 22087
+777388,Lactobacillus sakei,synonym,10877,Latilactobacillus sakei subsp. sakei,homotypic,1,ATCC 15521;CCUG 30501;CIP 103139;DSM 20017;IFO 15893;LMG 13558;LMG 9468;NBIMCC 3453;NBRC 15893
+777389,Lactobacillus sakei subsp. carnosus,synonym,10881,Latilactobacillus sakei subsp. carnosus,homotypic,1,CCUG 31331;CIP 105422;JCM 11031;LMG 17302;R 14b/a
+777390,Lactobacillus sakei subsp. sakei,synonym,10877,Latilactobacillus sakei subsp. sakei,homotypic,1,ATCC 15521;CCUG 30501;CIP 103139;DSM 20017;IFO 15893;LMG 13558;LMG 9468;NBIMCC 3453;NBRC 15893
+777391,Lactobacillus salivarius subsp. salicinius,synonym,10714,Ligilactobacillus salivarius,heterotypic,1,
+777392,Lactobacillus salivarius subsp. salivarius,orphaned subspecies,10714,Ligilactobacillus salivarius,homotypic,1,CCUG 31453;CIP 103140;DSM 20555;H066T;HAMBI 78;HAMBI 87;JCM 1231;LMG 9477;NBIMCC 1589;NRRL B-1949
+777393,Lactobacillus sanfranciscensis,synonym,10809,Fructilactobacillus sanfranciscensis,homotypic,1,ATCC 27651;CCUG 30143;CIP 103252;DSM 20451;JCM 5668;LMG 16002;NRRL B-3934;Strain L-12
+777394,Lactobacillus satsumensis,synonym,10810,Liquorilactobacillus satsumensis,homotypic,1,DSM 16230;JCM 12392;NRIC 604
+777395,Lactobacillus sharpeae,synonym,10813,Lacticaseibacillus sharpeae,homotypic,1,ATCC 49974;CCUG 39466;CIP 101266;DSM 20505;JCM 1186;LMG 9214;NRRL B-14855
+777396,Lactobacillus farraginis,synonym,10755,Lentilactobacillus farraginis,homotypic,1,DSM 18382;JCM 14108;NRIC 676
+777397,Lactobacillus sobrius,synonym,53168,Lactobacillus amylovorus subsp. amylovorus,heterotypic,1,
+777399,Lactobacillus spicheri,synonym,10816,Levilactobacillus spicheri,homotypic,1,DSM 15429;JCM 15956;LMG 21871;LTH 5753
+777400,Lactobacillus suebicus,synonym,10818,Paucilactobacillus suebicus,homotypic,1,ATCC 49375;CCUG 32233;CIP 103411;DSM 5007;I;JCM 9504;KCTC 3549;LMG 11408;WC-t4-15
+777401,Lactobacillus thermotolerans,synonym,10769,Limosilactobacillus ingluviei,heterotypic,1,
+777402,Lactobacillus trichodes,synonym,10709,Fructilactobacillus fructivorans,heterotypic,1,
+777403,Lactobacillus uli,synonym,,,out_of_family,1,
+777405,Lactobacillus vaccinostercus,synonym,10716,Paucilactobacillus vaccinostercus,homotypic,1,ATCC 33310;CCUG 30723;CIP 102807;DSM 20634;JCM 1716;LMG 9215;NCIB 11808;NCIMB 11808;NRIC 1075;TUA 055B;X-94
+777406,Lactobacillus vaginalis,synonym,10824,Limosilactobacillus vaginalis,homotypic,1,ATCC 49540;CCUG 31452;CIP 105932;DSM 5837;JCM 9505;LMG 12891;NCTC 12197
+777407,Lactobacillus versmoldensis,synonym,10825,Companilactobacillus versmoldensis,homotypic,1,ATCC BAA-478;DSM 14857;JCM 16174;KU-3;NCCB 100034
+777408,Lactobacillus vini,synonym,10826,Liquorilactobacillus vini,homotypic,1,CECT 5924;DSM 20605;JCM 14280;Mont 4
+777409,Lactobacillus viridescens,synonym,783100,Weissella viridescens,homotypic,1,ATCC 12706;BCRC 11650;CCM 56;CCRC 11650;CCUG 21533;CCUG 30502;CECT 283;CIP 102810;DSM 20410;IAM 13546;JCM 1174;LMG 3507;NBIMCC 8897;NCCB 71015;NCDO 1655;NCFB 1655;NCIB 8965;NCIMB 8965;NCTC 13770;NRIC 1536;NRRL B-1951;VKM B-1528
+777413,Lactobacillus vitulinus,synonym,,,out_of_family,1,
+777414,Lactobacillus xylosus,synonym,,,out_of_family,1,
+777415,Lactobacillus yamanashiensis,synonym,10713,Liquorilactobacillus mali,heterotypic,1,
+777416,Lactobacillus zeae,synonym,,Lacticaseibacillus zeae,out_of_scope,1,
+777534,Leuconostoc amelibiosum,synonym,777537,Leuconostoc citreum,heterotypic,1,
+777535,Leuconostoc argentinum,synonym,777548,Leuconostoc lactis,heterotypic,1,
+777539,Leuconostoc cremoris,synonym,777551,Leuconostoc mesenteroides subsp. cremoris,homotypic,1,ATCC 19254;CCUG 21965;CIP 103009;DSM 20346;JCM 16943;LMG 6909;NBIMCC 9090;NCDO 543;NCIB 12008;NCIMB 12008;NRRL B-3252;VKM B-1420
+777540,Leuconostoc dextranicum,synonym,777552,Leuconostoc mesenteroides subsp. dextranicum,homotypic,1,ATCC 19255;CCUG 21966;CCUG 30065;CIP 102423;DSM 20484;JCM 9700;LMG 6908;NBIMCC 1397;NBRC 100495;NCAIM B.01658;NCDO 529;NCIB 12007;NCIMB 12007;NRRL B-3469;VKM B-1225
+777542,Leuconostoc ficulneum,synonym,787522,Fructobacillus ficulneus,homotypic,1,DSM 13613;FS-1;JCM 12225;NRRL B-23447
+777543,Leuconostoc fructosum,synonym,787521,Fructobacillus fructosus,homotypic,1,ATCC 13162;CCUG 32246;CIP 102985;DSM 20349;IFO 3516;JCM 1119;LMG 9498;NBRC 3516;NCIB 10784;NCIMB 10784;NRIC 1058;NRRL B-2041
+777546,Leuconostoc gelidum,correct name,791678,Leuconostoc gelidum subsp. gelidum,homotypic,0,ATCC 49366;CCUG 30198;CCUG 32249;CCUG 32696;CIP 103318;DSM 5578;JCM 9697;LMG 18297;NCFB 2775;NCIMB 12897;SML 9
+777549,Leuconostoc mesenteroides,correct name,777553,Leuconostoc mesenteroides subsp. mesenteroides,homotypic,0,12954;ATCC 8293;CCUG 30066;CIP 102305;DSM 20343;HAMBI 2347;JCM 6124;LMG 6893;NBIMCC 3455;NBRC 100496;NRRL B-1118;NRRL B-3470;VKM B-1601
+777554,Leuconostoc oenos,misspelling,778969,Oenococcus oeni,homotypic,2,ATCC 23279;CCUG 30199;CCUG 32250;CIP 106144;DSM 20252;JCM 6125;LMG 9851;NBRC 100497;NCDO 1674;NCFB 1674;NCIMB 11648;NRRL B-3472
+777555,Leuconostoc paramesenteroides,synonym,783097,Weissella paramesenteroides,homotypic,1,ATCC 33313;CCUG 30068;CIP 102421;DSM 20288;JCM 9890;LMG 9852;NCDO 803;NCFB 803;NCIMB 13092;NRIC 1542;NRRL B-1186;NRRL B-3471
+777557,Leuconostoc pseudoficulneum,synonym,787524,Fructobacillus pseudoficulneus,homotypic,1,CECT 5759;DSM 15468;LC-51
+779209,Pediococcus dextrinicus,synonym,10749,Lapidilactobacillus dextrinicus,homotypic,1,ATCC 33087;CCUG 18834;CIP 103407;DSM 20335;JCM 5887;LMG 11485;NCIMB 701561;VKM B-1603
+779210,Pediococcus halophilus,synonym,,,out_of_family,1,
+779220,Pediococcus urinaeequi,synonym,,,out_of_family,1,
+783094,Weissella kimchii,synonym,783089,Weissella cibaria,heterotypic,1,
+784062,Lactobacillus acidifarinae,synonym,10723,Levilactobacillus acidifarinae,homotypic,1,CCM 7240;CCUG 50162;DSM 19394;JCM 15949;LMG 22200;R-19065
+784063,Lactobacillus aviarius,synonym,10733,Ligilactobacillus aviarius,homotypic,1,ATCC 43234;CCUG 32230;CIP 103144;DSM 20655;JCM 5666;LMG 10753;NBRC 102162;Strain 75
+784064,Lactobacillus coryniformis,synonym,10879,Loigolactobacillus coryniformis subsp. coryniformis,homotypic,1,ATCC 25602;CCUG 30666;CIP 103133;DSM 20001;JCM 1164;LMG 9196;NRRL B-4391
+784065,Lactobacillus kefir,misspelling,10770,Lentilactobacillus kefiri,homotypic,2,A/K;ATCC 35411;CCUG 30673;CIP 103006;DSM 20587;IFO 15888;JCM 5818;LMG 9480;NBRC 15888
+784066,Lactobacillus paracasei,synonym,10882,Lacticaseibacillus paracasei subsp. paracasei,homotypic,1,ATCC 25302;CCUG 32212;CIP 103918;DSM 20008;DSM 20020;DSM 5622;IFO 15889;JCM 8130;LMG 13087;NBIMCC 8458;NBRC 15889;NCDO 151;NCFB 151;NCIMB 700151
+784068,Lactobacillus rossii,misspelling,10806,Furfurilactobacillus rossiae,homotypic,2,ATCC BAA-822;CS1;DSM 15814;JCM 16176
+784069,Lactobacillus sake,misspelling,10877,Latilactobacillus sakei subsp. sakei,homotypic,2,ATCC 15521;CCUG 30501;CIP 103139;DSM 20017;IFO 15893;LMG 13558;LMG 9468;NBIMCC 3453;NBRC 15893
+784070,Lactobacillus sake subsp. carnosus,misspelling,10881,Latilactobacillus sakei subsp. carnosus,homotypic,2,CCUG 31331;CIP 105422;JCM 11031;LMG 17302;R 14b/a
+784071,Lactobacillus sake subsp. sake,misspelling,10877,Latilactobacillus sakei subsp. sakei,homotypic,2,ATCC 15521;CCUG 30501;CIP 103139;DSM 20017;IFO 15893;LMG 13558;LMG 9468;NBIMCC 3453;NBRC 15893
+784072,Lactobacillus salivarius,synonym,10714,Ligilactobacillus salivarius,homotypic,1,CCUG 31453;CIP 103140;DSM 20555;H066T;HAMBI 78;HAMBI 87;JCM 1231;LMG 9477;NBIMCC 1589;NRRL B-1949
+784073,Lactobacillus sanfrancisco,misspelling,10809,Fructilactobacillus sanfranciscensis,homotypic,2,ATCC 27651;CCUG 30143;CIP 103252;DSM 20451;JCM 5668;LMG 16002;NRRL B-3934;Strain L-12
+784074,Lactobacillus suntoryeus,synonym,777319,Lactobacillus helveticus,heterotypic,1,
+784075,Lactobacillus zymae,synonym,10827,Levilactobacillus zymae,homotypic,1,CCM 7241;CCUG 50163;DSM 19395;JCM 15957;LMG 22198;R-18615
+784154,Leuconostoc durionis,synonym,787523,Fructobacillus durionis,homotypic,1,CCUG 49949;D-24;DSM 19113;LAB 1679;LMG 22556
+785403,Lactobacillus siliginis,synonym,10814,Furfurilactobacillus siliginis,homotypic,1,DSM 22696;JCM 16155;KCTC 3985;M1-212;NBRC 101315
+785506,Lactobacillus ghanensis,synonym,10762,Liquorilactobacillus ghanensis,homotypic,1,CCUG 53453;DSM 18630;JCM 15611;L489
+785692,Lactobacillus amylotrophicus,synonym,10728,Amylolactobacillus amylotrophicus,homotypic,1,ATCC BAA-2226;DSM 20534;JCM 1124;LMG 11400;NRRL B-4436
+785920,Lactobacillus namurensis,synonym,10781,Levilactobacillus namurensis,homotypic,1,CCUG 52843;DSM 19117;JCM 15612;LMG 23583
+786118,Lactobacillus secaliphilus,synonym,10811,Limosilactobacillus secaliphilus,homotypic,1,CCUG 53218;DSM 17896;JCM 15613;TMW 1.1309
+786122,Lactobacillus composti,synonym,10873,Agrilactobacillus composti,homotypic,1,DSM 18527;JCM 14202;NRIC 689
+786434,Lactobacillus camelliae,synonym,10738,Lacticaseibacillus camelliae,homotypic,1,BCC 21233;DSM 22697;JCM 13995;MCH3-1;NRIC 672
+786435,Lactobacillus thailandensis,synonym,10820,Lacticaseibacillus thailandensis,homotypic,1,BCC 21235;DSM 22698;JCM 13996;MCH5-2;NRIC 671;PCU 272
+786496,Lactobacillus crustorum,synonym,10747,Companilactobacillus crustorum,homotypic,1,CCUG 53174;JCM 15951;LMG 23699
+786615,Lactobacillus hordei,synonym,10768,Liquorilactobacillus hordei,homotypic,1,DSM 19519;JCM 16179;LMG 24241;UCC128
+786757,Lactobacillus bobalius,synonym,10736,Companilactobacillus bobalius,homotypic,1,203;CECT 7310;DSM 19674;JCM 16180
+786759,Lactobacillus nodensis,synonym,10783,Companilactobacillus nodensis,homotypic,1,DSM 19682;JCM 14932;iz4b-1
+786991,Lactobacillus hayakitensis,synonym,10766,Ligilactobacillus hayakitensis,homotypic,1,DSM 18933;JCM 14209;KBL13
+787069,Pediococcus lolii,synonym,779204,Pediococcus acidilactici,heterotypic,1,
+787071,Weissella ghanensis,synonym,28048,Periweissella ghanensis,homotypic,1,215;DSM 19935;LMG 24286
+787088,Lactobacillus oeni,synonym,10785,Liquorilactobacillus oeni,homotypic,1,59b;CECT 7334;DSM 19972;JCM 18036
+787303,Lactobacillus ceti,synonym,10742,Ligilactobacillus ceti,homotypic,1,142-2;CCUG 53626;CECT 7185;DSM 22408;JCM 15609
+787304,Lactobacillus equigenerosi,synonym,10752,Limosilactobacillus equigenerosi,homotypic,1,DSM 18793;JCM 14505;NRIC 697
+787444,Lactobacillus senmaizukei,synonym,10812,Levilactobacillus senmaizukei,homotypic,1,DSM 21775;L13;NBRC 103853;TISTR 1847
+787617,Lactobacillus capillatus,synonym,10739,Liquorilactobacillus capillatus,homotypic,1,BCRC 17811;DSM 19910;JCM 15044;YIT 11306
+787678,Lactobacillus cacaonum,synonym,10737,Liquorilactobacillus cacaonum,homotypic,1,DSM 21116;LMG 24285
+787679,Lactobacillus fabifermentans,synonym,10753,Lactiplantibacillus fabifermentans,homotypic,1,DSM 21115;LMG 24284
+787747,Lactobacillus dextrinicus,synonym,10749,Lapidilactobacillus dextrinicus,homotypic,1,ATCC 33087;CCUG 18834;CIP 103407;DSM 20335;JCM 5887;LMG 11485;NCIMB 701561;VKM B-1603
+787787,Lactobacillus kisonensis,synonym,10773,Lentilactobacillus kisonensis,homotypic,1,DSM 19906;JCM 15041;NRIC 74;NRIC 741;YIT 11168
+787788,Lactobacillus otakiensis,synonym,10788,Lentilactobacillus otakiensis,homotypic,1,DSM 19908;JCM 15040;NRIC 742;YIT 11163
+787789,Lactobacillus rapi,synonym,29889,Lentilactobacillus rapi subsp. rapi,homotypic,1,DSM 19907;JCM 15042;NRIC 743;YIT 11204
+787790,Lactobacillus sunkii,synonym,10819,Lentilactobacillus sunkii,homotypic,1,DSM 19904;JCM 15039;NRIC 744;YIT 11161
+787832,Lactobacillus tucceti,synonym,10821,Companilactobacillus tucceti,homotypic,1,CECT 5920;DSM 20183;JCM 18037;R 19c
+788071,Lactobacillus aquaticus,synonym,10732,Liquorilactobacillus aquaticus,homotypic,1,CECT 7355;DSM 21051;IMCC 1736;JCM 16869
+788188,Lactobacillus sucicola,synonym,10817,Liquorilactobacillus sucicola,homotypic,1,DSM 21376;JCM 15457;NRIC 736
+788333,Lactobacillus similis,synonym,10815,Secundilactobacillus similis,homotypic,1,DSM 23365;JCM 2765;LMG 23904
+788678,Lactobacillus pobuzihii,synonym,10801,Ligilactobacillus pobuzihii,homotypic,1,DSM 28122;E100301;JCM 18084;KCTC 13174;NBRC 103219;RIFY 6501
+788732,Weissella fabaria,synonym,28169,Periweissella fabaria,homotypic,1,257;DSM 21416;LMG 24289
+788738,Weissella beninensis,synonym,28166,Periweissella beninensis,homotypic,1,2L24P13;DSM 22752;JCM 18047;LMG 25373
+788786,Lactobacillus paucivorans,synonym,10799,Levilactobacillus paucivorans,homotypic,1,DSM 22467;JCM 18045;LMG 25291;TMW 1.1424
+788794,Lactobacillus florum,synonym,10758,Fructilactobacillus florum,homotypic,1,DSM 22689;F9-1;JCM 16035;NRIC 771
+788950,Lactobacillus odoratitofui,synonym,10784,Secundilactobacillus odoratitofui,homotypic,1,BCRC 17810;DSM 19909;JCM 15043;YIT 11304
+789148,Lactobacillus kimchicus,synonym,10771,Secundilactobacillus kimchicus,homotypic,1,DCY 51;JCM 15530;KCTC 12976
+789149,Lactobacillus koreensis,synonym,10774,Levilactobacillus koreensis,homotypic,1,DCY 50;DSM 27983;JCM 16448;KCTC 13530
+789289,Lactobacillus floricola,synonym,36028,Holzapfeliella floricola,homotypic,1,DSM 23037;JCM 16512;LMG 29183;NRIC 774;Ryu1-2
+789500,Lactobacillus ozensis,synonym,10789,Apilactobacillus ozensis,homotypic,1,DSM 23829;JCM 17196.;strain Mizu2-1
+789589,Lactobacillus selangorensis,synonym,779168,Paralactobacillus selangorensis,homotypic,1,ATCC BAA-66;CCUG 43347;CIP 106482;DSM 13344;LMG 17710
+789723,Lactobacillus futsaii,synonym,10828,Companilactobacillus futsaii,homotypic,1,BCRC 80278;JCM 17355;YM0097
+789724,Lactobacillus saniviri,synonym,10829,Lacticaseibacillus saniviri,homotypic,1,DSM 24301;JCM 17471;YIT 12363
+789725,Lactobacillus senioris,synonym,10830,Lentilactobacillus senioris,homotypic,1,DSM 24302;JCM 17472;YIT 12364
+789836,Lactobacillus xiangfangensis,synonym,10832,Lactiplantibacillus xiangfangensis,homotypic,1,3.1.1;DSM 27103;LMG 26013;NCIMB 14687
+789869,Lactobacillus nasuensis,synonym,10831,Lacticaseibacillus nasuensis,homotypic,1,CGMCC 1.10801;DSM 26653;JCM 17158;SU 18
+789995,Leuconostoc mesenteroides subsp. suionicum,synonym,795521,Leuconostoc suionicum,homotypic,1,ATCC 9135;DSM 20241;LMG 8159;NBIMCC 8971;NCIMB 6992
+790155,Lactobacillus brantae,synonym,10833,Lacticaseibacillus brantae,homotypic,1,ATCC BAA-2142;DSM 23927;LMG 26001;SL1108
+790291,Lactobacillus delbrueckii subsp. sunkii,synonym,46842,Lactobacillus delbrueckii subsp. allosunkii,homotypic,1,DSM 24966;JCM 17838;KCTC 15515;YIT 11221
+790659,Lactobacillus kimchiensis,synonym,10834,Companilactobacillus kimchiensis,homotypic,1,DSM 24716;JCM 17702;KACC 15533;L133
+790716,Weissella fabalis,synonym,28168,Periweissella fabalis,homotypic,1,CCUG 61217;CCUG 61472;DSM 28407;LMG 26217;M75
+790752,Lactobacillus porcinae,synonym,10836,Lacticaseibacillus porcinae,homotypic,1,CCUG 62266;DSM 28071;LMG 26767;R-42633
+790753,Lactobacillus shenzhenensis,synonym,10837,Schleiferilactobacillus shenzhenensis,homotypic,1,CCTCC M 2011481;DSM 28193;KACC 16878;LY 73
+790964,Lactobacillus hokkaidonensis,synonym,10838,Paucilactobacillus hokkaidonensis,homotypic,1,DSM 26202;JCM 18461;LOOC260
+790965,Lactobacillus curieae,synonym,10839,Lentilactobacillus curieae,homotypic,1,CCTCC M 2011381;JCM 18524;S1L19
+791016,Lactobacillus oryzae,synonym,10840,Secundilactobacillus oryzae,homotypic,1,DSM 26518;JCM 18671;SG 293
+791124,Lactobacillus yonginensis,synonym,10841,Levilactobacillus yonginensis,homotypic,1,DSM 29216;JCM 18023;KACC 16236;THK-V8
+791157,Lactobacillus iwatensis,synonym,10842,Loigolactobacillus iwatensis,homotypic,1,DSM 26942;IWT246;JCM 18838
+791275,Lactobacillus heilongjiangensis,synonym,10843,Companilactobacillus heilongjiangensis,homotypic,1,DSM 28069;LMG 26166;NCIMB 14701;S4-3
+791360,Lactobacillus faecis,synonym,10844,Ligilactobacillus faecis,homotypic,1,AFL13-2;DSM 23956;JCM 17300
+791361,Lactobacillus silagei,synonym,10845,Secundilactobacillus silagei,homotypic,1,DSM 27022;IWT126;JCM 19001
+791404,Lactobacillus mudanjiangensis,synonym,10846,Lactiplantibacillus mudanjiangensis,homotypic,1,11050;CCUG 62991;DSM 28402;LMG 27194
+791405,Lactobacillus songhuajiangensis,synonym,10847,Lacticaseibacillus songhuajiangensis,homotypic,1,7-19;CCUG 62990;DSM 28401;LMG 27191;NCIMB 14832
+791406,Lactobacillus nenjiangensis,synonym,10848,Paucilactobacillus nenjiangensis,homotypic,1,11102;LMG 27192;NCIMB 14833
+791679,Leuconostoc gelidum subsp. gasicomitatum,synonym,777545,Leuconostoc gasicomitatum,homotypic,1,CCUG 46042;CECT 5767;DSM 15947;JCM 12535;LMG 18811;NBRC 113245;TB 1-10
+792019,Lactobacillus bombi,synonym,10849,Bombilactobacillus bombi,homotypic,1,BTLCH M1/2;CCM 8440;DSM 26517
+792043,Lactobacillus furfuricola,synonym,10850,Companilactobacillus furfuricola,homotypic,1,DSM 27174;JCM 18764;NRIC 900;Nu 27
+792133,Lactobacillus sicerae,synonym,10851,Liquorilactobacillus sicerae,homotypic,1,CECT 8227;CUPV261;KCTC 21012
+792158,Lactobacillus apinorum,synonym,10852,Apilactobacillus apinorum,homotypic,1,CCUG 63287;DSM 26257;Fhon13;Fhon13N
+792159,Lactobacillus mellifer,synonym,10707,Bombilactobacillus mellifer,homotypic,1,Bin4;Bin4N;CCUG 63291;DSM 26254
+792160,Lactobacillus mellis,synonym,10853,Bombilactobacillus mellis,homotypic,1,CCUG 63289;DSM 26255;Hon2;Hon2N
+792355,Lactobacillus gorillae,synonym,10855,Limosilactobacillus gorillae,homotypic,1,DSM 28356;JCM 19575;KZ01
+792441,Lactobacillus formosensis,synonym,10856,Companilactobacillus formosensis,homotypic,1,BCRC 80582;NBRC 109509;S215
+792888,Lactobacillus mixtipabuli,synonym,10857,Secundilactobacillus mixtipabuli,homotypic,1,DSM 28580;IWT30;JCM 19805
+793064,Lactobacillus plajomi,synonym,10858,Lactiplantibacillus plajomi,homotypic,1,BCC 38054;NB53;NBRC 107333
+793065,Lactobacillus modestisalitolerans,synonym,10859,Lactiplantibacillus modestisalitolerans,homotypic,1,BCC 38191;NB446;NBRC 107235
+793346,Lactobacillus vespulae,synonym,10860,Fructilactobacillus vespulae,homotypic,1,DCY 75;JCM 19742;KCTC 21023
+793581,Weissella jogaejeotgali,synonym,783099,Weissella thailandensis,heterotypic,1,
+793589,Lactobacillus herbarum,synonym,10861,Lactiplantibacillus herbarum,homotypic,1,CCTCC AB 2015090;DSM 100358;TCF032-E4
+793750,Lactobacillus wasatchensis,synonym,10862,Paucilactobacillus wasatchensis,homotypic,1,DSM 29958;LMG 28678;WDC04
+793760,Lactobacillus insicii,synonym,10863,Companilactobacillus insicii,homotypic,1,CECT 8802;DSM 29801;TMW 1.2011
+794917,Lactobacillus ixorae,synonym,10865,Fructilactobacillus ixorae,homotypic,1,LMG 29008;NBRC 111239;PCU 346;Ru20-1;TISTR 2381
+795698,Lactobacillus caviae,synonym,10866,Limosilactobacillus caviae,homotypic,1,CCM 8609;DSM 100239;LMG 28780;MOZM2
+795856,Lactobacillus cerevisiae,synonym,10867,Levilactobacillus cerevisiae,homotypic,1,2301;DSM 100836;LMG 29073;TUM BP 140423000-2250
+795862,Lactobacillus silagincola,synonym,10868,Secundilactobacillus silagincola,homotypic,1,DSM 102973;IWT5;JCM 31144;MAFF 516359
+795864,Lactobacillus pentosiphilus,synonym,10869,Secundilactobacillus pentosiphilus,homotypic,1,DSM 102974;IWT25;JCM 31145;MAFF 516360
+796076,Lactobacillus curtus,synonym,10870,Furfurilactobacillus curtus,homotypic,1,JCM 31185;VTT E-94560
+796309,Lactobacillus allii,synonym,10527,Companilactobacillus allii,homotypic,1,JCM 31938;KCTC 21077;WiKim39
+796310,Lactobacillus musae,synonym,10532,Companilactobacillus musae,homotypic,1,313;BCRC 81020;NBRC 112868
+797669,Lactobacillus metriopterae,synonym,10618,Companilactobacillus metriopterae,homotypic,1,DSM 103730;Hime 5-1;JCM 31635
+797724,Lactobacillus bambusae,synonym,10623,Levilactobacillus bambusae,homotypic,1,BCRC 80970;BS-W1;NBRC 112377
+797771,Lactobacillus quenuiae,synonym,10634,Apilactobacillus quenuiae,homotypic,1,DSM 104127;HV_6;NRRL B-65474
+797772,Lactobacillus timberlakei,synonym,10639,Apilactobacillus timberlakei,homotypic,1,DSM 104128;HV_12;NRRL B-65472
+797773,Lactobacillus micheneri,synonym,10644,Apilactobacillus micheneri,homotypic,1,DSM 104126;Hlig3;JCM 33323;NRRL B-65473
+797824,Lactobacillus terrae,synonym,10618,Companilactobacillus metriopterae,heterotypic,1,
+797864,Lactobacillus kosoi,synonym,10644,Apilactobacillus micheneri,heterotypic,1,
+797891,Lactobacillus nuruki,synonym,10658,Companilactobacillus nuruki,homotypic,1,NBRC 112011;SYF10-1a
+797975,Lactobacillus chiayiensis,synonym,10659,Lacticaseibacillus chiayiensis,homotypic,1,BCRC 81062;NBRC 112906;NCYUAS
+798354,Lactobacillus catenaforme,misspelling,,,out_of_family,2,
+798357,Lactobacillus yamanashiensis subsp. mali,synonym,10713,Liquorilactobacillus mali,homotypic,1,ATCC 27053;CCUG 30141;CCUG 32228;CIP 103142;DSM 20444;JCM 1116;LMG 6899;NBRC 102159;NCIB 10560;NCIMB 10560;NRRL B-4563;VKM B-1600
+798358,Lactobacillus yamanashiensis subsp. yamanashiensis,synonym of its species,10713,Liquorilactobacillus mali,heterotypic,1,
+798361,Leuconostoc oeni,synonym,778969,Oenococcus oeni,homotypic,1,ATCC 23279;CCUG 30199;CCUG 32250;CIP 106144;DSM 20252;JCM 6125;LMG 9851;NBRC 100497;NCDO 1674;NCFB 1674;NCIMB 11648;NRRL B-3472
+800710,Lactobacillus salitolerans,synonym,10660,Ligilactobacillus salitolerans,homotypic,1,DSM 103433;JCM 31331;MAFF 516399;YK43
+800778,Lactobacillus suantsaii,synonym,10661,Levilactobacillus suantsaii,homotypic,1,BCRC 12945;L88;NBRC 113535
+801255,Lactobacillus hulanensis,synonym,10663,Lacticaseibacillus hulanensis,homotypic,1,CCM 8926;CCTCC AB 2019015;NCIMB 15193;ZW163
+8193,Lactobacillus enshiensis,synonym,10688,Levilactobacillus enshiensis,homotypic,1,GDMCC 1.1664;HBUAS57009;KACC 21424
+9452,Paralactobacillus selangorensis,synonym,779168,Paralactobacillus selangorensis,homotypic,1,ATCC BAA-66;CCUG 43347;CIP 106482;DSM 13344;LMG 17710

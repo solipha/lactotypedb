@@ -1,0 +1,35 @@
+{
+  "snapshot_date": "2026-07-11",
+  "sources": {
+    "assembly": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/ncbi_assembly/assembly_raw.json",
+      "sha256": "920e8624397ecfee2f7fb82803652b175db23c50203e278e4df8de0f5430711a"
+    },
+    "insdc_16s": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/insdc_16s/insdc_16s.fasta",
+      "sha256": "0ef95407f3c994d3b4121a4cabaf3a39ec72355e3386c4ba9a3e1b5ad86ab77f"
+    },
+    "lpsn": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/lpsn/lpsn_raw.json",
+      "sha256": "6b8b1ab71a87b320a55e0e184546fc949b4bd0c77b929fae2b30abd5e8fb07b5"
+    },
+    "nucleotide": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/lpsn_16s/lpsn_16s.fasta",
+      "sha256": "fb40b84ae6504db4ef6272674c9cc0c7bb6380aa073755183d94042082e98bf5"
+    },
+    "pgap": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/pgap/pgap.tar",
+      "sha256": "de932fece47fd7c96e5fe5325b07916a4c668462b807726a2d3c63266b56bb96"
+    },
+    "refseq_nr": {
+      "date": "2026-07-11",
+      "path": "data/inputs/frozen/2026-07-11/refseq_nr/refseq_nr_16s.fasta",
+      "sha256": "cb45872cfab6855ab77a6387db14cf972fd8d1537c91b79d8a8c6bb288be273f"
+    }
+  }
+}

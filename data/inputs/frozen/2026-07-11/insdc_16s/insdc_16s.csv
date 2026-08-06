@@ -1,0 +1,11 @@
+lpsn_id,name,accession,strain,length,type_material
+29889,Lentilactobacillus rapi subsp. rapi,NR_041659.1,YIT 11204,1566,true
+40611,Lactobacillus agrestimuris,OM658597.1,DSM 110155,1523,false
+40615,Limosilactobacillus agrestimuris,OM658604.1,DSM 106037,1526,false
+40616,Limosilactobacillus caecicola,OM658603.1,DSM 110982,1514,true
+43248,Limosilactobacillus difficilis,OQ832131.1,BHUE2,1575,true
+43270,Limosilactobacillus avium,OM760983.1,BIEM52,1443,true
+71196,Limosilactobacillus secundus,PV954769.1,LR77,1569,true
+71206,Limosilactobacillus reuteri subsp. peregrinus,PV954765.1,LR51,1569,true
+71207,Limosilactobacillus reuteri subsp. simiae,PV954768.1,LR66,1569,true
+71891,Paucilactobacillus salsurae,LC884661.1,N302-9,1404,true

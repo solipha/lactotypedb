@@ -1,0 +1,16 @@
+metric,value,detail
+assemblies_total,19916,
+codes_abstaining,7,no type-anchored 16S in any tier
+codes_lost_to_checkm,20,"had a type genome, none admitted -> fall back"
+codes_total,467,species=430; subspecies=37
+codes_with_admitted_type_genome,434,passes the MIMAG admission gate
+codes_with_type_genome,454,any quality
+codes_without_type_genome,13,LPSN 16S / RefSeq NR_ fallback
+ledger_labels,,non_type=17834; type=829; unassigned=1253
+representatives_by_source,,genome=386; insdc_16s=3; lpsn_16s=68; refseq_nr=3
+representatives_total,460,genome=386; insdc_16s=3; lpsn_16s=68; refseq_nr=3
+synonyms_total,339,heterotypic=27; homotypic=295; out_of_family=15; out_of_scope=2
+type_genomes_checkm,,false=99; true=600; unknown=130
+type_genomes_checkm_rejected,99,CheckM confirms below MIMAG -> code falls back
+type_genomes_per_code,,1:238; 2:120; 3:58; 4:24; 5:6; 6:5; 7:3
+type_genomes_total,829,

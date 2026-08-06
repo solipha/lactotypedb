@@ -1,0 +1,16 @@
+{
+  "acquisition_method": "ncbi_datasets_rna",
+  "files": [
+    {
+      "path": "pgap.tar",
+      "sha256": "de932fece47fd7c96e5fe5325b07916a4c668462b807726a2d3c63266b56bb96",
+      "size_bytes": 4751360
+    }
+  ],
+  "retrieved_at_utc": "2026-07-11T00:00:00Z",
+  "snapshot_date": "2026-07-11",
+  "source": "pgap",
+  "source_url": "https://api.ncbi.nlm.nih.gov/datasets (rna_from_genomic per type-cohort assembly)",
+  "targets": 826,
+  "verified": 826
+}

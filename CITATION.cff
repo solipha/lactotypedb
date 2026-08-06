@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use LactoTypeDB, please cite it as below."
+title: "LactoTypeDB: a type-strain 16S rRNA reference database for the family Lactobacillaceae"
+abstract: >-
+  A type-strain 16S rRNA reference database for the family Lactobacillaceae, built
+  deterministically from LPSN nomenclature and NCBI assemblies. It holds every validly
+  published name in the family, each carrying a representative type genome and a
+  full-length 16S rRNA gene sequence where one exists: 460 sequences covering 434 of
+  441 species, with seven type strains abstaining and each deposited with the reason.
+  The reproducible build pipeline that produces it is included.
+# Names, order and affiliations as the article's author block prints them, so a citation generated
+# from this file names the same people the article does. An initial-only given name degrades every
+# citation a tool builds from it.
+authors:
+  - family-names: Oliphant
+    given-names: "Scott A."
+    orcid: "https://orcid.org/0000-0001-5133-0198"
+    affiliation: "School of Agriculture, Food and Wine, Adelaide University, Waite Campus, Urrbrae, South Australia, Australia"
+  - family-names: Gardner
+    given-names: "Jennifer M."
+    orcid: "https://orcid.org/0000-0002-4215-955X"
+    affiliation: "School of Agriculture, Food and Wine, Adelaide University, Waite Campus, Urrbrae, South Australia, Australia"
+  - family-names: Jiranek
+    given-names: "Vladimir"
+    orcid: "https://orcid.org/0000-0002-9775-8963"
+    affiliation: "School of Agriculture, Food and Wine, Adelaide University, Waite Campus, Urrbrae, South Australia, Australia; School of Biological Sciences, University of Southampton, Life Sciences B85, Southampton, SO17 1BJ, UK"
+  - family-names: Sumby
+    given-names: "Krista M."
+    orcid: "https://orcid.org/0000-0002-1833-2025"
+    affiliation: "School of Agriculture, Food and Wine, Adelaide University, Waite Campus, Urrbrae, South Australia, Australia"
+version: v1.0.0
+doi: "10.5281/zenodo.20673517"   # the version DOI of v1.0.0, not the all-versions DOI
+date-released: 2026-07-11   # the frozen snapshot v1.0.0 is built from, per RELEASES in src/version.py
+license: [MIT, CC-BY-4.0]  # code MIT, data CC-BY-4.0, LPSN nomenclature CC-BY-SA-4.0 (LICENSE-DATA)
+repository-code: "https://github.com/solipha/lactotypedb"
+type: software
+keywords:
+  - Lactobacillaceae
+  - 16S rRNA
+  - type strain
+  - reference database
+  - bacterial taxonomy
+  - LPSN

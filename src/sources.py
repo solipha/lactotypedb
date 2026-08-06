@@ -1,0 +1,415 @@
+#!/usr/bin/env python3
+"""LPSN and NCBI raw records, and the single rule that joins them.
+
+    A genome is a type-strain genome for a name if, and only if, NCBI's
+    relation_to_type_material field says 'assembly from type material' or 'assembly
+    designated as neotype', and the organism name NCBI filed it under is not a
+    heterotypic synonym of that name.
+
+No strain string is ever parsed. No culture-collection number is ever matched against
+NCBI. Homotypic versus heterotypic is decided by intersecting `type_strain_names` between
+two LPSN records, and by nothing else.
+
+Everything here reads raw records. `assembly_metadata.csv` is never read: its `FromType`
+is a boolean cast of a four-valued string and its subspecies column is empty.
+"""
+
+from __future__ import annotations
+
+import collections
+import json
+import re
+from dataclasses import dataclass
+from typing import Any
+
+import lib
+import schemas
+
+FAMILY_LPSN_ID = 728  # Lactobacillaceae
+
+# ---- threshold values (hardcoded per the literature, never re-derived) ----------------
+# Genome admission gate: two independent gates on the CheckM v1 completeness and contamination
+# NCBI reports (the tool is Parks 2015; the values are read from NCBI Datasets and are not
+# recomputed here). The identifiers below are historical and the deposited column keeps the name,
+# because renaming it would move every checksum in RUN.json. These are not the MIMAG bounds.
+# MIMAG (Bowers 2017) sets a strict >90% / <5% high-quality draft, scoped to metagenome-assembled
+# and single-amplified genomes rather than isolate assemblies, and additionally requires the 23S,
+# 16S and 5S rRNA genes and tRNAs for at least 18 amino acids, none of which this build checks.
+# The bounds applied here are inclusive on both sides, so a genome on either boundary is admitted.
+# GCF_965136155.1 (Levilactobacillus brevis) sits at exactly 5.00% contamination, is admitted here,
+# and would fail MIMAG. The value is not cited to a standard. It is what the build does, and
+# CITATIONS.md says so in the same terms.
+MIMAG_MIN_COMPLETENESS = 90.0   # per cent, inclusive
+MIMAG_MAX_CONTAMINATION = 5.0   # per cent, inclusive
+# A deposited (non-genome-extracted) 16S record tolerates up to this fraction of IUPAC ambiguity;
+# a genome-extracted copy must have none. The value follows the Living Tree Project's own sequence
+# inclusion criterion as Yarza 2014 states it, an average proportion of ambiguous positions below
+# 1%. LTP's bound is strict and this one is inclusive, so a record at exactly 1% is admitted here
+# and would be excluded there.
+MAX_DEPOSITED_IUPAC_FRACTION = 0.01
+
+
+def passes_mimag(completeness, contamination) -> str:
+    """The admission verdict as 'true' | 'false' | 'unknown'.
+
+    A genome is 'false' if a *present* CheckM value confirms it below the standard on either
+    gate — a completeness of 80 % fails the >= 90 % gate whatever the contamination is, so a
+    missing contamination cannot rescue it. It is 'true' only if both present values pass. Any
+    other case (a value missing, and no present value failing) is 'unknown': no present value
+    confirms the genome as high-quality, and none fails it. It is neither confirmed nor condemned.
+    """
+    c = None if completeness in ("", None) else float(completeness)
+    x = None if contamination in ("", None) else float(contamination)
+    if (c is not None and c < MIMAG_MIN_COMPLETENESS) or (x is not None and x > MIMAG_MAX_CONTAMINATION):
+        return "false"
+    if c is not None and x is not None:  # both present and, from above, both pass
+        return "true"
+    return "unknown"
+
+
+def genome_admitted(passes: str) -> bool:
+    """A genome may contribute a 16S copy unless CheckM confirms it fails the MIMAG gate.
+
+    'false' (a real value below the standard) is rejected, and its code falls back down the
+    ladder. 'unknown' (no CheckM value) is not condemned on absent evidence; it is admitted
+    but ranked worst (see rank_type_genome), so any confirmed-good genome replaces it and it
+    is used only as the sole option.
+    """
+    return passes != "false"
+
+# --------------------------------------------------------------------------------------
+# LPSN
+# --------------------------------------------------------------------------------------
+
+
+def load_lpsn(path: str) -> dict[int, dict]:
+    raw = json.load(open(path))
+    recs: dict[int, dict] = {}
+    for k, v in raw.items():
+        if int(k) != v["id"]:
+            raise lib.LactoError(f"lpsn_raw.json: key {k} != record id {v['id']}")
+        recs[v["id"]] = v
+    return recs
+
+
+def status_kind(rec: dict) -> str:
+    """The taxonomic status, as a closed six-valued enum. Never a boolean.
+
+    'synonym of its species (division into subspecies abandoned)' -> 'synonym of its species'
+    A record carrying that status points at *itself* as its correct name. Reading the
+    presence of 'synonym' in the string, or reading the self-pointer as "is a correct
+    name", each promotes a dead autonym to a species.
+    """
+    return lib.enum_value(
+        rec["lpsn_taxonomic_status"].split(" (")[0], schemas.LPSN_STATUS_KIND, "lpsn_taxonomic_status"
+    )
+
+
+def is_validly_published(rec: dict) -> bool:
+    return lib.enum_value(
+        rec["nomenclatural_status"], schemas.LPSN_NOMENCLATURAL_STATUS, "nomenclatural_status"
+    )
+
+
+def is_autonym(rec: dict) -> bool:
+    """Structural. `Lacticaseibacillus` contains `casei`; never test with a substring."""
+    return (
+        rec["category"] == "subspecies"
+        and rec.get("species_epithet") is not None
+        and rec.get("species_epithet") == rec.get("subspecies_epithet")
+    )
+
+
+def type_strain_names(rec: dict) -> set[str]:
+    return set(rec.get("type_strain_names") or [])
+
+
+def lpsn_16s(rec: dict) -> str:
+    """The 16S accession LPSN publishes, from `molecules`.
+
+    Genus and family records have no `molecules`. Never conclude the field is absent from
+    one sample of a heterogeneous collection.
+    """
+    mols = rec.get("molecules") or []
+    hits = [m["identifier"] for m in mols if m.get("kind") == "16S rRNA gene"]
+    if len(hits) > 1:
+        raise lib.LactoError(f"{rec['full_name']}: {len(hits)} 16S molecules, expected at most 1")
+    return hits[0] if hits else ""
+
+
+@dataclass
+class Resolution:
+    """Where a name ends up, and how it got there."""
+
+    terminal_id: int
+    in_snapshot: bool
+    hops: int
+    folded_autonyms: tuple[int, ...] = ()
+
+
+class LpsnIndex:
+    def __init__(self, recs: dict[int, dict]) -> None:
+        self.recs = recs
+        self.name2ids: dict[str, set[int]] = collections.defaultdict(set)
+        for r in recs.values():
+            self.name2ids[r["full_name"]].add(r["id"])
+
+        # A live autonym and its parent species share one nomenclatural type. Collapse
+        # them: one record per type, filed under the autonym, parent as a queryable alias.
+        self.alias_parent_to_autonym: dict[int, int] = {}
+        for r in recs.values():
+            if is_autonym(r) and status_kind(r) == "correct name":
+                p = recs[r["lpsn_parent_id"]]
+                if status_kind(p) != "correct name":
+                    raise lib.LactoError(
+                        f"live autonym {r['full_name']!r} has a parent that is not a correct "
+                        f"name ({p['full_name']!r}, {status_kind(p)!r})"
+                    )
+                if not (type_strain_names(r) & type_strain_names(p)):
+                    raise lib.LactoError(
+                        f"autonym {r['full_name']!r} shares no type strain name with its parent "
+                        f"{p['full_name']!r}; the collapse would merge two nomenclatural types"
+                    )
+                self.alias_parent_to_autonym[p["id"]] = r["id"]
+
+        self.in_scope: dict[int, dict] = {
+            r["id"]: r
+            for r in recs.values()
+            if r["category"] in ("species", "subspecies")
+            and is_validly_published(r)
+            and status_kind(r) in schemas.IN_SCOPE_STATUS_KIND
+            and r["id"] not in self.alias_parent_to_autonym
+        }
+
+    # -- resolution ---------------------------------------------------------------------
+
+    def _fixpoint(self, i: int) -> tuple[int, int]:
+        """Follow lpsn_correct_name_id to a fixpoint. A missing pointer means 'self'."""
+        seen: list[int] = []
+        hops = 0
+        while True:
+            r = self.recs.get(i)
+            if r is None:
+                return i, hops  # left the family snapshot
+            nxt = r.get("lpsn_correct_name_id")
+            if nxt is None or nxt == i:
+                return i, hops
+            if nxt in seen:
+                raise lib.LactoError(f"correct-name cycle through {seen + [nxt]}")
+            seen.append(i)
+            i, hops = nxt, hops + 1
+
+    def resolve(self, i: int) -> Resolution:
+        """Resolve an LPSN id to the record that carries its nomenclatural type.
+
+        A *dead* autonym (division abandoned, or orphaned) is not an independent name: it
+        denotes its parent species' type, and resolves through it. A *live* autonym is a
+        correct name and terminates here.
+        """
+        folded: list[int] = []
+        total = 0
+        cur = i
+        for _ in range(len(self.recs) + 1):
+            t, hops = self._fixpoint(cur)
+            total += hops
+            r = self.recs.get(t)
+            if r is None:
+                return Resolution(t, False, total, tuple(folded))
+            if is_autonym(r) and status_kind(r) != "correct name":
+                folded.append(t)
+                cur = r["lpsn_parent_id"]
+                continue
+            return Resolution(t, True, total, tuple(folded))
+        raise lib.LactoError(f"resolution did not terminate from {i}")
+
+    def canonical(self, i: int) -> int:
+        """Map an in-scope parent species onto the live autonym that absorbed it."""
+        return self.alias_parent_to_autonym.get(i, i)
+
+    # -- name lookup --------------------------------------------------------------------
+
+    def lookup_name(self, name: str) -> tuple[frozenset[int], int | None, str]:
+        """Exact table lookup, then a structural autonym fold. Never a prefix or substring.
+
+        Returns (source LPSN ids for the name, the in-scope record id or None, how).
+        """
+        ids = self.name2ids.get(name)
+        how = "exact"
+        if not ids:
+            folded = fold_autonym(name)
+            if folded and folded in self.name2ids:
+                ids, how = self.name2ids[folded], "autonym_fold"
+            else:
+                return frozenset(), None, "absent"
+
+        terminals = {self.resolve(i).terminal_id for i in ids}
+        if len(terminals) != 1:
+            raise lib.LactoError(
+                f"name {name!r} carries ids {sorted(ids)} resolving to {sorted(terminals)}; "
+                f"one identifier must resolve to exactly one object"
+            )
+        t = terminals.pop()
+        if t not in self.recs:
+            return frozenset(ids), None, "out_of_family"
+        c = self.canonical(t)
+        return frozenset(ids), (c if c in self.in_scope else None), how
+
+
+def fold_autonym(name: str) -> str | None:
+    """`Ligilactobacillus aviarius subsp. aviarius` -> `Ligilactobacillus aviarius`.
+
+    Structural: the subspecies epithet must equal the species epithet. Nothing else folds.
+    """
+    m = re.fullmatch(r"([A-Z][a-z]+) ([a-z][a-z-]+) subsp\. ([a-z][a-z-]+)", name or "")
+    return f"{m.group(1)} {m.group(2)}" if m and m.group(2) == m.group(3) else None
+
+
+# --------------------------------------------------------------------------------------
+# NCBI
+# --------------------------------------------------------------------------------------
+
+_ORGANISM_SUFFIX = re.compile(r"\s\((?:firmicutes|bacteria|[a-z ]+)\)\s*$")
+_GENUS = re.compile(r"[A-Z][a-z]+")
+_EPITHET = re.compile(r"[a-z][a-z-]+")
+
+
+def parse_organism(organism: str) -> str | None:
+    """Parse the name structurally from the raw `Organism` string.
+
+    `Organism` is '<Genus> <species>[ subsp. <x>][ <strain string>] (firmicutes)'. The
+    strain string is never parsed; it is discarded. Returns None for anything that is not
+    a binomial: 'Candidatus ...', '[Lactobacillus] timonensis', 'Lactobacillus sp. X',
+    'uncultured Lactobacillus', 'Lactobacillaceae bacterium'.
+    """
+    o = _ORGANISM_SUFFIX.sub("", organism)
+    t = o.split()
+    if len(t) < 2 or t[0] == "Candidatus":
+        return None
+    if not _GENUS.fullmatch(t[0]) or not _EPITHET.fullmatch(t[1]):
+        return None
+    if t[1] == "sp.":
+        return None
+    if len(t) >= 4 and t[2] == "subsp." and _EPITHET.fullmatch(t[3]):
+        return f"{t[0]} {t[1]} subsp. {t[3]}"
+    return f"{t[0]} {t[1]}"
+
+
+def from_type_class(raw: Any) -> str:
+    """The four-valued enum, mapped through a closed vocabulary.
+
+    `PropertyList` carries the token 'from-type' for every record with a non-empty
+    FromType, including 'assembly from heterotypic synonym type material' and
+    'not used as type'. Reading that token as a boolean promotes assemblies that are not
+    type material for the name they are filed under.
+    """
+    return lib.enum_value(raw, schemas.FROM_TYPE, "FromType")
+
+
+def load_assemblies(path: str) -> list[dict]:
+    recs = json.load(open(path))
+    for r in recs:
+        lib.norm_accession(r["AssemblyAccession"])
+    cores = collections.Counter(lib.accession_core(r["AssemblyAccession"]) for r in recs)
+    dupes = lib.stable_sorted(c for c, n in cores.items() if n > 1)
+    if dupes:
+        raise lib.LactoError(
+            f"{len(dupes)} numeric accession cores carry >1 record, e.g. {dupes[:3]}. "
+            f"GCA and GCF of one assembly must be deduplicated on the core."
+        )
+    return recs
+
+
+def assembly_keys(rec: dict) -> list[str]:
+    """Every accession under which this assembly's files may be filed on disk.
+
+    A membership test against filenames must normalise both sides: the genome cache is
+    keyed by GCA for some assemblies and GCF for others. A zero here means the key is
+    wrong, not that coverage is absent.
+    """
+    syn = rec.get("Synonym") or {}
+    out = [rec["AssemblyAccession"]]
+    for k in ("Genbank", "RefSeq"):
+        v = syn.get(k)
+        if v and v not in out:
+            out.append(lib.norm_accession(v))
+    return out
+
+
+# --------------------------------------------------------------------------------------
+# The rule
+# --------------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Verdict:
+    label: str        # type | non_type | unassigned
+    reason: str       # from schemas.LEDGER_REASON
+    lpsn_id: int | None
+    relation: str     # self | homotypic | autonym_fold | heterotypic | undetermined | ''
+
+
+def classify(rec: dict, idx: LpsnIndex) -> Verdict:
+    """Label one assembly. Every assembly gets a label and a reason; none is dropped."""
+    cls = from_type_class(rec["FromType"])
+    name = parse_organism(rec["Organism"])
+
+    if name is None:
+        return Verdict("unassigned", "organism name is not a binomial", None, "")
+
+    ids, cid, how = idx.lookup_name(name)
+    if how == "absent":
+        return Verdict("unassigned", "organism name has no LPSN record", None, "")
+    if how == "out_of_family":
+        return Verdict("unassigned", "organism name resolves outside the family", None, "")
+    if cid is None:
+        return Verdict("unassigned", "organism name resolves to a name that is out of scope", None, "")
+
+    if cls == "heterotypic_synonym_type":
+        # NCBI itself says this is type material of a *different* strain.
+        return Verdict("non_type", "heterotypic synonym type material (NCBI enum)", cid, "heterotypic")
+    if cls == "non_type":
+        return Verdict("non_type", "not type material", cid, "")
+
+    # cls == 'type'. Now: is the name it was filed under a heterotypic synonym of `cid`?
+    correct = idx.in_scope[cid]
+    ts_c = type_strain_names(correct)
+    ts_n: set[str] = set()
+    for i in ids:
+        ts_n |= type_strain_names(idx.recs[i])
+
+    # Order matters: an autonym-folded name resolves to ids that already contain `cid`,
+    # so testing `cid in ids` first would report 'self' and hide that a fold occurred.
+    if how == "autonym_fold":
+        return Verdict("type", "type material recovered by autonym fold", cid, "autonym_fold")
+    if cid in ids:
+        return Verdict("type", "type material for its own name", cid, "self")
+    if not ts_n or not ts_c:
+        # LPSN holds no type-strain name for this code, so the relation cannot be established in
+        # either direction. The verdict abstains and carries the reason with it.
+        return Verdict(
+            "non_type", "type material for a name with no type strain names in LPSN", cid, "undetermined"
+        )
+    if ts_n & ts_c:
+        return Verdict("type", "type material for a homotypic synonym's correct name", cid, "homotypic")
+    return Verdict(
+        "non_type", "type material filed under a heterotypic synonym name", cid, "heterotypic"
+    )
+
+
+def rank_type_genome(rec: dict) -> tuple:
+    """The declared order for choosing among several type genomes of one name.
+
+    0. CheckM-confirmed high-quality before CheckM-unknown (a missing value is assumed worst,
+       so a genome with confirmed-good CheckM replaces one carrying no value)
+    1. RefSeq before GenBank
+    2. Complete Genome > Chromosome > Scaffold > Contig
+    3. higher ContigN50
+    4. lowest numeric accession core   <- deterministic, total
+    """
+    acc = rec["AssemblyAccession"]
+    checkm_confirmed = 0 if passes_mimag(rec.get("CheckmCompleteness", ""),
+                                         rec.get("CheckmContamination", "")) == "true" else 1
+    is_refseq = 0 if acc.startswith("GCF_") else 1
+    status = lib.enum_value(rec["AssemblyStatus"], schemas.ASSEMBLY_STATUS_RANK, "AssemblyStatus")
+    n50 = -int(rec["ContigN50"] or 0)
+    return (checkm_confirmed, is_refseq, status, n50, lib.accession_core(acc))

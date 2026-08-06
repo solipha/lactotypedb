@@ -1,0 +1,127 @@
+# Runs the suite the README documents, unmodified.
+#
+# Every command below can be run locally. The workflow introduces no
+# CI-only variant of a check, so a green run here and a green run on a workstation
+# mean the same thing.
+#
+# Scope. The guards read the deposited outputs and the frozen source snapshot, both of
+# which are in the repository, so the job needs no credentials. A full
+# `run.sh pipeline frozen` reproduction is out of scope. It reads data/genomes/, which
+# is 1.7 GB, deposited on Zenodo rather than committed, and re-fetching it would put a
+# network dependency on the path a guard run must not have.
+name: guards
+
+# The trigger set omits push. The guards read the deposited outputs and the frozen source
+# snapshot, so a commit touching neither reproduces the previous run's result. A run is
+# taken on a proposed change and on request instead.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A superseded run tests bytes no longer at the head of the branch.
+concurrency:
+  group: guards-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guards:
+    # The image is pinned rather than tracked through ubuntu-latest. It supplies conda
+    # at $CONDA, and a moving label would change that supply without a commit here.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The lock is @EXPLICIT and linux-64, so conda links the recorded bytes and runs
+      # no solver. environment.yml is not read here. It states what the environment
+      # needs; the lock states which bytes it gets.
+      #
+      # $CONDA is owned by root on the runner image and conda writes its environments
+      # under it, so ownership is transferred before the create.
+      - name: Build the conda environment from the lock
+        run: |
+          set -euo pipefail
+          [ -n "${CONDA:-}" ] && [ -x "$CONDA/bin/conda" ] || {
+            echo "FATAL: the runner image supplies no conda at \$CONDA=${CONDA:-unset}." >&2
+            echo "       ubuntu-24.04 ships Miniconda at /usr/share/miniconda; if that has" >&2
+            echo "       changed, install conda here rather than skipping the guards." >&2
+            exit 1
+          }
+          sudo chown -R "$USER" "$CONDA"
+          "$CONDA/bin/conda" create -y -n lactotypedb --file lactotypedb.linux-64.lock
+
+      # src/version.py is the one definition of the Ribovore pin. The cache key reads
+      # the value from there, so a version bump misses the cache and reinstalls rather
+      # than restoring the previous tool under the new pin's name.
+      - name: Read the pinned Ribovore version
+        id: ribovore
+        run: |
+          set -euo pipefail
+          v="$(python3 -c 'import sys; sys.path.insert(0, "src"); import version; print(version.RIBOTYPER_VERSION)')"
+          [ -n "$v" ] || { echo "FATAL: no RIBOTYPER_VERSION in src/version.py" >&2; exit 1; }
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+      # Ribovore is not a conda package, and its installer downloads a bundled Infernal
+      # and BLAST+, so the install is cached across runs.
+      #
+      # Both paths are cached together. setup_external_tools.sh writes the env file
+      # beside the install it describes, and a restore bringing back one without the
+      # other leaves guard_ribotyper with no RIBO* variables and no way to start the
+      # tool. The env file names only paths under the tools root, which is stable
+      # across runs at $HOME/lactotypedb_external_tools.
+      - name: Cache Ribovore
+        id: ribovore-cache
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/lactotypedb_external_tools
+            lactotypedb_tools_env.sh
+          key: ribovore-${{ runner.os }}-${{ steps.ribovore.outputs.version }}
+
+      # The script verifies the installed tool self-reports the pinned version and
+      # refuses to write the env file otherwise, so a silent substitution fails here.
+      - name: Install Ribovore
+        if: steps.ribovore-cache.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          source "$CONDA/etc/profile.d/conda.sh"
+          conda activate lactotypedb
+          ./setup_external_tools.sh
+
+      # run.sh test and validation/run_all.sh overlap on test_lib.py and do not cover
+      # each other. run_all.sh omits test_fallback.py and test_quarantine.py; run.sh
+      # test omits every standalone guard. Both targets run, so no shipped suite is
+      # left unrun.
+      - name: Run the shipped test target
+        run: |
+          set -euo pipefail
+          source "$CONDA/etc/profile.d/conda.sh"
+          conda activate lactotypedb
+          bash src/run.sh test
+
+      # Each guard passes on the real data, then injects the defect it guards against
+      # and shows itself failing. The FAIL lines in this log are that demonstration.
+      # A non-zero exit is a regression.
+      - name: Run every guard
+        run: |
+          set -euo pipefail
+          source "$CONDA/etc/profile.d/conda.sh"
+          conda activate lactotypedb
+          source ./lactotypedb_tools_env.sh
+          bash validation/run_all.sh
+
+      # The deposit is generated output under version control, so a working tree that
+      # is dirty after a guard run means a guard wrote into it.
+      - name: Assert the guards wrote nothing into the tree
+        run: |
+          set -euo pipefail
+          dirty="$(git status --porcelain)"
+          [ -z "$dirty" ] || {
+            echo "FATAL: the working tree changed during the guard run:" >&2
+            printf '%s\n' "$dirty" >&2
+            exit 1
+          }

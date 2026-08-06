@@ -1,0 +1,5 @@
+cluster_name	anchor_species	region_scope	source
+Lactiplantibacillus plantarum group	Lactiplantibacillus plantarum;Lactiplantibacillus pentosus	all	Huang 2021 abstract (the L. plantarum group is 17 species indistinguishable by 16S rRNA gene sequencing; 100% full-length identity to L. argentoratensis)
+Lactobacillus gasseri/paragasseri complex	Lactobacillus gasseri;Lactobacillus paragasseri	all	Strube 2021 RibDif Table 1 and p.3 (the only Lactobacillus V3-V4 overlap besides amylovorus/ultunensis, and unlike that pair it persists at V1-V9); Holm 2024 p.7 finds it at every region
+Lacticaseibacillus casei/paracasei	Lacticaseibacillus casei;Lacticaseibacillus paracasei	full_length	Olivier 2023 (full-length 16S; zeae joins only at V3-V4/ITS)
+Lactobacillus crispatus/acidophilus	Lactobacillus crispatus;Lactobacillus acidophilus	V4	Holm 2024 (single source; V4-only)

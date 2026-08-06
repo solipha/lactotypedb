@@ -1,0 +1,434 @@
+lpsn_id,name,accession,n_type_genomes,is_refseq,assembly_status,contig_n50
+10527,Companilactobacillus allii,GCF_023923085.1,3,true,Complete Genome,2508658
+10532,Companilactobacillus musae,GCF_003573575.1,2,true,Scaffold,179750
+10618,Companilactobacillus metriopterae,GCF_004117915.1,1,true,Contig,971882
+10623,Levilactobacillus bambusae,GCF_003124125.1,1,true,Scaffold,512363
+10634,Apilactobacillus quenuiae,GCF_002994005.1,1,true,Contig,353416
+10639,Apilactobacillus timberlakei,GCF_002993965.1,1,true,Contig,287985
+10644,Apilactobacillus micheneri,GCF_002993975.1,1,true,Contig,395902
+10658,Companilactobacillus nuruki,GCF_002872255.1,1,true,Contig,102702
+10659,Lacticaseibacillus chiayiensis,GCF_004123795.1,1,true,Contig,74607
+10660,Ligilactobacillus salitolerans,GCF_003864415.1,1,true,Scaffold,43954
+10661,Levilactobacillus suantsaii,GCF_004115745.1,1,true,Contig,98901
+10663,Lacticaseibacillus hulanensis,GCF_004010095.1,1,true,Contig,55988
+10664,Companilactobacillus zhachilii,GCF_003606365.2,1,true,Complete Genome,2714973
+10665,Levilactobacillus mulengensis,GCF_003946045.1,1,true,Contig,189775
+10666,Levilactobacillus fujinensis,GCF_003946335.1,2,true,Contig,72602
+10667,Levilactobacillus tongjiangensis,GCF_042659505.1,2,true,Contig,167139
+10668,Levilactobacillus fuyuanensis,GCF_042680445.1,2,true,Scaffold,175489
+10669,Levilactobacillus tangyuanensis,GCF_042659365.1,2,true,Scaffold,148916
+10670,Levilactobacillus huananensis,GCF_003946145.1,1,true,Contig,199066
+10671,Levilactobacillus lindianensis,GCF_003946095.1,1,true,Contig,97317
+10674,Lacticaseibacillus baoqingensis,GCF_042680485.1,2,true,Scaffold,82261
+10675,Lacticaseibacillus jixianensis,GCF_042680545.1,3,true,Contig,112940
+10676,Companilactobacillus huachuanensis,GCF_042659165.1,2,true,Scaffold,115003
+10678,Lapidilactobacillus achengensis,GCF_042659605.1,2,true,Contig,177748
+10679,Levilactobacillus angrenensis,GCF_042659575.1,2,true,Contig,146477
+10680,Loigolactobacillus binensis,GCF_042676505.1,2,true,Scaffold,80099
+10681,Lacticaseibacillus daqingensis,GCF_003946115.1,1,true,Contig,218215
+10682,Lapidilactobacillus gannanensis,GCF_003946675.1,2,true,Contig,51655
+10683,Lacticaseibacillus hegangensis,GCF_042680405.1,2,true,Contig,60993
+10684,Lapidilactobacillus mulanensis,GCF_003946215.1,2,true,Contig,56694
+10685,Lacticaseibacillus suibinensis,GCF_003946175.1,1,true,Contig,105481
+10686,Lapidilactobacillus wuchangensis,GCF_003946645.1,1,true,Contig,149975
+10687,Lacticaseibacillus yichunensis,GCF_042680385.1,2,true,Scaffold,64243
+10688,Levilactobacillus enshiensis,GCF_007115095.1,1,true,Scaffold,135767
+10691,Lactiplantibacillus songbeiensis,GCF_042680305.1,2,true,Contig,136749
+10692,Lactiplantibacillus dongliensis,GCF_042659475.1,2,true,Contig,70467
+10693,Lactiplantibacillus daowaiensis,GCF_042659405.1,1,true,Contig,132179
+10694,Lactiplantibacillus nangangensis,GCF_042658865.1,2,true,Contig,196327
+10695,Lactiplantibacillus daoliensis,GCF_042659385.1,2,true,Contig,275109
+10696,Lactiplantibacillus pingfangensis,GCF_005404945.1,1,true,Contig,94547
+10697,Companilactobacillus zhongbaensis,GCF_003946515.1,1,true,Contig,81392
+10698,Companilactobacillus mishanensis,GCF_042680505.1,2,true,Contig,245306
+10699,Companilactobacillus hulinensis,GCF_003946555.1,1,true,Contig,90527
+10700,Companilactobacillus jidongensis,GCF_003946575.1,1,true,Contig,110832
+10701,Companilactobacillus baiquanensis,GCF_042659265.1,2,true,Contig,524066
+10702,Companilactobacillus kedongensis,GCF_003946625.1,1,true,Contig,113031
+10703,Companilactobacillus keshanensis,GCF_042680465.1,2,true,Contig,101195
+10704,Lapidilactobacillus bayanensis,GCF_003946695.1,1,true,Contig,87739
+10705,Agrilactobacillus yilanensis,GCF_042680425.1,2,true,Scaffold,138514
+10706,Apilactobacillus kunkeei,GCF_001433825.1,2,true,Scaffold,215902
+10707,Bombilactobacillus mellifer,GCF_000970795.1,2,true,Scaffold,221904
+10708,Lactiplantibacillus plantarum,GCF_014131735.1,5,true,Complete Genome,3242936
+10709,Fructilactobacillus fructivorans,GCF_000185465.1,3,true,Scaffold,318802
+10712,Schleiferilactobacillus perolens,GCF_001435585.1,1,true,Contig,292153
+10713,Liquorilactobacillus mali,GCF_001436535.1,2,true,Scaffold,39322
+10714,Ligilactobacillus salivarius,GCF_965136025.1,4,true,Scaffold,100456
+10716,Paucilactobacillus vaccinostercus,GCF_001436295.1,1,true,Scaffold,119651
+10717,Companilactobacillus ginsenosidimutans,GCF_001050475.1,1,true,Complete Genome,2590556
+10722,Lentilactobacillus raoultii,GCF_900411375.1,2,true,Scaffold,163923
+10723,Levilactobacillus acidifarinae,GCF_055379735.1,4,true,Complete Genome,2915962
+10724,Ligilactobacillus acidipiscis,GCF_001435755.1,2,true,Scaffold,10700
+10725,Ligilactobacillus agilis,GCF_001436215.1,1,true,Scaffold,51424
+10726,Companilactobacillus alimentarius,GCF_002849895.1,3,true,Complete Genome,2333865
+10727,Amylolactobacillus amylophilus,GCF_001436185.1,2,true,Scaffold,152786
+10728,Amylolactobacillus amylotrophicus,GCF_001434555.1,1,true,Scaffold,106128
+10729,Ligilactobacillus animalis,GCF_001434535.1,2,true,Scaffold,123129
+10730,Limosilactobacillus antri,GCF_000160835.1,2,true,Scaffold,52364
+10731,Ligilactobacillus apodemi,GCF_001434405.1,1,true,Scaffold,104724
+10732,Liquorilactobacillus aquaticus,GCF_001436755.1,1,true,Scaffold,107437
+10733,Ligilactobacillus aviarius,GCF_039521485.1,3,true,Scaffold,185248
+10734,Ligilactobacillus araffinosus,GCF_001435375.1,1,true,Scaffold,115444
+10735,Loigolactobacillus bifermentans,GCF_001434575.1,1,true,Scaffold,61362
+10736,Companilactobacillus bobalius,GCF_001434855.1,2,true,Scaffold,194417
+10737,Liquorilactobacillus cacaonum,GCF_001436735.1,1,true,Scaffold,163182
+10738,Lacticaseibacillus camelliae,GCF_001436615.1,1,true,Scaffold,65942
+10739,Liquorilactobacillus capillatus,GCF_001434915.1,1,true,Scaffold,93531
+10741,Limosilactobacillus fermentum,GCF_005341425.1,5,true,Chromosome,1905487
+10742,Ligilactobacillus ceti,GCF_000423245.1,2,true,Scaffold,225919
+10743,Limosilactobacillus coleohominis,GCA_001435055.1,1,false,Scaffold,2532
+10744,Secundilactobacillus collinoides,GCF_001435975.1,1,true,Scaffold,62703
+10745,Lapidilactobacillus concavus,GCF_001435835.1,2,true,Scaffold,40467
+10747,Companilactobacillus crustorum,GCF_965211585.1,4,true,Complete Genome,2218032
+10748,Latilactobacillus curvatus,GCF_004101845.1,3,true,Complete Genome,1898076
+10749,Lapidilactobacillus dextrinicus,GCF_001436095.1,1,true,Scaffold,266419
+10750,Lentilactobacillus diolivorans,GCF_001434255.1,2,true,Scaffold,84235
+10751,Ligilactobacillus equi,GCF_001435735.1,1,true,Scaffold,38408
+10752,Limosilactobacillus equigenerosi,GCF_001435245.1,2,true,Scaffold,60580
+10753,Lactiplantibacillus fabifermentans,GCF_000498955.2,1,true,Scaffold,29340
+10754,Companilactobacillus farciminis,GCF_002706745.1,4,true,Complete Genome,2551839
+10755,Lentilactobacillus farraginis,GCF_001435875.1,1,true,Scaffold,48900
+10756,Lentilactobacillus parabuchneri,GCF_001435315.1,3,true,Scaffold,200121
+10758,Fructilactobacillus florum,GCF_001436645.1,1,true,Contig,119550
+10759,Limosilactobacillus frumenti,GCF_001436045.1,1,true,Scaffold,146720
+10760,Latilactobacillus fuchuensis,GCF_001435065.1,1,true,Scaffold,53800
+10761,Limosilactobacillus gastricus,GCF_001434365.1,1,true,Scaffold,82805
+10762,Liquorilactobacillus ghanensis,GCF_001435235.1,1,true,Scaffold,137987
+10763,Latilactobacillus graminis,GCF_001436415.1,1,true,Scaffold,142085
+10764,Levilactobacillus hammesii,GCF_001434395.1,1,true,Scaffold,86360
+10765,Schleiferilactobacillus harbinensis,GCF_000425885.1,2,true,Scaffold,57933
+10766,Ligilactobacillus hayakitensis,GCF_001434455.1,1,true,Scaffold,47652
+10767,Lentilactobacillus hilgardii,GCF_004354795.1,3,true,Scaffold,64589
+10768,Liquorilactobacillus hordei,GCF_019443985.1,2,true,Chromosome,2240128
+10769,Limosilactobacillus ingluviei,GCF_001435775.1,1,true,Scaffold,64050
+10770,Lentilactobacillus kefiri,GCF_039535765.1,2,true,Contig,66966
+10771,Secundilactobacillus kimchicus,GCF_001433995.1,1,true,Contig,292702
+10772,Companilactobacillus kimchii,GCF_001435445.1,2,true,Scaffold,164890
+10773,Lentilactobacillus kisonensis,GCF_001434135.1,1,true,Contig,83891
+10774,Levilactobacillus koreensis,GCF_001435525.1,1,true,Scaffold,35073
+10775,Fructilactobacillus lindneri,GCF_001438685.1,3,true,Scaffold,252315
+10776,Lacticaseibacillus manihotivorans,GCF_001435035.1,1,true,Scaffold,23941
+10777,Companilactobacillus mindensis,GCF_001434275.1,2,true,Scaffold,39343
+10778,Limosilactobacillus mucosae,GCF_043386705.1,3,true,Chromosome,2250806
+10779,Ligilactobacillus murinus,GCF_039534855.1,3,true,Scaffold,45214
+10780,Liquorilactobacillus nagelii,GCF_019444005.1,2,true,Chromosome,2487096
+10781,Levilactobacillus namurensis,GCF_001434785.1,3,true,Scaffold,60213
+10782,Companilactobacillus nantensis,GCF_001435815.1,2,true,Contig,78661
+10783,Companilactobacillus nodensis,GCF_000615905.1,3,true,Contig,144408
+10784,Secundilactobacillus odoratitofui,GCF_001434895.1,1,true,Scaffold,188354
+10785,Liquorilactobacillus oeni,GCF_001436275.1,1,true,Scaffold,297031
+10786,Paucilactobacillus oligofermentans,GCF_001434315.1,1,true,Scaffold,300048
+10787,Limosilactobacillus oris,GCF_001434465.1,1,true,Contig,51959
+10788,Lentilactobacillus otakiensis,GCF_001434145.1,2,true,Scaffold,243171
+10789,Apilactobacillus ozensis,GCF_001435995.1,1,true,Scaffold,83526
+10790,Limosilactobacillus panis,GCF_001435935.1,2,true,Scaffold,30889
+10791,Lacticaseibacillus pantheris,GCF_001435155.1,2,true,Scaffold,39691
+10792,Levilactobacillus parabrevis,GCF_000383435.1,3,true,Scaffold,59895
+10794,Secundilactobacillus paracollinoides,GCF_001435115.1,1,true,Scaffold,39984
+10795,Lentilactobacillus parafarraginis,GCF_001435895.1,1,true,Scaffold,40117
+10796,Lentilactobacillus parakefiri,GCF_039535645.1,3,true,Scaffold,53278
+10797,Companilactobacillus paralimentarius,GCF_001434985.1,2,true,Scaffold,31863
+10798,Lactiplantibacillus paraplantarum,GCF_003641145.1,3,true,Complete Genome,3133857
+10799,Levilactobacillus paucivorans,GCF_001437125.1,1,true,Scaffold,45919
+10800,Lactiplantibacillus pentosus,GCF_003641185.1,4,true,Complete Genome,3622107
+10801,Ligilactobacillus pobuzihii,GCF_001438865.1,4,true,Scaffold,71729
+10802,Limosilactobacillus pontis,GCF_001435345.1,1,true,Scaffold,30504
+10804,Loigolactobacillus rennini,GCF_001436505.1,1,true,Scaffold,43098
+10806,Furfurilactobacillus rossiae,GCF_000428925.1,2,true,Scaffold,128953
+10807,Ligilactobacillus ruminis,GCF_900113455.1,4,true,Scaffold,50409
+10808,Ligilactobacillus saerimneri,GCF_000423265.1,2,true,Scaffold,49857
+10809,Fructilactobacillus sanfranciscensis,GCF_039535745.1,4,true,Scaffold,66524
+10810,Liquorilactobacillus satsumensis,GCF_001435195.1,1,true,Scaffold,45910
+10811,Limosilactobacillus secaliphilus,GCF_001437055.1,1,true,Scaffold,264442
+10812,Levilactobacillus senmaizukei,GCF_001436675.1,2,true,Scaffold,102332
+10813,Lacticaseibacillus sharpeae,GCF_001436225.1,1,true,Scaffold,91042
+10814,Furfurilactobacillus siliginis,GCF_001437435.1,2,true,Scaffold,30239
+10815,Secundilactobacillus similis,GCF_039538585.1,2,true,Scaffold,110827
+10816,Levilactobacillus spicheri,GCF_001435095.1,2,true,Scaffold,130957
+10817,Liquorilactobacillus sucicola,GCF_001436705.1,1,true,Scaffold,269620
+10818,Paucilactobacillus suebicus,GCF_001434475.1,2,true,Contig,77440
+10819,Lentilactobacillus sunkii,GCF_001435575.1,1,true,Contig,89629
+10820,Lacticaseibacillus thailandensis,GCF_001436135.1,1,true,Scaffold,275795
+10821,Companilactobacillus tucceti,GCF_001434665.1,1,true,Scaffold,86289
+10823,Liquorilactobacillus uvarum,GCF_001434935.1,1,true,Scaffold,83835
+10824,Limosilactobacillus vaginalis,GCF_001435915.1,2,true,Scaffold,28732
+10825,Companilactobacillus versmoldensis,GCF_001434295.1,2,true,Contig,106879
+10826,Liquorilactobacillus vini,GCF_001435395.1,2,true,Scaffold,28648
+10827,Levilactobacillus zymae,GCF_963243745.1,3,true,Complete Genome,2783705
+10828,Companilactobacillus futsaii,GCF_001435505.1,1,true,Scaffold,40692
+10829,Lacticaseibacillus saniviri,GCF_001437465.1,1,true,Scaffold,91986
+10830,Lentilactobacillus senioris,GCF_001436555.1,1,true,Scaffold,297592
+10831,Lacticaseibacillus nasuensis,GCF_001434705.1,1,true,Scaffold,119392
+10832,Lactiplantibacillus xiangfangensis,GCF_001438845.1,1,true,Scaffold,77513
+10833,Lacticaseibacillus brantae,GCF_001436115.1,1,true,Contig,407548
+10834,Companilactobacillus kimchiensis,GCF_001438805.1,1,true,Contig,85023
+10835,Loigolactobacillus backii,GCF_003946275.1,1,true,Contig,36972
+10836,Lacticaseibacillus porcinae,GCF_003946305.1,1,true,Contig,179587
+10837,Schleiferilactobacillus shenzhenensis,GCF_000469325.1,1,true,Scaffold,19647
+10838,Paucilactobacillus hokkaidonensis,GCF_000829395.1,2,true,Complete Genome,2277985
+10839,Lentilactobacillus curieae,GCF_000785105.2,1,true,Complete Genome,2095860
+10840,Secundilactobacillus oryzae,GCF_055396815.1,2,true,Complete Genome,1887576
+10841,Levilactobacillus yonginensis,GCF_003946265.1,1,true,Contig,94890
+10842,Loigolactobacillus iwatensis,GCF_003950295.1,1,true,Contig,59805
+10843,Companilactobacillus heilongjiangensis,GCF_000831645.3,2,true,Complete Genome,2790548
+10844,Ligilactobacillus faecis,GCF_055385235.1,1,true,Complete Genome,2057552
+10845,Secundilactobacillus silagei,GCF_002217945.1,2,true,Scaffold,170102
+10846,Lactiplantibacillus mudanjiangensis,GCF_005405385.1,1,true,Contig,583835
+10847,Lacticaseibacillus songhuajiangensis,GCF_003946025.1,1,true,Contig,42582
+10848,Paucilactobacillus nenjiangensis,GCF_005405445.1,1,true,Contig,27195
+10849,Bombilactobacillus bombi,GCF_964340835.1,2,true,Complete Genome,1865387
+10850,Companilactobacillus furfuricola,GCF_003946325.1,1,true,Contig,44771
+10851,Liquorilactobacillus sicerae,GCF_029916425.1,1,true,Contig,129263
+10852,Apilactobacillus apinorum,GCF_042664855.1,1,true,Contig,164779
+10853,Bombilactobacillus mellis,GCF_000967245.1,2,true,Scaffold,443800
+10855,Limosilactobacillus gorillae,GCF_001293735.1,1,true,Contig,40321
+10856,Companilactobacillus formosensis,GCF_005405305.1,2,true,Scaffold,247839
+10857,Secundilactobacillus mixtipabuli,GCF_002217925.1,1,true,Scaffold,254329
+10858,Lactiplantibacillus plajomi,GCF_005405405.1,2,true,Scaffold,91851
+10859,Lactiplantibacillus modestisalitolerans,GCF_005405425.1,1,true,Contig,168990
+10861,Lactiplantibacillus herbarum,GCF_001039045.1,1,true,Scaffold,36760
+10862,Paucilactobacillus wasatchensis,GCF_000876205.1,1,true,Contig,37087
+10863,Companilactobacillus insicii,GCF_003946015.1,1,true,Contig,64521
+10865,Fructilactobacillus ixorae,GCF_024029915.1,1,true,Complete Genome,1374918
+10866,Limosilactobacillus caviae,GCF_050433465.1,2,true,Contig,420765
+10867,Levilactobacillus cerevisiae,GCF_003946245.1,1,true,Contig,99158
+10868,Secundilactobacillus silagincola,GCF_002583405.1,1,true,Scaffold,287094
+10869,Secundilactobacillus pentosiphilus,GCF_002217985.1,1,true,Scaffold,82897
+10870,Furfurilactobacillus curtus,GCF_045862785.1,2,true,Scaffold,288817
+10872,Secundilactobacillus malefermentans,GCF_004354735.1,3,true,Scaffold,36706
+10873,Agrilactobacillus composti,GCF_001436375.1,1,true,Scaffold,105788
+10874,Dellaglioa algida,GCF_001434695.1,1,true,Contig,150125
+10875,Levilactobacillus brevis,GCF_965136155.1,1,true,Contig,305371
+10877,Latilactobacillus sakei subsp. sakei,GCF_002370355.1,5,true,Complete Genome,1936922
+10879,Loigolactobacillus coryniformis subsp. coryniformis,GCF_002706425.1,3,true,Complete Genome,2951508
+10880,Loigolactobacillus coryniformis subsp. torquens,GCF_002706705.1,3,true,Complete Genome,2956605
+10881,Latilactobacillus sakei subsp. carnosus,GCF_001435715.1,3,true,Scaffold,97265
+10882,Lacticaseibacillus paracasei subsp. paracasei,GCF_000829035.1,5,true,Complete Genome,2995875
+12970,Companilactobacillus suantsaicola,GCF_004745525.1,1,true,Contig,78760
+12997,Lactiplantibacillus garii,GCF_003885105.1,1,true,Scaffold,57125
+12998,Levilactobacillus suantsaiihabitans,GCF_004745505.1,1,true,Contig,120537
+14603,Lacticaseibacillus zhaodongensis,GCF_009687905.1,1,true,Contig,184528
+14604,Lactiplantibacillus argentoratensis,GCF_003641165.1,3,true,Complete Genome,3130445
+14609,Lentilactobacillus kribbianus,GCF_013184075.1,1,true,Scaffold,849538
+14713,Lentilactobacillus buchneri subsp. silagei,GCF_013167835.1,1,true,Scaffold,163595
+14843,Lentilactobacillus buchneri subsp. buchneri,GCF_018314255.1,4,true,Complete Genome,2508572
+17517,Leuconostoc falkenbergense,GCF_029823155.1,2,true,Scaffold,39332
+17745,Companilactobacillus pabuli,GCF_014058425.1,1,true,Complete Genome,2435232
+17755,Limosilactobacillus agrestis,GCF_014145585.1,1,true,Scaffold,72919
+17756,Limosilactobacillus albertensis,GCF_014145555.1,1,true,Scaffold,116418
+17757,Limosilactobacillus balticus,GCF_014145615.1,1,true,Scaffold,136912
+17758,Limosilactobacillus fastidiosus,GCF_014145505.1,1,true,Contig,124304
+17759,Limosilactobacillus rudii,GCF_014145455.1,1,true,Contig,131342
+17792,Limosilactobacillus reuteri subsp. murium,GCF_000179455.1,1,true,Contig,45617
+17793,Limosilactobacillus reuteri subsp. porcinus,GCF_036621895.1,1,true,Scaffold,18021
+17794,Limosilactobacillus reuteri subsp. reuteri,GCF_054729175.1,4,true,Complete Genome,2041522
+17795,Limosilactobacillus reuteri subsp. rodentium,GCF_000168255.1,1,true,Contig,1576206
+17796,Limosilactobacillus reuteri subsp. suis,GCA_000236455.2,1,false,Complete Genome,1943635
+18090,Secundilactobacillus folii,GCF_009720675.1,1,true,Contig,193099
+18282,Bombilactobacillus apium,GCF_013385145.1,1,true,Scaffold,281759
+18378,Limosilactobacillus portuensis,GCF_014838735.1,1,true,Contig,64968
+18379,Limosilactobacillus urinaemulieris,GCF_014838745.1,1,true,Contig,90957
+18676,Apilactobacillus bombintestini,GCF_003627035.1,1,true,Complete Genome,1289211
+18880,Lacticaseibacillus absianus,GCF_013407595.1,1,true,Scaffold,901220
+20082,Apilactobacillus nanyangensis,GCF_016861915.1,1,true,Contig,92286
+20118,Lacticaseibacillus mingshuiensis,GCF_042680185.1,2,true,Contig,153636
+20119,Lacticaseibacillus suilingensis,GCF_042680235.1,2,true,Scaffold,123117
+20120,Lactobacillus corticis,GCF_018327645.1,1,true,Contig,170905
+20122,Levilactobacillus andaensis,GCF_016861695.1,1,true,Contig,150196
+20123,Levilactobacillus lanxiensis,GCF_016861655.1,2,true,Contig,271682
+20124,Levilactobacillus wangkuiensis,GCF_016861605.1,1,true,Contig,179545
+20146,Secundilactobacillus hailunensis,GCF_005405185.1,2,true,Scaffold,50766
+20147,Secundilactobacillus yichangensis,GCF_016861565.1,1,true,Contig,153538
+25616,Lentilactobacillus fungorum,GCF_016860605.1,1,true,Contig,280923
+25826,Latilactobacillus fragifolii,GCF_905332535.1,1,true,Contig,281786
+26424,Fructobacillus broussonetiae,GCF_018437275.1,1,true,Contig,185189
+26425,Fructobacillus papyriferae,GCF_018437225.1,1,true,Scaffold,753209
+26427,Fructobacillus parabroussonetiae,GCF_018437265.1,1,true,Contig,137716
+26431,Lactobacillus huangpiensis,GCF_019972815.1,1,true,Contig,207651
+26432,Lactobacillus laiwuensis,GCF_019972835.1,1,true,Contig,269731
+28048,Periweissella ghanensis,GCF_918814755.1,2,true,Contig,59410
+28166,Periweissella beninensis,GCF_016908275.1,2,true,Contig,79599
+28167,Periweissella cryptocerci,GCF_004358325.1,1,true,Complete Genome,3020651
+28168,Periweissella fabalis,GCF_053758645.1,3,true,Contig,211065
+28169,Periweissella fabaria,GCF_918814575.1,2,true,Contig,201261
+28348,Agrilactobacillus fermenti,GCF_021030645.1,1,true,Contig,80407
+28390,Lentilactobacillus rapi subsp. dabitei,GCF_019049135.1,1,true,Scaffold,28665
+28939,Furfurilactobacillus milii,GCF_021654115.1,1,true,Contig,249281
+28943,Lentilactobacillus laojiaonis,GCF_020616595.1,1,true,Complete Genome,1242019
+29031,Apilactobacillus xinyiensis,GCF_019656235.1,1,true,Contig,43635
+29032,Apilactobacillus zhangqiuensis,GCF_019656215.1,1,true,Contig,268821
+29411,Secundilactobacillus angelensis,GCF_012641075.1,1,true,Contig,93017
+29889,Lentilactobacillus rapi subsp. rapi,GCF_001436255.1,2,true,Scaffold,57648
+30157,Apilactobacillus apisilvae,GCF_023380225.1,1,true,Complete Genome,1469670
+30158,Bombilactobacillus folatiphilus,GCF_023380265.1,1,true,Complete Genome,1622785
+30159,Bombilactobacillus thymidiniphilus,GCF_023380245.1,1,true,Complete Genome,1494436
+3041,Lactobacillus nasalidis,GCF_016587775.1,1,true,Scaffold,7115
+31299,Fructobacillus cardui,GCF_023218935.1,1,true,Contig,137862
+31316,Ligilactobacillus pabuli,GCF_022836475.1,1,true,Scaffold,100748
+31589,Dellaglioa carnosa,GCF_026948345.1,1,true,Contig,368413
+31778,Lacticaseibacillus kribbianus,GCF_020180945.1,1,true,Contig,1544577
+3289,Weissella coleopterorum,GCF_011304355.1,1,true,Complete Genome,1618880
+35155,Lapidilactobacillus luobeiensis,GCF_024345205.1,1,true,Contig,77439
+35156,Levilactobacillus humaensis,GCF_024345185.1,1,true,Contig,80724
+36028,Holzapfeliella floricola,GCF_001436605.1,1,true,Scaffold,213391
+36891,Fructilactobacillus carniphilus,GCF_024029675.1,1,true,Complete Genome,1491353
+36892,Fructilactobacillus cliffordii,GCF_024029355.1,1,true,Complete Genome,1459401
+36893,Fructilactobacillus hinvesii,GCF_024029435.1,1,true,Complete Genome,1465046
+36894,Fructilactobacillus myrtifloralis,GCF_024029335.1,1,true,Complete Genome,1458675
+36895,Fructobacillus americanaquae,GCF_024029775.1,1,true,Complete Genome,1414204
+37083,Ligilactobacillus ubinensis,GCF_024160875.1,1,true,Scaffold,90559
+37157,Lacticaseibacillus parakribbianus,GCF_025490915.1,1,true,Scaffold,149467
+37511,Nicoliella spurrieriana,GCF_023380205.1,1,true,Complete Genome,1709727
+37675,Levilactobacillus yiduensis,GCF_024718525.1,1,true,Scaffold,97363
+37725,Weissella fangxianensis,GCF_024718545.1,1,true,Scaffold,47218
+39702,Limosilactobacillus kribbianus,GCF_026413145.1,1,true,Scaffold,35683
+40611,Lactobacillus agrestimuris,GCF_943193025.1,1,true,Contig,66904
+40615,Limosilactobacillus agrestimuris,GCF_943193105.1,1,true,Contig,110706
+40616,Limosilactobacillus caecicola,GCF_943192935.1,1,true,Contig,496081
+40665,Ligilactobacillus cholophilus,GCF_030389495.1,1,true,Complete Genome,1587935
+40855,Lactobacillus isalae,GCF_947539375.1,1,true,Complete Genome,2119816
+41970,Lactiplantibacillus brownii,GCF_031085375.1,1,true,Contig,3009648
+43247,Ligilactobacillus hohenheimensis,GCF_947381805.1,1,true,Contig,738960
+43248,Limosilactobacillus difficilis,GCF_947387495.1,1,true,Contig,35747
+43249,Limosilactobacillus galli,GCF_947381495.1,1,true,Contig,34351
+43250,Limosilactobacillus pulli,GCF_947381555.1,1,true,Contig,57010
+43251,Limosilactobacillus viscerum,GCF_947387525.1,1,true,Contig,50711
+43270,Limosilactobacillus avium,GCF_947381485.1,1,true,Contig,53217
+43750,Convivina praedatoris,GCF_933208505.1,1,true,Contig,253773
+43772,Lactobacillus xylocopicola,GCF_033096005.1,1,true,Complete Genome,1635875
+43773,Xylocopilactobacillus apis,GCF_033095965.1,1,true,Complete Genome,2271855
+43775,Xylocopilactobacillus apicola,GCF_033095985.1,1,true,Complete Genome,2311735
+44989,Lactobacillus juensis,GCF_036246285.1,1,true,Scaffold,759336
+44990,Lactobacillus rizhaonensis,GCF_036246345.1,1,true,Scaffold,264350
+45041,Lactiplantibacillus paraxiangfangensis,GCF_036246185.1,1,true,Scaffold,107882
+46263,Fructobacillus evanidus,GCF_963580165.1,1,true,Contig,214970
+46334,Lacticaseibacillus pabuli,GCF_028736235.1,1,true,Complete Genome,2548252
+46549,Weissella fermenti,GCF_025908565.2,1,true,Contig,1606936
+46842,Lactobacillus delbrueckii subsp. allosunkii,GCF_001888965.1,2,true,Complete Genome,2004337
+49305,Lacticaseibacillus salsurivasis,GCF_036246225.1,1,true,Scaffold,111560
+49306,Companilactobacillus muriivasis,GCF_036246245.1,1,true,Scaffold,199417
+49322,Eupransor demetentiae,GCF_963930865.1,1,true,Contig,829814
+50592,Lacticaseibacillus parahuelsenbergensis,GCF_030770265.1,1,true,Complete Genome,3055873
+50593,Lacticaseibacillus styriensis,GCF_030770295.1,1,true,Complete Genome,3134053
+52554,Nicoliella lavandulae,GCF_037546185.1,1,true,Contig,1418589
+5393,Leuconostoc litchii,GCF_008107645.1,1,true,Scaffold,327518
+543,Weissella muntiaci,GCF_008107635.1,1,true,Scaffold,114017
+5493,Acetilactobacillus jinshanensis,GCF_004359375.1,1,true,Complete Genome,1616430
+56840,Holzapfeliella saturejae,GCF_037546065.1,1,true,Contig,1199619
+57070,Lentilactobacillus terminaliae,GCF_026913205.2,1,true,Complete Genome,1932998
+57222,Lapidilactobacillus salsurivasis,GCF_054785215.1,1,true,Scaffold,263311
+57223,Secundilactobacillus muriivasis,GCF_054785195.1,1,true,Contig,58492
+57227,Lacticaseibacillus jixiensis,GCF_042847315.1,1,true,Scaffold,139964
+5731,Lactobacillus xujianguonis,GCF_004009905.1,1,true,Scaffold,71894
+5860,Lactobacillus mulieris,GCF_007095465.1,1,true,Contig,119604
+62840,Fructilactobacillus frigidiflavus,GCF_044007575.1,1,true,Scaffold,1631782
+62841,Levilactobacillus lettrarii,GCF_044053895.1,1,true,Complete Genome,3028151
+64725,Limosilactobacillus allomucosae,GCF_039906175.1,1,true,Contig,2332244
+66150,Lacticaseibacillus salsurae,GCF_045862175.1,1,true,Scaffold,42489
+66151,Levilactobacillus muriae,GCF_045862015.1,1,true,Scaffold,176285
+66434,Dellaglioa kimchii,GCF_046115505.1,1,true,Complete Genome,1516742
+66671,Lacticaseibacillus suihuaensis,GCF_054785075.1,1,true,Scaffold,201880
+66908,Leuconostoc aquikimchii,GCF_040838325.1,1,true,Contig,1998721
+68927,Apilactobacillus intestinapis,GCF_049166695.1,1,true,Contig,106368
+69573,Furfurilactobacillus cerevisiae,GCF_048961765.1,1,true,Complete Genome,2898291
+69792,Apilactobacillus pseudapinorum,GCF_040369555.1,1,true,Scaffold,134896
+70342,Furfurilactobacillus entadae,GCF_045862745.1,1,true,Scaffold,70065
+71196,Limosilactobacillus secundus,GCF_020784695.1,1,true,Scaffold,103396
+71205,Limosilactobacillus reuteri subsp. pararodentium,GCF_000179435.1,1,true,Contig,53518
+71206,Limosilactobacillus reuteri subsp. peregrinus,GCF_020785115.1,1,true,Scaffold,108559
+71207,Limosilactobacillus reuteri subsp. simiae,GCF_020784875.1,1,true,Scaffold,80397
+71885,Daquilactobacillus linshuiensis,GCF_052828685.1,1,true,Complete Genome,1396942
+71891,Paucilactobacillus salsurae,GCF_054784995.1,1,true,Scaffold,283939
+72397,Latilactobacillus parasakei,GCF_049674265.1,1,true,Complete Genome,2262847
+72662,Companilactobacillus miaonis,GCF_036913615.1,1,true,Scaffold,192492
+7329,Weissella sagaensis,GCF_042659285.1,2,true,Scaffold,254184
+7694,Lacticaseibacillus huelsenbergensis,GCF_029726355.1,1,true,Complete Genome,3094327
+777242,Lactobacillus acetotolerans,GCF_001436775.1,2,true,Scaffold,28342
+777244,Lactobacillus acidophilus,GCF_003047065.1,6,true,Complete Genome,2009973
+777248,Lactobacillus amylolyticus,GCF_004354545.1,3,true,Contig,58663
+777285,Lactobacillus crispatus,GCF_018987235.1,4,true,Complete Genome,2239089
+777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_000056065.1,5,true,Complete Genome,1864998
+777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_006740305.1,2,true,Complete Genome,1910306
+777294,Lactobacillus delbrueckii subsp. indicus,GCF_001908415.1,3,true,Complete Genome,1967220
+777295,Lactobacillus delbrueckii subsp. lactis,GCF_002278095.1,3,true,Complete Genome,2165984
+777310,Lactobacillus gallinarum,GCF_001434975.1,1,true,Scaffold,65331
+777311,Lactobacillus gasseri,GCF_000014425.1,7,true,Complete Genome,1894360
+777317,Lactobacillus hamsteri,GCF_039538625.1,3,true,Scaffold,56599
+777319,Lactobacillus helveticus,GCF_001434945.1,4,true,Scaffold,15647
+777324,Lactobacillus iners,GCF_000160875.1,2,true,Scaffold,246521
+777326,Lactobacillus intestinalis,GCF_024397795.1,3,true,Complete Genome,1699754
+777327,Lactobacillus jensenii,GCF_001436455.1,3,true,Scaffold,58592
+777328,Lactobacillus johnsonii,GCF_000159355.1,2,true,Scaffold,139200
+777329,Lactobacillus kalixensis,GCF_001434335.1,1,true,Scaffold,63592
+777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_900103655.1,3,true,Scaffold,55780
+777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCF_039535625.1,2,true,Scaffold,72735
+777337,Lactobacillus kitasatonis,GCF_001434435.1,1,true,Scaffold,99867
+777340,Lactobacillus leichmannii,GCF_024701915.1,1,true,Contig,72013
+777371,Lactobacillus pasteurii,GCF_004354755.1,3,true,Contig,312889
+777380,Lactobacillus psittaci,GCF_000425905.1,2,true,Scaffold,180592
+777383,Lactobacillus rhamnosus,GCF_900636965.1,4,true,Complete Genome,2988387
+777404,Lactobacillus ultunensis,GCF_000159415.1,2,true,Scaffold,44004
+777536,Leuconostoc carnosum,GCF_014207505.1,3,true,Scaffold,147749
+777537,Leuconostoc citreum,GCF_008326545.1,2,true,Scaffold,919172
+777541,Leuconostoc fallax,GCF_004354645.1,2,true,Scaffold,181819
+777545,Leuconostoc gasicomitatum,GCF_000196855.1,3,true,Complete Genome,1954080
+777547,Leuconostoc inhae,GCF_054053905.1,2,true,Contig,261400
+777548,Leuconostoc lactis,GCF_054053885.1,3,true,Contig,61139
+777551,Leuconostoc mesenteroides subsp. cremoris,GCF_000160595.1,3,true,Scaffold,27923
+777552,Leuconostoc mesenteroides subsp. dextranicum,GCF_001047695.1,3,true,Complete Genome,1818633
+777553,Leuconostoc mesenteroides subsp. mesenteroides,GCF_000014445.1,5,true,Complete Genome,2038396
+777558,Leuconostoc pseudomesenteroides,GCF_016127255.1,5,true,Complete Genome,2114657
+778968,Oenococcus kitaharae,GCF_000241055.1,3,true,Chromosome,1833825
+778969,Oenococcus oeni,GCF_000372485.1,2,true,Contig,137536
+779168,Paralactobacillus selangorensis,GCF_001436805.1,2,true,Scaffold,529598
+779204,Pediococcus acidilactici,GCF_016726765.1,6,true,Complete Genome,1953377
+779207,Pediococcus claussenii,GCF_000237995.1,2,true,Complete Genome,1829111
+779214,Pediococcus pentosaceus,GCF_016127775.1,6,true,Complete Genome,1717965
+779219,Pediococcus stilesii,GCF_001437075.1,1,true,Contig,98964
+783089,Weissella cibaria,GCF_005405525.1,2,true,Contig,243943
+783090,Weissella confusa,GCF_965135865.1,3,true,Scaffold,178688
+783091,Weissella halotolerans,GCF_000420365.1,2,true,Scaffold,325056
+783092,Weissella hellenica,GCF_005405545.1,4,true,Scaffold,90162
+783093,Weissella kandleri,GCF_001438705.1,1,true,Scaffold,96380
+783096,Weissella minor,GCF_001437425.1,1,true,Scaffold,123342
+783097,Weissella paramesenteroides,GCF_000160575.1,2,true,Scaffold,106888
+783098,Weissella soli,GCF_001761545.1,4,true,Complete Genome,1683184
+783099,Weissella thailandensis,GCF_005405465.1,6,true,Scaffold,89022
+783100,Weissella viridescens,GCF_001437355.1,3,true,Scaffold,86165
+784155,Leuconostoc kimchii,GCF_000092505.1,1,true,Complete Genome,2002721
+787000,Leuconostoc holzapfelii,GCF_012396485.1,3,true,Contig,218908
+787521,Fructobacillus fructosus,GCF_001438695.1,3,true,Scaffold,77208
+787522,Fructobacillus ficulneus,GCF_001047075.2,1,true,Scaffold,19924
+787523,Fructobacillus durionis,GCF_042652945.1,2,true,Scaffold,370496
+787524,Fructobacillus pseudoficulneus,GCF_900108455.1,2,true,Scaffold,284129
+787651,Pediococcus argentinicus,GCF_001437605.1,4,true,Scaffold,43657
+787854,Leuconostoc palmae,GCF_053759585.1,2,true,Contig,181940
+788055,Lactobacillus taiwanensis,GCF_001436695.1,1,true,Scaffold,114068
+788332,Lactobacillus equicursoris,GCF_001434815.1,2,true,Scaffold,38580
+789139,Fructobacillus tropaeoli,GCF_001047135.2,1,true,Scaffold,84243
+789562,Weissella ceti,GCF_018394055.1,1,true,Complete Genome,1505791
+789697,Lactobacillus gigeriorum,GCF_001436575.1,2,true,Contig,51841
+789871,Leuconostoc miyukkimchii,GCF_019656055.1,1,true,Contig,243452
+790436,Lactobacillus hominis,GCF_001436125.1,2,true,Scaffold,261966
+790630,Weissella oryzae,GCF_000691805.2,1,true,Scaffold,148611
+790985,Weissella diestrammenae,GCF_014397255.1,1,true,Complete Genome,1659381
+791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_001888925.1,4,true,Complete Genome,1891796
+791484,Lactobacillus apis,GCF_002837055.1,2,true,Contig,795185
+791678,Leuconostoc gelidum subsp. gelidum,GCF_000166715.1,1,true,Contig,156181
+791838,Lactobacillus rodentium,GCF_003423665.1,3,true,Scaffold,99347
+792161,Lactobacillus melliventris,GCF_042679465.1,1,true,Scaffold,220806
+792162,Lactobacillus kimbladii,GCF_042664975.1,1,true,Scaffold,142389
+792164,Lactobacillus kullabergensis,GCF_042663105.1,1,true,Contig,204576
+792325,Weissella uvarum,GCF_023657405.1,2,true,Contig,246285
+792760,Oenococcus alcoholitolerans,GCA_000769695.1,1,false,Contig,1885
+792971,Convivina intestini,GCF_003096575.1,1,true,Scaffold,142511
+792972,Lactobacillus bombicola,GCF_900112665.1,2,true,Scaffold,191592
+792973,Weissella bombi,GCF_900094835.1,2,true,Scaffold,114246
+793096,Leuconostoc rapi,GCF_016908715.1,2,true,Contig,241129
+795089,Lactobacillus colini,GCF_017874575.1,1,true,Contig,151979
+795520,Leuconostoc mesenteroides subsp. jonggajibkimchii,GCF_001886915.1,1,true,Complete Genome,1893478
+795521,Leuconostoc suionicum,GCF_001891125.1,2,true,Complete Genome,2026850
+797958,Lactobacillus paragasseri,GCF_003584685.1,3,true,Complete Genome,1937632
+9809,Philodulcilactobacillus myokonensis,GCF_027923585.1,1,true,Contig,1415584
+9834,Limosilactobacillus caccae,GCF_900156885.1,1,true,Contig,629577

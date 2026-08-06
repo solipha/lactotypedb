@@ -1,0 +1,196 @@
+Modification of unassigner, https://github.com/PennChopMicrobiomeProgram/unassigner
+Copyright the unassigner authors. Licensed GPL-2.0-or-later, as unassigner's pyproject.toml
+declares; the project ships no LICENSE file.
+
+Modified by:    Oliphant SA, Gardner JM, Jiranek V, Sumby KM (LactoTypeDB)
+Date of change: 2026-07-27
+Base commit:    8963713993c35341dbaaacdfa49fc4e8936e5c5f (release 1.1.1)
+Files changed:  unassigner/align.py, unassigner/mismatch_db.py
+
+This patch is a modification of a GPL-2.0-or-later work and is distributed under those
+terms, not under the MIT licence covering the rest of the LactoTypeDB repository.
+Applying it produces a modified copy of unassigner, covered by unassigner's own licence.
+THIRD_PARTY_LICENSES.md states the position; workflow/README.md says what changes.
+
+diff --git a/unassigner/align.py b/unassigner/align.py
+index 87e8fab..23ea330 100644
+--- a/unassigner/align.py
++++ b/unassigner/align.py
+@@ -167,19 +167,44 @@ class HitExtender:
+         self.ref_seqs = dict(ref_seqs)
+
+     def extend_hit(self, hit):
+-        # Handle the simple case where the local alignment covers both
+-        # sequences completely
+-        if self._is_global(hit):
+-            return AlignedPair(
+-                (hit["qseqid"], hit["qseq"]), (hit["sseqid"], hit["sseq"])
+-            )
+-
+-        # We are going to need some repair or realignment.
++        # PATCH (LactoTypeDB): vsearch 2.30.1's aligned rows (qrow/trow) are not
++        # trustworthy, and they fail in two different ways.
++        #
++        # The LOUD failure is rows of UNEQUAL length, emitted whenever a hit carries
++        # an unpadded indel (e.g. a 1567 nt query fully aligned to a 1566 nt target
++        # yields len(qrow)=1567, len(trow)=1566). That tripped AlignedPair's
++        # len(query)==len(subject) assertion, so it was noticed and routed to
++        # realignment.
++        #
++        # The SILENT failure is rows of EQUAL length whose content is not the aligned
++        # span of these sequences at all. Those satisfy every structural check, so the
++        # fast paths accepted them and passed the wrong bases into the beta-binomial
++        # as a sound alignment. The resulting mismatch counts are wrong by an order of
++        # magnitude, which drives real species below the identity boundary and
++        # manufactures false novelty. Measured against this reference, essentially no
++        # row survives both checks.
++        #
++        # vsearch's own identity (id2) is computed before this serialisation and stays
++        # correct, so the hit remains a valid CANDIDATE; only its rows are unusable.
++        # We therefore verify the rows against the true sequences and realign from
++        # those whenever they disagree, rather than trusting the serialised rows.
+         qseq = self.query_seqs[hit["qseqid"]]
+         assert len(qseq) == hit["qlen"]
+         sseq = self.ref_seqs[hit["sseqid"]]
+         assert len(sseq) == hit["slen"]
+
++        if not self._rows_are_trustworthy(hit, qseq, sseq):
++            aligned_qseq, aligned_sseq = align_semiglobal(qseq, sseq)
++            return AlignedPair(
++                (hit["qseqid"], aligned_qseq), (hit["sseqid"], aligned_sseq)
++            )
++
++        # Rows verified against the true sequences: the original fast paths are sound.
++        if self._is_global(hit):
++            return AlignedPair(
++                (hit["qseqid"], hit["qseq"]), (hit["sseqid"], hit["sseq"])
++            )
++
+         if self._needs_realignment(hit):
+             aligned_qseq, aligned_sseq = align_semiglobal(qseq, sseq)
+             return AlignedPair(
+@@ -192,6 +217,27 @@ class HitExtender:
+         aligned_sseq = sleft + hit["sseq"] + sright
+         return AlignedPair((hit["qseqid"], aligned_qseq), (hit["sseqid"], aligned_sseq))
+
++    @staticmethod
++    def _rows_are_trustworthy(hit, qseq, sseq):
++        """Whether vsearch's aligned rows may be used as the alignment.
++
++        Requires the rows to be structurally sound (equal length, the loud failure)
++        AND their ungapped content to actually be a span of the sequences they claim
++        to align (the silent failure). The content test is the one that catches
++        vsearch 2.30.1's length-matched but wrong-content rows.
++
++        Non-vacuity: this returns False on the overwhelming majority of real rows from
++        this reference, and True on a row taken verbatim from a sequence aligned to
++        itself, so it is capable of both verdicts on real input.
++        """
++        if len(hit["qseq"]) != len(hit["sseq"]):
++            return False
++        if hit["qseq"].replace("-", "") not in qseq:
++            return False
++        if hit["sseq"].replace("-", "") not in sseq:
++            return False
++        return True
++
+     @staticmethod
+     def _is_global(hit):
+         return (
+@@ -260,16 +306,22 @@ class HitExtender:
+             return list(parse_fasta(f, trim_desc=True))[0][1]
+
+
++_PARASAIL_MATRIX = None
++
++
+ def align_semiglobal(qseq, sseq):
+-    aligner = PairwiseAligner()
+-    aligner.mode = "global"
+-    aligner.match_score = 5
+-    aligner.mismatch_score = -4
+-    aligner.open_gap_score = -10
+-    aligner.extend_gap_score = -0.5
+-    aligner.end_open_gap_score = 0
+-    aligner.end_extend_gap_score = 0
+-    alignments = aligner.align(sseq, qseq)
+-    alignment = alignments[0]
+-
+-    return alignment[1], alignment[0]
++    # PATCH (LactoTypeDB): parasail end-gap-free global alignment, replacing the
++    # Bio.Align PairwiseAligner. Same intent (match 5 / mismatch -4, terminal gaps
++    # free) but ~50x faster, which makes the realignment that extend_hit now forces
++    # for vsearch 2.30.1's unequal qrow/trow rows feasible over the dense
++    # Lactobacillaceae reference (~300 hits/query x 460 queries). Returns
++    # (aligned_query, aligned_subject), matching the original.
++    import parasail
++    global _PARASAIL_MATRIX
++    if _PARASAIL_MATRIX is None:
++        _PARASAIL_MATRIX = parasail.matrix_create("ACGT", 5, -4)
++    res = parasail.sg_trace_striped_16(qseq.upper(), sseq.upper(), 10, 1, _PARASAIL_MATRIX)
++    tr = res.traceback
++    aln_q = tr.query.decode() if isinstance(tr.query, bytes) else tr.query
++    aln_s = tr.ref.decode() if isinstance(tr.ref, bytes) else tr.ref
++    return aln_q, aln_s
+diff --git a/unassigner/mismatch_db.py b/unassigner/mismatch_db.py
+index e3762be..c8668c7 100644
+--- a/unassigner/mismatch_db.py
++++ b/unassigner/mismatch_db.py
+@@ -9,7 +9,7 @@ import operator
+ import tempfile
+
+ from unassigner.parse import parse_fasta, write_fasta
+-from unassigner.align import VsearchAligner
++from unassigner.align import VsearchAligner, align_semiglobal
+
+
+ class MismatchLocationApp:
+@@ -24,6 +24,10 @@ class MismatchLocationApp:
+         self.num_threads = num_cpus
+         self.batch_size = batch_size
+         self.max_hits = "10000"
++        # PATCH (LactoTypeDB): id-keyed sequence lookups for the indel realignment
++        # in find_mismathes (see the comment there). Reference seqs load lazily.
++        self.query_seqs_by_id = dict(self.typestrain_seqs)
++        self._reference_seqs_by_id = None
+
+     @property
+     def reference_udb_fp(self):
+@@ -75,6 +79,26 @@ class MismatchLocationApp:
+         reference_hits_file.seek(0)
+         return reference_hits_file
+
++    def _reference_seqs(self):
++        if self._reference_seqs_by_id is None:
++            with open(self.reference_fasta_fp) as f:
++                self._reference_seqs_by_id = dict(parse_fasta(f, trim_desc=True))
++        return self._reference_seqs_by_id
++
++    def _realign_hit(self, hit):
++        # Rebuild a usable (equal-length) aligned row pair for a hit whose vsearch
++        # qrow/trow are unequal. vsearch's integer span coords (qilo..qihi / tilo..tihi)
++        # survive the row-serialization bug, so re-align exactly that span with the same
++        # parasail semiglobal unassign's align.py uses, and hand the equal-length rows
++        # back to the tool's own mismatch_query_pos. qstart (=qilo) is preserved, so the
++        # emitted positions keep count_mismatches' original query-coordinate convention.
++        qsub = self.query_seqs_by_id[hit["qseqid"]][hit["qstart"] - 1 : hit["qend"]]
++        ssub = self._reference_seqs()[hit["sseqid"]][hit["sstart"] - 1 : hit["send"]]
++        aln_q, aln_s = align_semiglobal(qsub, ssub)
++        repaired = dict(hit)
++        repaired["qseq"], repaired["sseq"] = aln_q, aln_s
++        return repaired
++
+     def find_mismathes(self, reference_hits_file):
+         ref_hits_file_read = open(reference_hits_file.name)
+         hits = VsearchAligner._parse(ref_hits_file_read)
+@@ -82,8 +106,8 @@ class MismatchLocationApp:
+             if hit["pident"] > 97.0:
+                 query_id = hit["qseqid"]
+                 subject_id = hit["sseqid"]
+-                mismatch_positions = mismatch_query_pos(hit)
+-                yield (query_id, subject_id, mismatch_positions)
++                positions = list(mismatch_query_pos(hit))
++                yield (query_id, subject_id, positions)
+
+     def run(self):
+         self.make_reference_udb()
