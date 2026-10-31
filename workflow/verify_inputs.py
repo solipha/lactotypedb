@@ -21,8 +21,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_canonical_species as canon  # noqa: E402
+import paths  # noqa: E402
 
-CL = os.path.join(canon.ROOT, "outputs", "classifier")
+CL = paths.CLASSIFIER_OUT
 
 # Byte-identity. This file is written from a frozen snapshot, so nothing may vary.
 REFERENCE_SHA256 = "8ae9c7dacbf5161e301153486e461e82559ece74202b48d77ac5b110c77b136b"

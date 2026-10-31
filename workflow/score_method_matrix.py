@@ -17,6 +17,10 @@ The compatible set per query:
 CATEGORIES (identical to the Unassigner matrix):
   resolution   : correct1 / wrong1 / ambiguous / none
   falsenovelty : correct / false_novel / wrong_only
+
+The false-novelty axis scores the non-type benchmark only, each query against the species
+unified_score.py reads from validation/conspecific_benchmark.tsv, whatever label the runner
+recorded. A query from a type-material or quarantined assembly leaves the denominator.
 """
 import collections
 import csv
@@ -27,10 +31,10 @@ import sys
 
 _SUBSP = re.compile(r"\s+subsp\..*$")
 import paths  # noqa: E402
+import unified_score as us  # noqa: E402
 CLS = paths.CLASSIFIER_OUT
 RAW = f"{CLS}/method_matrix"
 CANON = f"{CLS}/canonical_species.tsv"
-LABMAP = f"{CLS}/canonical_label_map.tsv"
 
 
 def collapse(n): return _SUBSP.sub("", (n or "").strip())
@@ -52,7 +56,6 @@ def load_map(fp, k, v):
 
 def main():
     acc2sp = load_map(CANON, "accession", "species_binomial")
-    lab2sp = load_map(LABMAP, "raw_label", "species_binomial")
     ours = {collapse(v) for v in acc2sp.values()}
     by_ep = collections.defaultdict(set)
     for b in ours:
@@ -87,6 +90,8 @@ def main():
             cells[(row["method"], row["reference"], row["axis"], row["level"])].append(row)
 
         for (method, ref, axis, lvl), qrows in sorted(cells.items()):
+            if axis != "resolution":
+                qrows = [row for row in qrows if us.expected_for(axis, row["query_id"])]
             n = len(qrows)
             cnt = collections.Counter()
             recon = 0
@@ -95,8 +100,7 @@ def main():
                 if axis == "resolution":
                     expected = acc2sp.get(qid)
                 else:
-                    lbl = row.get("label") or ""
-                    expected = row.get("expected") or lab2sp.get(lbl)
+                    expected = us.expected_for(axis, qid)
                 if not expected:
                     sys.exit(f"FAIL: {method} {ref} {axis} {lvl}: query {qid} has no expected label")
                 mset = matched_set(method, row.get("matched"))

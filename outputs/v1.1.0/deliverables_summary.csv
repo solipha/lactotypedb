@@ -1,6 +1,6 @@
 metric,value,detail
 assemblies_total,19916,
-codes_abstaining,7,no type-anchored 16S in any tier
+codes_abstaining,7,no eligible 16S in any tier
 codes_lost_to_checkm,20,"had a type genome, none admitted -> fall back"
 codes_total,467,species=430; subspecies=37
 codes_with_admitted_type_genome,434,passes the MIMAG admission gate

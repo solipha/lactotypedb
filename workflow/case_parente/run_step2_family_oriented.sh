@@ -8,7 +8,9 @@ set -euo pipefail
 # study used.
 CASE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HERE="$(cd "$CASE/.." && pwd)"
-ENV_BIN="${LTDB_ENV_BIN:-$HOME/miniconda3/envs/ltdb_classifier/bin}"
+# shellcheck disable=SC1091
+source "$HERE/pipeline/repo_root.sh"
+ENV_BIN="${LTDB_ENV_BIN:-$(ltdb_env_bin ltdb_classifier || true)}"
 [ -x "$ENV_BIN/python" ] || { echo "FATAL: no python under $ENV_BIN. Set LTDB_ENV_BIN to the" >&2
                               echo "       workflow environment's bin directory." >&2; exit 1; }
 export PATH="$ENV_BIN:$PATH"

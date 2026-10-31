@@ -16,21 +16,22 @@ type-strain sequence, so admitting them would change what the reference holds.
 `fallback_never_in_reference` enforces the separation.
 
 The two candidate sources are labelled and stay in separate columns:
-  lpsn_partial   the LPSN type-strain 16S that emit rejected on a numeric gate, being short or
-                 above the IUPAC tolerance. These are real type-strain bytes, rejected for falling
-                 outside a threshold rather than for being another molecule.
+  lpsn_partial   the LPSN type-strain 16S that emit rejected, on length, ambiguous bases or family
+                 coherence, with the clause of the ledger reason that names it. A record rejected
+                 on family coherence is below the family boundary and fails the coherence screen
+                 here as well.
   genome_frag    barrnap 16S loci from the type genome, each below the MIN_16S_LEN full-length
                  gate. Each is re-sliced here from the staged genome and checked against the sha256
                  operons.csv recorded, so a coordinate that no longer names those bytes goes to
                  FAIL rather than substituting different bytes silently.
 
 Every candidate passes the same family-coherence screen the reference uses (emit.family_best_id
-against the independent RefSeq NR_ Lactobacillaceae set, floor emit.FAMILY_FLOOR). The screen
-carries a specific case. One abstention is a name reclassified out of the family, whose sequence is
-a sound 16S of an organism outside it. Admitting that sequence to a novelty fallback would return a
-species call for a query that is genuinely unrepresented. The exclusion comes from the measurement
-rather than from a hardcoded name, and the candidate is deposited as an admitted=false row carrying
-its identity, so the artefact records the gap.
+against the independent RefSeq NR_ Lactobacillaceae set, at the family boundary
+emit.FAMILY_BOUNDARY). The screen carries a specific case. One abstention is a name reclassified out
+of the family, whose sequence is a sound 16S of an organism outside it. Admitting that sequence to a
+novelty fallback would return a species call for a query that is genuinely unrepresented. The
+exclusion comes from the measurement rather than from a hardcoded name, and the candidate is
+deposited as an admitted=false row carrying its identity, so the artefact records the gap.
 
 What the screen does not establish on a fragment. The identity is measured over the aligned part of
 the query, so a short fragment is scored on whatever conserved stretch aligned, and short fragments
@@ -266,10 +267,15 @@ def lpsn_candidates(codes: pd.DataFrame, abst: pd.DataFrame) -> list[dict]:
                                  "as not gene-length; there is no gene sequence to cut"))
             continue
         seq = seqs[key]
+        # The reason is the clause emit wrote into the ledger for this record, so the pool and the
+        # ledger state one reason, the one the reference applied.
+        clause = [c for c in str(r.reason).split("; ") if _core(acc) in c]
+        if len(clause) != 1:
+            raise lib.LactoError(f"the ledger reason for {name} names the LPSN record {acc} in "
+                                 f"{len(clause)} clauses, not one: {r.reason!r}")
         out.append(dict(lpsn_id=str(r.lpsn_id), name=name, source="lpsn_partial",
                         accession=key, locus="", seq=seq,
-                        note=f"rejected at the full-length gate: {len(seq)} nt, "
-                             f"{operons.n_ambiguous(seq)} IUPAC"))
+                        note=f"rejected by the reference's admission rule: {clause[0]}"))
     lib.run_check("fallback_lpsn_accessions_resolve", resolved)
     n_res = sum(1 for _n, a, k, _e in resolved if a and k)
     print(f"  LPSN accessions: {n_res} resolved to bytes, "
@@ -314,8 +320,8 @@ def genome_candidates(op: pd.DataFrame, abst: pd.DataFrame) -> list[dict]:
 
 def screen_family(cands: list[dict]) -> None:
     """Set family_best_id and coherence on every candidate carrying bytes, using the reference's
-    own screen. A measured value below the floor is a confirmed failure and rejects; no measured
-    value at all is 'unknown' and does not admit (absence never rescues, and never on
+    own screen. A measured value below the family boundary is a confirmed failure and rejects; no
+    measured value at all is 'unknown' and does not admit (absence never rescues, and never on
     its own condemns, so it is recorded as unknown rather than as a pass or a fail)."""
     with_seq = [c for c in cands if c["seq"] is not None]
     by_sha = {lib.sha256_seq(c["seq"]): c["seq"] for c in with_seq}
@@ -329,13 +335,13 @@ def screen_family(cands: list[dict]) -> None:
         c["family_best_id"] = f"{v:.1f}"
         if v <= 0.0:
             c["coherence"] = "unknown"
-        elif v >= emit.FAMILY_FLOOR:
+        elif v >= emit.FAMILY_BOUNDARY:
             c["coherence"] = "pass"
         else:
             c["coherence"] = "fail"
     n = {k: sum(1 for c in cands if c["coherence"] == k)
          for k in ("pass", "fail", "unknown", "no_sequence")}
-    print(f"  family coherence (floor {emit.FAMILY_FLOOR}%): {n}")
+    print(f"  family coherence (family boundary {emit.FAMILY_BOUNDARY}%): {n}")
 
 
 def seq_id(c: dict) -> str:
@@ -480,9 +486,9 @@ def write_readme(primers: list[dict], windows: dict[str, tuple[int, int, int]]) 
         "",
         "## What is here",
         "",
-        "- `fallback_pool.fasta` the candidate sequences: LPSN type-strain 16S rejected at the",
-        "  full-length gate, and sub-full-length barrnap 16S loci from the type genomes. Every",
-        "  one passed the family-coherence screen the reference itself uses.",
+        "- `fallback_pool.fasta` the candidate sequences that passed the family-coherence screen",
+        "  the reference itself uses: LPSN type-strain 16S the reference rejected for length or",
+        "  ambiguous bases, and sub-full-length barrnap 16S loci from the type genomes.",
         "- `reference/<REGION>.fasta` the deposited reference cut by the rule below. This is the",
         "  comparison set, and the source of each region's admission window.",
         "- `fallback/<REGION>.fasta` the abstaining species' inserts for that region.",
@@ -502,11 +508,16 @@ def write_readme(primers: list[dict], windows: dict[str, tuple[int, int, int]]) 
         "",
         "## How to use it",
         "",
-        "This is a second-pass screen and is not part of the reference. Screen a read against the",
-        "reference first. Where that returns novel, screen the read against the matching",
-        "`fallback/<REGION>.fasta` before reporting the call. Do not concatenate these files",
-        "into the reference. Their members failed the reference's admission gates, and a region",
-        "insert is not a full-length type-strain sequence.",
+        "These files are not part of the reference. The amplicon workflow",
+        "(`workflow/classify_amplicons.sh`) applies them at its step 3: every query it files in",
+        "the family is searched against the `fallback/<REGION>.fasta` of its region, before the",
+        "other artefact filters and at the identity of the step 2 rule-out. A matched name joins",
+        "the query's compatible set, and the workflow's reporting rule then applies to that set",
+        "as to any other. An abstaining type strain with no insert at a",
+        "region is searched there through the rrn copies of its type genome that the workflow's",
+        "multicopy set holds. Do not concatenate these files into the reference. Their members",
+        "failed the reference's admission gates, and a region insert is not a full-length",
+        "type-strain sequence.",
         "",
         "In every FASTA here the species name is the first `|`-delimited field of the header, so",
         "`header.split('|')[0]` yields it in both directories. The remaining fields differ between",

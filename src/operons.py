@@ -25,7 +25,6 @@ import os
 import re
 import shutil
 import sys
-import tempfile
 
 import pandas as pd
 
@@ -36,7 +35,6 @@ import snapshot
 import version
 
 TABLES = snapshot.TABLES
-SCRATCH = os.environ.get("LTDB_SCRATCH", "/tmp/ltdb_operons")
 
 # ---- the copy policy, stated before it is run -----------------------------------------
 # A copy is *eligible* to represent its genome when it is annotated as complete (its
@@ -215,8 +213,7 @@ def ribotyper(seqs: dict[str, str], workdir: str) -> dict[str, tuple[str, str]]:
 def main() -> int:
     lib.assert_deterministic_env()
     lib.provenance(lib)
-    os.makedirs(SCRATCH, exist_ok=True)
-    work = tempfile.mkdtemp(prefix="ltdb_op_", dir=SCRATCH)
+    work = lib.run_scratch("ltdb_op_")
 
     tg = lib.read_table(f"{TABLES}/type_genomes.csv")
     n_all = len(set(tg["accession"]))

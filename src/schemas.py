@@ -246,12 +246,21 @@ LPSN_NOMENCLATURAL_STATUS = {
 # subspecies) are illegitimate and are excluded.
 IN_SCOPE_STATUS_KIND = ("correct name",)
 
+# The reason sources.classify gives type material filed under a heterotypic synonym name.
+# sources.classify returns it, build.py selects the removed assemblies, the ledger rows and the probe
+# verdicts by it, and checks.py includes it in three messages, so the three modules use one string.
+HET_NAME_REASON = "type material filed under a heterotypic synonym name"
+
+# The reason sources.classify gives an assembly NCBI's FromType marks as heterotypic synonym type
+# material. build.py selects the enum removals by it.
+HET_ENUM_REASON = "heterotypic synonym type material (NCBI enum)"
+
 LEDGER_REASON = (
     "type material for its own name",
     "type material for a homotypic synonym's correct name",
     "type material recovered by autonym fold",
-    "heterotypic synonym type material (NCBI enum)",
-    "type material filed under a heterotypic synonym name",
+    HET_ENUM_REASON,
+    HET_NAME_REASON,
     "not type material",
     "organism name is not a binomial",
     "organism name has no LPSN record",

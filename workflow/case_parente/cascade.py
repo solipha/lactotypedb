@@ -15,7 +15,7 @@ expensive one.
      operons carries copies the reference does not hold, differing by up to 172 mismatches in this
      family, so a query matching one of those is an ordinary member of a described species.
   4. Non-type conspecific. A sequence from a non-type strain of a described species is likewise
-     absent from a type-anchored reference by construction.
+     absent from a type-strain reference by construction.
 
 THRESHOLD, and where it comes from. The two reference searches call a match at 98.65%
 identity, the 16S species boundary of Kim et al. 2014, which is the quantity those searches are

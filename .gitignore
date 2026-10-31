@@ -13,12 +13,12 @@ data/*
 data/inputs/*
 !data/inputs/frozen/
 
-# Outputs: the v1.0.0 deposit ships; everything else under outputs/ does not. Written as
+# Outputs: the v1.1.0 deposit ships; everything else under outputs/ does not. Written as
 # `outputs/*` + a negation (not `outputs/` + a negation), because git cannot re-include anything
 # beneath a directory it has already excluded. outputs/classifier/ (a separate project) is never
 # negated.
 outputs/*
-!outputs/v1.0.0/
+!outputs/v1.1.0/
 # The two classifier-format references the amplicon workflow reads. Everything else under
 # outputs/classifier/ is that project's scratch and stays out; these two are inputs a user
 # cannot run the workflow without, so a clone that lacks them is a clone that cannot run.
@@ -30,6 +30,17 @@ outputs/classifier/db/*
 !outputs/classifier/validation/
 outputs/classifier/validation/*
 !outputs/classifier/validation/family_conspecifics.fasta
+# The non-type benchmark over the same sequences, which the false-novelty scorers read, and the ANI
+# pairs that complete the campaign's for its closest-seed labels.
+!outputs/classifier/validation/conspecific_benchmark.tsv
+!outputs/classifier/validation/benchmark_ani_pairs.tsv
+# The sensitivity analysis of the conspecific benchmark for the 107 seed genomes whose 16S search
+# never ran, written by workflow/sensitivity_unsearched_seeds.py.
+!outputs/classifier/validation/unsearched_seeds_conspecifics.fasta
+!outputs/classifier/validation/unsearched_seeds_conspecifics.tsv
+!outputs/classifier/validation/unsearched_seeds_ani_pairs.tsv
+!outputs/classifier/validation/unsearched_seeds_cells.tsv
+!outputs/classifier/validation/unsearched_seeds_roster.tsv
 !outputs/classifier/canonical_species.tsv
 # The trimragged parity fixture read by src/test_fallback.py: for each amplicon region, the
 # inserts unassigner 1.1.1's own trimragged cut, and the forward-primer stats that say which
@@ -66,6 +77,9 @@ manuscript/
 # Written by setup_external_tools.sh, and holding absolute paths to the local Ribovore install.
 # Regenerate it rather than committing it.
 lactotypedb_tools_env.sh
+
+# The worked example's run outputs, written by the commands in workflow/case_food/README.md.
+workflow/case_food/outputs/
 
 __pycache__/
 .pytest_cache/

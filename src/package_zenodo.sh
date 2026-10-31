@@ -19,9 +19,37 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 REPO="$PWD"
-VERSION="v1.0.0"
+# The repository release names the archive, and CITATION.cff's version field is its one definition.
+# src/version.py names the database release the repository carries, which a release changing only
+# code and documentation leaves as it is.
+VERSION="$(sed -n 's/^version: *//p' CITATION.cff)"
+[[ "$VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+  echo "FAIL: CITATION.cff carries no version of the form vX.Y.Z (read '${VERSION}')" >&2; exit 1; }
 PREFIX="lactotypedb-${VERSION}"
-OUT="${HOME}/lactotypedb_zenodo_deposit"
+# The archive is read from the working tree, so it equals the commit only where no tracked file
+# differs from it.
+[[ -z "$(git status --porcelain --untracked-files=no)" ]] || {
+  echo "FAIL: tracked files differ from the commit. Commit or restore them before packaging." >&2
+  exit 1; }
+# The archive carries CITATION.cff, so the DOI there is this release's own Zenodo version DOI.
+DOI="$(sed -n 's/^doi: *"\{0,1\}\([^"# ]*\)"\{0,1\}.*/\1/p' CITATION.cff)"
+[[ "$DOI" =~ ^10\.5281/zenodo\.[0-9]+$ ]] || {
+  echo "FAIL: CITATION.cff carries no Zenodo DOI (read '${DOI}'). Reserve the version DOI first." >&2
+  exit 1; }
+# The documents a reader meets first name the same release and DOI. The manifest's version-DOI line
+# carries this DOI whole, and the DOI string occurs nowhere else in the manifest, even inside a
+# longer DOI. The manifest also names the all-versions DOI and the earlier deposit's, so neither of
+# those, nor a truncation of either, can stand in for it.
+grep -q -F "repository release ${VERSION}" README.md \
+  && grep -q -F "## ${VERSION}" CHANGELOG.md \
+  && grep -q -F "repository release ${VERSION}" ZENODO_MANIFEST.md \
+  && grep -q -F "Version DOI of ${VERSION}: \`${DOI}\`" ZENODO_MANIFEST.md \
+  && [[ "$(grep -o -F "${DOI}" ZENODO_MANIFEST.md | wc -l)" -eq 1 ]] || {
+  echo "FAIL: README.md, CHANGELOG.md and ZENODO_MANIFEST.md must name ${VERSION}, and the" >&2
+  echo "      manifest's version-DOI line must carry ${DOI}, a DOI it names nowhere else." >&2
+  exit 1; }
+# One folder per release, so packaging one release cannot overwrite another's deposited archive.
+OUT="${HOME}/lactotypedb_zenodo_deposit_${VERSION}"
 # Fixed, so the archive is byte-reproducible. This is the frozen source snapshot date, which is the
 # date the content is a function of, not the date the tar was run.
 MTIME="2026-07-11 00:00:00Z"
@@ -36,7 +64,7 @@ for f in "${EXTRA[@]}"; do
 done
 
 LIST="$(mktemp)"
-trap 'rm -f "$LIST"' EXIT
+trap 'rm -f "$LIST"; [[ -z "${TAR:-}" ]] || rm -f "$TAR.part"' EXIT
 { git ls-files; printf '%s\n' "${EXTRA[@]}"; } | sort -u > "$LIST"
 
 # No genome or PGAP payload may reach the source archive; they are the separate genomes archive.
@@ -49,6 +77,8 @@ echo "inclusion set: ${N} files ($(git ls-files | wc -l) tracked + ${#EXTRA[@]} 
 
 mkdir -p "$OUT"
 TAR="${OUT}/lactotypedb-${VERSION}-source.tar.gz"
+[[ ! -e "$TAR" ]] || {
+  echo "FAIL: ${TAR} exists. Move it aside before packaging this release again." >&2; exit 1; }
 
 # --sort=name pins member order; --mtime and --owner/--group pin the metadata;
 # gzip -n keeps the build time out of the gzip header.
@@ -60,7 +90,10 @@ tar --create \
     --owner=0 --group=0 --numeric-owner \
     --format=gnu \
     --file=- \
-| gzip -9 -n > "$TAR"
+| gzip -9 -n > "$TAR.part"
+# Renamed only once tar and gzip have both succeeded, so a failed run leaves no file under the
+# archive's name, and the exit trap removes the partial file.
+mv "$TAR.part" "$TAR"
 
 echo "wrote ${TAR}"
 echo "members: $(tar tzf "$TAR" | grep -vc '/$')"

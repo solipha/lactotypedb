@@ -1,15 +1,15 @@
 #!/usr/bin/env python
-"""Family-tuned species boundary by Kim 2014's F-score method.
+"""Family-tuned 16S species threshold by Kim 2014's F-score method.
 
 Input is the (16S %id, ANI) calibration table that run_stackebrandt_seeds.sh writes, one row per
 aligned 16S-copy pair, carrying the copy-pair 16S %id and the genome-pair ANI. The labelling
 follows Kim 2014's calibration, which uses ANI alone and no dDDH.
 
-A pair is labelled same-species when ANI >= 95 (Kim 2014; Goris 2007; Jain 2018, the 95%
-whole-genome boundary), and different-species otherwise. An absent ANI means fastANI fell below
-its detection floor of roughly 76-80%, which right-censors the value. A censored pair is labelled
+A pair is labelled same-species when ANI >= 95 (Kim 2014; Goris 2007; Jain 2018), and
+different-species otherwise. An absent ANI means fastANI fell below
+its detection limit of roughly 76-80%, which left-censors the value. A censored pair is labelled
 different-species. It is neither dropped nor entered as a low number, because either would move
-the boundary the sweep finds. Unordered pairs are canonicalised before counting, so a pair
+the threshold the sweep finds. Unordered pairs are canonicalised before counting, so a pair
 appearing in both orders contributes one observation.
 
 The sweep steps the 16S %id cut across its range and takes the cut maximising the F-score that
@@ -17,8 +17,8 @@ separates the two labels, which is Kim's method and yields the family-tuned tau.
 compared against Kim's cross-taxon 0.9865. Agreement validates the derivation on this family, and
 a deviation is a family-specific finding.
 
-The boundary is derived from the labelled pairs. Taking a percentile of the 16S identity
-distribution instead would fit the geometry of the metric rather than the species boundary.
+The threshold is derived from the labelled pairs. Taking a percentile of the 16S identity
+distribution instead would fit the geometry of the metric rather than the species threshold.
 """
 import argparse
 import collections
@@ -45,7 +45,7 @@ def load_pairs(fp):
 
 
 def label_same(ani, ani_boundary):
-    # None (below fastANI floor) => different; else compare to the ANI species boundary
+    # None (below fastANI's detection limit) => different; else compare to the ANI species boundary
     return (ani is not None) and (ani >= ani_boundary)
 
 

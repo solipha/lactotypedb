@@ -28,7 +28,7 @@ source "$WS/pipeline/repo_root.sh"
 REPO="$(ltdb_repo_root "$WS")" || exit 1
 OUTDIR="$WS/refs"
 # Resolved from this repository rather than from a literal home directory (see repo_root.sh).
-REGDIR="$REPO/outputs/v1.0.0/regions/reference"
+REGDIR="$(ltdb_release_dir "$REPO")/regions/reference"
 REFERENCE="$REPO/outputs/classifier/db/unassigner_species.fasta"
 ENVNAME="ltdb_classifier"
 
@@ -43,8 +43,8 @@ done
 
 QUERY="$REGDIR/$REGION.fasta"
 [ -s "$QUERY" ] || { echo "FATAL: no region extraction at $QUERY" >&2; exit 1; }
-ENVBIN="$HOME/miniconda3/envs/$ENVNAME/bin"
-[ -x "$ENVBIN/python" ] || { echo "FATAL: env $ENVNAME not found" >&2; exit 1; }
+ENVBIN="$(ltdb_env_bin "$ENVNAME")" && [ -x "$ENVBIN/python" ] || {
+  echo "FATAL: no conda environment $ENVNAME with a python under $(ltdb_conda_roots | tr '\n' ' ')" >&2; exit 1; }
 mkdir -p "$OUTDIR" "$OUTDIR/_work_$REGION"
 
 echo "  region $REGION: $(grep -c '^>' "$QUERY") queries against $(grep -c '^>' "$REFERENCE") references"

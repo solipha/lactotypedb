@@ -10,10 +10,10 @@ headline is that the rank bands overlap, so no single pan-bacterial cut exists t
 one anyway converts a band into a threshold, which is the error this rebuild removes.
 
 What this does instead. Hackmann's method, restricted to this one family:
-  - the within-family identity floor: how dissimilar can two Lactobacillaceae type strains be?
-  - the within-genus floor, per genus.
+  - the within-family identity minimum: how dissimilar can two Lactobacillaceae type strains be?
+  - the within-genus minimum, per genus.
   - the nearest-sister ceiling: how similar can a Lactobacillales outside the family get?
-Where the within-family floor sits above the sister ceiling, a clean family boundary exists for
+Where the within-family minimum sits above the sister ceiling, a clean family boundary exists for
 this family even though none exists pan-bacterially, and its value is measured rather than assumed.
 Where the two overlap, the gate is inherently fuzzy and the measured overlap is reported. That is
 the result the species-rank F-score derivation also gave (F1 0.7312, no threshold demarcating
@@ -163,7 +163,7 @@ def main():
         bs = list(best_sister.values())
         print(f"    ANY sister, per type strain: max={max(bs):.2f}  median={statistics.median(bs):.2f}")
     print()
-    print("  === within-genus floors (genera with >=3 type strains) ===")
+    print("  === within-genus minima (genera with >=3 type strains) ===")
     rows = []
     for g, vals in sorted(within_genus.items()):
         n_sp = len({labels[a] for a in labels if genus_of[a] == g})
@@ -177,18 +177,18 @@ def main():
               f"median = {statistics.median(mins):.2f}")
 
     # ---- 6. the verdict ----------------------------------------------------------------------
-    fam_floor = min(within_family)
+    fam_min = min(within_family)
     sis_ceiling = max(best_sister.values()) if best_sister else float("nan")
     print()
     print("  === VERDICT ===")
-    print(f"    within-family FLOOR (min pair) : {fam_floor:.2f}%")
-    print(f"    sister-family CEILING (max hit): {sis_ceiling:.2f}%")
-    if fam_floor > sis_ceiling:
-        print(f"    SEPARATED by {fam_floor - sis_ceiling:.2f} points: a family boundary EXISTS for")
-        print(f"    Lactobacillaceae, measured. Any cut in ({sis_ceiling:.2f}, {fam_floor:.2f}) separates")
+    print(f"    within-family minimum (min pair) : {fam_min:.2f}%")
+    print(f"    sister-family ceiling (max hit)  : {sis_ceiling:.2f}%")
+    if fam_min > sis_ceiling:
+        print(f"    SEPARATED by {fam_min - sis_ceiling:.2f} points: a family boundary EXISTS for")
+        print(f"    Lactobacillaceae, measured. Any cut in ({sis_ceiling:.2f}, {fam_min:.2f}) separates")
         print( "    our family from its nearest sisters on full-length 16S.")
     else:
-        print(f"    OVERLAP of {sis_ceiling - fam_floor:.2f} points: no cut separates Lactobacillaceae")
+        print(f"    OVERLAP of {sis_ceiling - fam_min:.2f} points: no cut separates Lactobacillaceae")
         print( "    from its nearest sisters on 16S alone, so no identity value can serve as a")
         print( "    membership TEST for this family. That is what Hackmann's overlapping bands and")
         print( "    Edgar's V4 twilight zone predict. It does not bear on 86.5% in the role the")
@@ -197,7 +197,7 @@ def main():
     with open(os.path.join(args.out_dir, "family_bounds.tsv"), "w") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["quantity", "value", "n", "note"])
-        w.writerow(["within_family_min", f"{fam_floor:.4f}", len(within_family), "all type-strain pairs, iddef 1"])
+        w.writerow(["within_family_min", f"{fam_min:.4f}", len(within_family), "all type-strain pairs, iddef 1"])
         w.writerow(["within_family_p5", f"{pct(within_family,0.05):.4f}", len(within_family), ""])
         w.writerow(["sister_ceiling_max", f"{sis_ceiling:.4f}", len(best_sister), f"vs {ORDER} minus {FAMILY}, SILVA v138.2"])
         for fam, vals in sorted(by_family.items()):

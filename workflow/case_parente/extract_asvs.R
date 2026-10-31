@@ -2,11 +2,12 @@
 # Extract the amplicon sequence variants Parente et al. 2023 examined for their three rare genera,
 # from the FoodMicrobionet mindata phyloseq objects.
 #
-#   Rscript extract_asvs.R <mindata_dir> <out_tsv>
+#   Rscript extract_asvs.R <mindata_dir> <out_tsv> <scope: rare_genera|family>
 #
-# Selection is THEIRS, not ours: variants whose FoodMicrobionet genus label is one of the three
-# genera their section 3.3 analysed, taken from the SILVA v138.1 assignment, which is the release
-# they classified against. See WIMB/WIMB_lacto/WIMB_ASV/wimb_lactobacillaceae_ASV_v1_2_1.R line 474
+# Selection is THEIRS, not ours: with scope rare_genera, variants whose FoodMicrobionet genus label is
+# one of the three genera their section 3.3 analysed, read from the SILVA v138.1 set of mindata
+# objects, the release they classified against. The genus column is named fmbn_genus_v138_1
+# whichever set <mindata_dir> holds, and it carries that set's label. See WIMB/WIMB_lacto/WIMB_ASV/wimb_lactobacillaceae_ASV_v1_2_1.R line 474
 # in github.com/ep142/FoodMicrobionet.
 #
 # This script assigns no taxonomy. The genus label it reads is FoodMicrobionet's own, and it

@@ -18,29 +18,157 @@ import sys
 import pandas as pd
 
 import lib
+import schemas
 
 # --------------------------------------------------------------------------------------
-# 1. The heterotypic-name filter removes a non-empty, named set.
-#    Never that it removes exactly two. A frozen count is a target, and a target punishes
-#    a correct fix.
+# 1. The heterotypic-synonym-name rule of sources.classify, in eight checks, one condition each.
+#    The removal record of each removed assembly carries a heterotypic synonym name and its correct
+#    name. The removed set equals the ledger rows that carry the rule's reason, those rows are
+#    labelled non_type, the set equals the removals derived from the synonyms table, and each row
+#    carries the correct name derived there. No row of type_genomes is filed under one of the
+#    heterotypic synonym names build.py derives from the synonyms table and the LPSN index, or under
+#    the autonym trinomial of one that LPSN holds no record of. Probe
+#    records exist, and the rule removes each one. On a snapshot with no type-material assembly
+#    filed under such a name, the probes are the only test that the rule removes one. A build that
+#    makes no probe record stops.
 # --------------------------------------------------------------------------------------
 
 
-def heterotypic_name_filter_is_live(removed) -> None:
-    lib.require_nonempty(
-        removed,
-        "the heterotypic-synonym-name filter removed no assembly. Either LPSN carries no "
-        "heterotypic synonym with a type-flagged genome, or the filter is not wired in",
-    )
+def _diff(a, b) -> str:
+    a, b = set(a), set(b)
+    return f"only in the first {lib.stable_sorted(a - b)[:5]}, only in the second {lib.stable_sorted(b - a)[:5]}"
+
+
+def heterotypic_name_removals_are_named(data) -> None:
+    removed, het_pairs = data
     for acc, filed_under, correct in removed:
-        lib.require(bool(filed_under and correct), f"{acc}: removed without naming the two names")
+        lib.require(
+            (filed_under, correct) in het_pairs,
+            f"{acc} was removed as filed under {filed_under!r} with the correct name {correct!r}, and build.py "
+            f"derives no such pair of heterotypic synonym name and correct name",
+        )
 
 
 lib.check(
-    "heterotypic_name_filter_is_live",
-    heterotypic_name_filter_is_live,
-    known_fail_input=[],
-    why="an empty removed-set is how this filter silently stops working",
+    "heterotypic_name_removals_are_named",
+    heterotypic_name_removals_are_named,
+    known_fail_input=([("GCF_001932615.1", "Weissella jogaejeotgali", "Weissella jogaejeotgali")],
+                      {("Weissella jogaejeotgali", "Weissella thailandensis")}),
+    why="a removal record that names the wrong pair of names",
+)
+
+
+def heterotypic_name_removed_set_is_the_ledger_set(data) -> None:
+    removed, ledger = data
+    lib.require(
+        set(removed) == set(ledger),
+        f"build.py recorded {len(set(removed))} removals, and the ledger gives "
+        f"{schemas.HET_NAME_REASON!r} to {len(set(ledger))}. Removed against ledger, {_diff(removed, ledger)}",
+    )
+
+
+lib.check(
+    "heterotypic_name_removed_set_is_the_ledger_set",
+    heterotypic_name_removed_set_is_the_ledger_set,
+    known_fail_input=(set(), {"GCF_001932615.1"}),
+    why="build.py's removed set and the ledger rows that carry the rule's reason disagree",
+)
+
+
+def heterotypic_name_ledger_rows_are_non_type(ledger) -> None:
+    wrong = lib.stable_sorted(acc for acc, (label, _, _) in ledger.items() if label != "non_type")
+    lib.require(not wrong, f"ledger rows with the reason {schemas.HET_NAME_REASON!r} but a label other "
+                           f"than non_type, e.g. {wrong[:5]}")
+
+
+lib.check(
+    "heterotypic_name_ledger_rows_are_non_type",
+    heterotypic_name_ledger_rows_are_non_type,
+    known_fail_input={"GCF_001932615.1": ("type", "783099", "Weissella thailandensis")},
+    why="a ledger row that gives the rule's reason with another label",
+)
+
+
+def heterotypic_name_ledger_set_is_expected(data) -> None:
+    ledger, expected = data
+    lib.require(
+        set(ledger) == set(expected),
+        f"the ledger gives {schemas.HET_NAME_REASON!r} to {len(set(ledger))} assemblies, and the synonyms "
+        f"table gives {len(set(expected))} expected removals. Ledger against expected, {_diff(ledger, expected)}",
+    )
+
+
+lib.check(
+    "heterotypic_name_ledger_set_is_expected",
+    heterotypic_name_ledger_set_is_expected,
+    known_fail_input=(set(), {"GCF_001932615.1"}),
+    why="an assembly filed under a heterotypic synonym name that the build keeps",
+)
+
+
+def heterotypic_name_ledger_rows_carry_the_correct_name(data) -> None:
+    ledger, expected = data
+    wrong = lib.stable_sorted(
+        acc for acc in set(ledger) & set(expected) if ledger[acc][1:] != expected[acc][1:]
+    )
+    lib.require(not wrong, f"ledger rows whose lpsn_id and name differ from the correct name the synonyms "
+                           f"table gives, e.g. {[(a, ledger[a][1:], expected[a][1:]) for a in wrong[:3]]}")
+
+
+lib.check(
+    "heterotypic_name_ledger_rows_carry_the_correct_name",
+    heterotypic_name_ledger_rows_carry_the_correct_name,
+    known_fail_input=({"GCF_001932615.1": ("non_type", "", "")},
+                      {"GCF_001932615.1": ("Weissella jogaejeotgali", "783099", "Weissella thailandensis")}),
+    why="a ledger row that names another correct name, or none",
+)
+
+
+def heterotypic_name_absent_from_type_genomes(type_hits) -> None:
+    lib.require(
+        not type_hits,
+        f"type_genomes holds {len(type_hits)} assemblies filed under a heterotypic synonym name, "
+        f"e.g. {list(type_hits)[:5]}",
+    )
+
+
+lib.check(
+    "heterotypic_name_absent_from_type_genomes",
+    heterotypic_name_absent_from_type_genomes,
+    known_fail_input=[("GCF_001932615.1", "Weissella jogaejeotgali")],
+    why="a type genome filed under a heterotypic synonym name",
+)
+
+
+def heterotypic_name_probes_exist(data) -> None:
+    n_names, has_template, n_probes = data
+    lib.require(
+        n_probes > 0,
+        f"no probe record was built. build.py derives {n_names} heterotypic synonym names from the synonyms "
+        f"table and the LPSN index, and the snapshot holds {'a' if has_template else 'no'} type-material "
+        f"record to copy",
+    )
+
+
+lib.check(
+    "heterotypic_name_probes_exist",
+    heterotypic_name_probes_exist,
+    known_fail_input=(27, False, 0),
+    why="a snapshot with no probe record leaves the rule untested",
+)
+
+
+def heterotypic_name_rule_removes_every_probe(kept) -> None:
+    lib.require(not kept, f"sources.classify keeps {len(kept)} probe records filed under a heterotypic "
+                          f"synonym name, e.g. {list(kept)[:3]}")
+
+
+lib.check(
+    "heterotypic_name_rule_removes_every_probe",
+    heterotypic_name_rule_removes_every_probe,
+    known_fail_input=[("Weissella jogaejeotgali", "assembly from type material", "Weissella thailandensis",
+                       "type", "type material for its own name", "783099", "783099")],
+    why="a rule that keeps type material filed under a heterotypic synonym name",
 )
 
 
@@ -186,6 +314,30 @@ lib.check(
     ledger_labels_every_assembly,
     known_fail_input=({"GCF_1.1", "GCF_2.1"}, {"GCF_1.1"}),
     why="a filter that drops rows instead of labelling them looks like a clean run",
+)
+
+
+# A type or non_type row carries the in-scope LPSN record its name resolved to, and the name of
+# that record. An unassigned row carries neither. `in_scope` maps each in-scope id, as text, to its
+# full name.
+def ledger_rows_carry_their_code(data) -> None:
+    rows, in_scope = data
+    wrong = []
+    for r in rows:
+        lid, named = r["lpsn_id"], r["label"] in ("type", "non_type")
+        if named != (lid != "") or (lid and in_scope.get(lid) != r["name"]) or (not lid and r["name"]):
+            wrong.append((r["accession"], r["label"], lid, r["name"]))
+    lib.require(not wrong, f"{len(wrong)} genome_ledger rows whose lpsn_id or name disagrees with the label "
+                           f"or with the LPSN record, e.g. {wrong[:3]}")
+
+
+lib.check(
+    "ledger_rows_carry_their_code",
+    ledger_rows_carry_their_code,
+    known_fail_input=([{"accession": "GCA_000149065.2", "label": "non_type", "lpsn_id": "",
+                        "name": "Lactobacillus iners", "reason": "not type material"}],
+                      {"777324": "Lactobacillus iners"}),
+    why="a ledger whose non-type rows lost their LPSN id",
 )
 
 

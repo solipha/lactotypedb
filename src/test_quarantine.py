@@ -3,9 +3,10 @@
 Proves: (1) the light self-contained accession-core rule AGREES with the canonical
 lib.accession_core across a battery, so it cannot silently diverge; (2) GCA/GCF twins and later
 versions of a quarantined assembly are all caught; (3) a malformed id and a missing list HARD-FAIL
-(never a silent skip / silent empty); (4) non-vacuity on real data, where the build-produced quarantine
-list still flags the known E. coli-contaminated genome, so this is not a check that passes
-regardless.
+(never a silent skip / silent empty); (4) non-vacuity on real data, where the quarantine list of the
+database release this repository carries still flags the known E. coli-contaminated genome, so this
+is not a check that passes regardless. The release's list is read, rather than the active snapshot's,
+because a new snapshot has no list until its emit step has run.
 
 Run: pytest src/test_quarantine.py
 """
@@ -18,8 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import lib
 import quarantine as q
+import version
 
-REAL = q.DEFAULT_QUARANTINE_PATH
+REAL = os.path.join(os.path.dirname(HERE), version.OUTPUT_ROOT, "tables", "qc_contaminated_genomes.csv")
 TUJIORUM = "GCF_012641185.1"  # the E. coli-contaminated "Levilactobacillus tujiorum" type genome
 
 

@@ -23,7 +23,10 @@ Common query subset. dada2::assignSpecies hard-errors on non-ACGT queries, so am
 excluded rather than stripped (stripping shortens the sequence, and an exact substring match would
 then mean something different). Every method is scored on the same ACGT-only subset per level, and
 n is carried per row. A comparison on different query sets is not a comparison, for the same reason
-a comparison on different references is not one.
+a comparison on different references is not one. On the false-novelty axis the scored queries are
+also restricted to the non-type benchmark, each expected to be the species unified_score.py reads
+from validation/conspecific_benchmark.tsv, so a query from a type-material or quarantined assembly
+leaves every method's denominator alike.
 """
 from __future__ import annotations
 
@@ -34,10 +37,10 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import build_canonical_species as canon  # noqa: E402
+import paths  # noqa: E402
+import unified_score as us  # noqa: E402
 
-ROOT = canon.ROOT
-CL = os.path.join(ROOT, "outputs", "classifier")
+CL = paths.CLASSIFIER_OUT
 B2 = os.environ.get("LTDB_MATRIX_OUT", os.path.expanduser("~/b2_out_local"))  # the campaign root
 B3 = os.path.join(CL, "b3")
 OUT = os.path.join(CL, "b4"); os.makedirs(OUT, exist_ok=True)
@@ -77,15 +80,17 @@ def acgt_ids(fp):
     return keep
 
 
-def expected_map(axis, fp, acc2sp, lab2sp):
+def expected_map(axis, fp, acc2sp):
+    """query_id -> expected species: the type strain's own on the resolution axis, and on the
+    false-novelty axis the benchmark's, for the benchmark's queries only."""
     out = {}
     for line in open(fp):
         if not line.startswith(">"):
             continue
-        p = line[1:].rstrip("\n").split(None, 1)
-        qid = p[0]
-        lab = p[1].strip() if len(p) > 1 else ""
-        out[qid] = acc2sp.get(qid) if axis == "resolution" else lab2sp.get(lab)
+        qid = line[1:].split(None, 1)[0]
+        e = acc2sp.get(qid) if axis == "resolution" else us.expected_for(axis, qid)
+        if e or axis == "resolution":
+            out[qid] = e
     return out
 
 
@@ -111,8 +116,6 @@ def unassigner_sets(fp, acc2sp):
 def main():
     acc2sp = {r["accession"]: r["species_binomial"]
               for r in csv.DictReader(open(f"{CL}/canonical_species.tsv"), delimiter="\t")}
-    lab2sp = {r["raw_label"]: r["species_binomial"]
-              for r in csv.DictReader(open(f"{CL}/canonical_label_map.tsv"), delimiter="\t")}
 
     rows = []
 
@@ -122,7 +125,9 @@ def main():
 
     def score(method, config, lvl, axis, sets, universe):
         """sets: query -> compatible species set. universe: the scored query ids."""
-        exp = expected_map(axis, query_fp(axis, lvl), acc2sp, lab2sp)
+        exp = expected_map(axis, query_fp(axis, lvl), acc2sp)
+        if axis == "falsenovelty":
+            universe = {q for q in universe if q in exp}
         n = len(universe)
         if not n:
             return

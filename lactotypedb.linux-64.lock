@@ -11,7 +11,7 @@
 # version checks.
 #
 # Scope. The entries below are the transitive dependency closure of environment.yml, at the build
-# strings outputs/v1.0.0 was produced under. A bare `conda list --explicit` taken from a
+# strings outputs/v1.1.0 was produced under. A bare `conda list --explicit` taken from a
 # long-lived environment records every package present in it rather than the closure, so the
 # command above would install that environment's history rather than the build. The closure keeps
 # the build string of every package that produced a deposited byte, so re-solving is not a
@@ -24,7 +24,7 @@
 #
 #          pip install "lpsn>=1.0.0"      # LPSN API client, live pull only
 #
-#      lpsn carries a floor pin. It runs only during a live pull, which writes a fresh
+#      lpsn carries a minimum-version pin. It runs only during a live pull, which writes a fresh
 #      sha256-pinned snapshot. A newer client makes a newer snapshot and never changes the
 #      reproduction of an existing one.
 #
@@ -32,7 +32,7 @@
 #      environment.yml. Install it separately, per README section 1. The build checks that
 #      ribotyper self-reports 1.0.5 and stops on any other version.
 #
-# Reproducing the deposit does not require this lock. outputs/v1.0.0/RUN.json records a sha256
+# Reproducing the deposit does not require this lock. outputs/v1.1.0/RUN.json records a sha256
 # per output, so a rebuild is verified against recorded bytes whatever solved it. The lock exists
 # so that a rebuild which differs can be diagnosed as a dependency change.
 #

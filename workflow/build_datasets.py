@@ -26,7 +26,7 @@ HOME = mp.HOME
 # (dataset_id, kind, path, build_script, build_tools, upstream_inputs)
 DATASETS = [
     ("ref_460", "reference", f"{CL}/db/unassigner_species.fasta",
-     "build_reference.py", "barrnap 1.10.5", "460 curated Lactobacillaceae type-strain genomes -> 16S"),
+     "build_reference.py", "barrnap 1.10.5", "460 curated Lactobacillaceae type-strain 16S records"),
     ("ref_ltp_stock", "reference", f"{CL}/refs_matrix/ltp_stock/unassigner_species.fasta",
      "build_ltp_method_inputs.py", "-", "LTP 08_2023 (Living Tree Project), as-published"),
     ("ref_ltp_sub", "reference", f"{CL}/refs_matrix/ltp_sub/unassigner_species.fasta",
@@ -46,7 +46,8 @@ DATASETS = [
     ("query_conspecific_regions", "query(false-novelty)", f"{CL}/validation/conspecific_regions/",
      "extract_region.py", "primers.tsv", "family_conspecifics, region-extracted"),
     ("query_family_conspecifics", "query(false-novelty full_length)", f"{CL}/validation/family_conspecifics.fasta",
-     "build_conspecifics.py", "barrnap 1.10.5", "ANI>=95 in-family conspecifics 16S (10,329; genome-truth species labels)"),
+     "build_conspecifics.py", "barrnap 1.10.5", "ANI>=95 in-family conspecifics 16S (10,329); the 9,952 conspecific_benchmark.tsv marks non-type are "
+     "scored against their closest type genome's species"),
 
     ("ground_truth_species", "ground-truth", f"{CL}/canonical_species.tsv",
      "build_canonical_species.py", "-", "LPSN current taxonomy: accession -> canonical binomial (decides correct/wrong)"),

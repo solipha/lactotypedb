@@ -1,4 +1,4 @@
-DATA LICENSE — LactoTypeDB v1.0.0
+DATA LICENSE — LactoTypeDB v1.1.0
 =================================
 
 This file covers the DATA shipped in this repository. The CODE is licensed
@@ -6,7 +6,8 @@ separately under MIT; see LICENSE.
 
 Data covered by this file:
 
-    outputs/v1.0.0/            the deposited database (FASTA and tables)
+    outputs/v1.1.0/            the deposited database (FASTA and tables)
+    outputs/classifier/        the workflow's reference and benchmark files
     data/inputs/frozen/        the frozen LPSN and NCBI source snapshots
 
 
@@ -18,7 +19,7 @@ International License (CC BY 4.0).
 
     https://creativecommons.org/licenses/by/4.0/
 
-Attribute to: Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB v1.0.0.
+Attribute to: Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB v1.1.0.
 
 
 2. LPSN-DERIVED NOMENCLATURE — CC BY-SA 4.0
@@ -34,8 +35,9 @@ This applies to:
 
     data/inputs/frozen/*/lpsn/lpsn_raw.json        (848 LPSN records, as retrieved)
     data/inputs/frozen/*/lpsn_16s/lpsn_16s.fasta   (LPSN's selection of type-strain 16S accessions*)
-    outputs/v1.0.0/tables/codes.csv                (nomenclature columns)
-    outputs/v1.0.0/tables/synonyms.csv             (nomenclature columns)
+    outputs/v1.1.0/tables/codes.csv                (nomenclature columns)
+    outputs/v1.1.0/tables/synonyms.csv             (nomenclature columns)
+    outputs/classifier/canonical_species.tsv       (the species name of each record)
 
 Attribute to: Leibniz Institute DSMZ, LPSN (https://lpsn.dsmz.de). Cite Parte et al. 2020,
 Int J Syst Evol Microbiol 70:5607-5612, doi:10.1099/ijsem.0.004332.
@@ -55,9 +57,12 @@ public domain. No additional restriction is asserted over them by this work.
 
 This applies to:
 
-    outputs/v1.0.0/lactotypedb.fasta               (16S sequence records)
-    outputs/v1.0.0/tables/assemblies.csv
-    outputs/v1.0.0/tables/type_genomes.csv
+    outputs/v1.1.0/lactotypedb.fasta               (16S sequence records)
+    outputs/v1.1.0/tables/assemblies.csv
+    outputs/v1.1.0/tables/type_genomes.csv
+    outputs/classifier/db/unassigner_species.fasta (16S sequence records)
+    outputs/classifier/regions/*.fasta             (16S region sequences)
+    outputs/classifier/validation/*.fasta          (16S sequences from NCBI assemblies)
     data/inputs/frozen/*/ncbi_assembly/
     data/inputs/frozen/*/insdc_16s/
     data/inputs/frozen/*/refseq_nr/
@@ -66,10 +71,12 @@ This applies to:
                                                    selection is CC BY-SA 4.0, see section 2)
 
 
-4. NOT REDISTRIBUTED
---------------------
-Genome assemblies (data/genomes/) are not shipped; they are fetched from NCBI by
-accession at build time. SILVA is not shipped in any form.
+4. NOT IN THIS REPOSITORY
+-------------------------
+Genome assemblies (data/genomes/) are not shipped in this repository. The build
+fetches them from NCBI by accession, and the genome archive deposited on Zenodo
+holds a copy of each staged assembly. The assemblies are NCBI public-domain
+records. SILVA is not shipped in any form.
 
 See THIRD_PARTY_LICENSES.md for the full redistribution notice and the license
 status of every external tool this build calls.

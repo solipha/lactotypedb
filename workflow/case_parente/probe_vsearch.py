@@ -123,8 +123,8 @@ def main():
                 fh.write(f"{q}\t\tNO_HIT_ABOVE_0.9\n")
     n_nohit = len(qseqs) - len(best)
     print(f"\n=== MEASUREMENT 2 ===")
-    print(f"  queries with a hit above the 90% floor: {len(best)}")
-    print(f"  queries with NO hit above it          : {n_nohit}")
+    print(f"  queries with a hit above the 90% identity threshold: {len(best)}")
+    print(f"  queries with NO hit above it                       : {n_nohit}")
     print(f"wrote {out}")
 
 

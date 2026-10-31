@@ -1,0 +1,429 @@
+seed	species	searched_by_the_campaign	why_not_searched	query_source	query_len	campaign_rows_at_ani95	returned_by_this_search
+GCF_000014425.1	Lactobacillus gasseri	yes		LactoTypeDB record	1573	175	175
+GCF_000014445.1	Leuconostoc mesenteroides subsp. mesenteroides	yes		LactoTypeDB record	1551	236	236
+GCF_000056065.1	Lactobacillus delbrueckii subsp. bulgaricus	yes		LactoTypeDB record	1564	487	486
+GCF_000092505.1	Leuconostoc kimchii	yes		LactoTypeDB record	1550	8	8
+GCF_000159355.1	Lactobacillus johnsonii	yes		LactoTypeDB record	1573	218	218
+GCF_000159415.1	Lactobacillus ultunensis	yes		LactoTypeDB record	1564	5	5
+GCF_000160575.1	Weissella paramesenteroides	yes		LactoTypeDB record	1575	129	126
+GCF_000160595.1	Leuconostoc mesenteroides subsp. cremoris	yes		LactoTypeDB record	1551	238	238
+GCF_000160835.1	Limosilactobacillus antri	yes		LactoTypeDB record	1576	2	2
+GCF_000160875.1	Lactobacillus iners	yes		LactoTypeDB record	1571	183	183
+GCF_000166715.1	Leuconostoc gelidum subsp. gelidum	yes		LactoTypeDB record	1550	37	37
+GCF_000168255.1	Limosilactobacillus reuteri subsp. rodentium	yes		LactoTypeDB record	1576	363	361
+GCF_000179435.1	Limosilactobacillus reuteri subsp. pararodentium	no	every 16S copy marked partial	LactoTypeDB record	1520		
+GCF_000179455.1	Limosilactobacillus reuteri subsp. murium	no	every 16S copy marked partial	LactoTypeDB record	1460		
+GCF_000185465.1	Fructilactobacillus fructivorans	yes		LactoTypeDB record	1576	6	6
+GCF_000196855.1	Leuconostoc gasicomitatum	yes		LactoTypeDB record	1550	52	52
+GCF_000237995.1	Pediococcus claussenii	yes		LactoTypeDB record	1579	9	9
+GCF_000241055.1	Oenococcus kitaharae	yes		LactoTypeDB record	1566	6	6
+GCF_000372485.1	Oenococcus oeni	yes		LactoTypeDB record	1564	206	206
+GCF_000383435.1	Levilactobacillus parabrevis	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_000420365.1	Weissella halotolerans	no	every 16S copy marked partial	LactoTypeDB record	1580		
+GCF_000423245.1	Ligilactobacillus ceti	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_000423265.1	Ligilactobacillus saerimneri	no	every 16S copy marked partial	LactoTypeDB record	1568		
+GCF_000425885.1	Schleiferilactobacillus harbinensis	no	every 16S copy marked partial	LactoTypeDB record	1572		
+GCF_000425905.1	Lactobacillus psittaci	yes		LactoTypeDB record	1563	0	0
+GCF_000428925.1	Furfurilactobacillus rossiae	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_000469325.1	Schleiferilactobacillus shenzhenensis	no	every 16S copy marked partial	LactoTypeDB record	1494		
+GCF_000498955.2	Lactiplantibacillus fabifermentans	yes		LactoTypeDB record	1566	3	3
+GCF_000615905.1	Companilactobacillus nodensis	yes		LactoTypeDB record	1572	4	4
+GCF_000691805.2	Weissella oryzae	yes		LactoTypeDB record	1552	0	0
+GCF_000785105.2	Lentilactobacillus curieae	yes		LactoTypeDB record	1575	0	0
+GCF_000829035.1	Lacticaseibacillus paracasei subsp. paracasei	yes		LactoTypeDB record	1570	467	466
+GCF_000829395.1	Paucilactobacillus hokkaidonensis	yes		LactoTypeDB record	1579	1	1
+GCF_000831645.3	Companilactobacillus heilongjiangensis	yes		LactoTypeDB record	1567	1	1
+GCF_000876205.1	Paucilactobacillus wasatchensis	yes		LactoTypeDB record	1576	0	0
+GCF_000967245.1	Bombilactobacillus mellis	yes		LactoTypeDB record	1563	5	5
+GCF_000970795.1	Bombilactobacillus mellifer	no	every 16S copy marked partial	LactoTypeDB record	1565		
+GCF_001039045.1	Lactiplantibacillus herbarum	yes		LactoTypeDB record	1568	0	0
+GCF_001047075.2	Fructobacillus ficulneus	yes		LactoTypeDB record	1550	0	0
+GCF_001047135.2	Fructobacillus tropaeoli	yes		LactoTypeDB record	1550	7	7
+GCF_001047695.1	Leuconostoc mesenteroides subsp. dextranicum	yes		LactoTypeDB record	1551	236	236
+GCF_001050475.1	Companilactobacillus ginsenosidimutans	yes		LactoTypeDB record	1574	0	0
+GCF_001293735.1	Limosilactobacillus gorillae	no	every 16S copy marked partial	LactoTypeDB record	1470		
+GCF_001433825.1	Apilactobacillus kunkeei	yes		LactoTypeDB record	1574	32	32
+GCF_001433995.1	Secundilactobacillus kimchicus	no	every 16S copy marked partial	LactoTypeDB record	1472		
+GCF_001434135.1	Lentilactobacillus kisonensis	no	every 16S copy marked partial	LactoTypeDB record	1565		
+GCF_001434145.1	Lentilactobacillus otakiensis	no	every 16S copy marked partial	LactoTypeDB record	1411		
+GCF_001434255.1	Lentilactobacillus diolivorans	yes		LactoTypeDB record	1575	7	7
+GCF_001434275.1	Companilactobacillus mindensis	yes		LactoTypeDB record	1567	1	1
+GCF_001434295.1	Companilactobacillus versmoldensis	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_001434315.1	Paucilactobacillus oligofermentans	yes		LactoTypeDB record	1574	5	5
+GCF_001434335.1	Lactobacillus kalixensis	yes		LactoTypeDB record	1564	0	0
+GCF_001434365.1	Limosilactobacillus gastricus	yes		LactoTypeDB record	1574	6	6
+GCF_001434395.1	Levilactobacillus hammesii	no	every 16S copy marked partial	LactoTypeDB record	1549		
+GCF_001434405.1	Ligilactobacillus apodemi	no	every 16S copy marked partial	LactoTypeDB record	1511		
+GCF_001434435.1	Lactobacillus kitasatonis	yes		LactoTypeDB record	1564	8	8
+GCF_001434455.1	Ligilactobacillus hayakitensis	yes		LactoTypeDB record	1562	1	1
+GCF_001434465.1	Limosilactobacillus oris	yes		LactoTypeDB record	1575	35	35
+GCF_001434475.1	Paucilactobacillus suebicus	yes		LactoTypeDB record	1577	7	7
+GCF_001434535.1	Ligilactobacillus animalis	yes		LactoTypeDB record	1564	66	66
+GCF_001434555.1	Amylolactobacillus amylotrophicus	yes		LactoTypeDB record	1574	6	6
+GCF_001434575.1	Loigolactobacillus bifermentans	no	every 16S copy marked partial	LactoTypeDB record	1428		
+GCF_001434665.1	Companilactobacillus tucceti	yes		LactoTypeDB record	1574	0	0
+GCF_001434695.1	Dellaglioa algida	yes		LactoTypeDB record	1562	31	31
+GCF_001434705.1	Lacticaseibacillus nasuensis	yes		LactoTypeDB record	1569	1	1
+GCF_001434785.1	Levilactobacillus namurensis	yes		LactoTypeDB record	1566	27	27
+GCF_001434815.1	Lactobacillus equicursoris	no	every 16S copy marked partial	LactoTypeDB record	1486		
+GCF_001434855.1	Companilactobacillus bobalius	yes		LactoTypeDB record	1567	1	1
+GCF_001434895.1	Secundilactobacillus odoratitofui	yes		LactoTypeDB record	1566	1	1
+GCF_001434915.1	Liquorilactobacillus capillatus	yes		LactoTypeDB record	1559	0	0
+GCF_001434935.1	Liquorilactobacillus uvarum	yes		LactoTypeDB record	1559	0	0
+GCF_001434945.1	Lactobacillus helveticus	yes		LactoTypeDB record	1564	280	280
+GCF_001434975.1	Lactobacillus gallinarum	yes		LactoTypeDB record	1564	15	15
+GCF_001434985.1	Companilactobacillus paralimentarius	yes		LactoTypeDB record	1567	69	69
+GCF_001435035.1	Lacticaseibacillus manihotivorans	no	every 16S copy marked partial	LactoTypeDB record	1559		
+GCF_001435065.1	Latilactobacillus fuchuensis	yes		LactoTypeDB record	1572	53	53
+GCF_001435095.1	Levilactobacillus spicheri	yes		LactoTypeDB record	1566	2	2
+GCF_001435115.1	Secundilactobacillus paracollinoides	yes		LactoTypeDB record	1564	20	20
+GCF_001435155.1	Lacticaseibacillus pantheris	yes		LactoTypeDB record	1572	3	3
+GCF_001435195.1	Liquorilactobacillus satsumensis	yes		LactoTypeDB record	1561	18	18
+GCF_001435235.1	Liquorilactobacillus ghanensis	yes		LactoTypeDB record	1560	0	0
+GCF_001435245.1	Limosilactobacillus equigenerosi	yes		LactoTypeDB record	1575	1	1
+GCF_001435315.1	Lentilactobacillus parabuchneri	yes		LactoTypeDB record	1575	53	53
+GCF_001435345.1	Limosilactobacillus pontis	no	every 16S copy marked partial	LactoTypeDB record	1501		
+GCF_001435375.1	Ligilactobacillus araffinosus	yes		LactoTypeDB record	1563	0	0
+GCF_001435395.1	Liquorilactobacillus vini	yes		LactoTypeDB record	1557	1	1
+GCF_001435445.1	Companilactobacillus kimchii	no	every 16S copy marked partial	LactoTypeDB record	1487		
+GCF_001435505.1	Companilactobacillus futsaii	yes		LactoTypeDB record	1567	12	12
+GCF_001435525.1	Levilactobacillus koreensis	no	every 16S copy marked partial	LactoTypeDB record	1481		
+GCF_001435575.1	Lentilactobacillus sunkii	yes		LactoTypeDB record	1575	1	1
+GCF_001435585.1	Schleiferilactobacillus perolens	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_001435715.1	Latilactobacillus sakei subsp. carnosus	yes		LactoTypeDB record	1574	341	341
+GCF_001435735.1	Ligilactobacillus equi	no	every 16S copy marked partial	LactoTypeDB record	1432		
+GCF_001435755.1	Ligilactobacillus acidipiscis	no	every 16S copy marked partial	LactoTypeDB record	1520		
+GCF_001435775.1	Limosilactobacillus ingluviei	yes		LactoTypeDB record	1575	14	14
+GCF_001435815.1	Companilactobacillus nantensis	yes		LactoTypeDB record	1567	3	3
+GCF_001435835.1	Lapidilactobacillus concavus	yes		LactoTypeDB record	1574	1	1
+GCF_001435875.1	Lentilactobacillus farraginis	yes		LactoTypeDB record	1574	1	1
+GCF_001435895.1	Lentilactobacillus parafarraginis	yes		LactoTypeDB record	1574	1	1
+GCF_001435935.1	Limosilactobacillus panis	no	every 16S copy marked partial	LactoTypeDB record	1490		
+GCF_001435975.1	Secundilactobacillus collinoides	yes		LactoTypeDB record	1564	2	2
+GCF_001435995.1	Apilactobacillus ozensis	yes		LactoTypeDB record	1569	2	2
+GCF_001436045.1	Limosilactobacillus frumenti	yes		LactoTypeDB record	1575	4	4
+GCF_001436095.1	Lapidilactobacillus dextrinicus	yes		LactoTypeDB record	1574	6	6
+GCF_001436115.1	Lacticaseibacillus brantae	yes		LactoTypeDB record	1573	0	0
+GCF_001436125.1	Lactobacillus hominis	yes		LactoTypeDB record	1572	3	3
+GCF_001436135.1	Lacticaseibacillus thailandensis	yes		LactoTypeDB record	1572	1	1
+GCF_001436185.1	Amylolactobacillus amylophilus	no	every 16S copy marked partial	LactoTypeDB record	1489		
+GCF_001436215.1	Ligilactobacillus agilis	yes		LactoTypeDB record	1563	67	67
+GCF_001436225.1	Lacticaseibacillus sharpeae	no	every 16S copy marked partial	LactoTypeDB record	1468		
+GCF_001436255.1	Lentilactobacillus rapi subsp. rapi	yes		LactoTypeDB record	1575	2	2
+GCF_001436275.1	Liquorilactobacillus oeni	yes		LactoTypeDB record	1561	0	0
+GCF_001436295.1	Paucilactobacillus vaccinostercus	yes		LactoTypeDB record	1578	0	0
+GCF_001436375.1	Agrilactobacillus composti	yes		LactoTypeDB record	1561	0	0
+GCF_001436415.1	Latilactobacillus graminis	yes		LactoTypeDB record	1572	6	6
+GCF_001436455.1	Lactobacillus jensenii	yes		LactoTypeDB record	1563	124	124
+GCF_001436505.1	Loigolactobacillus rennini	yes		LactoTypeDB record	1569	0	0
+GCF_001436535.1	Liquorilactobacillus mali	no	every 16S copy marked partial	LactoTypeDB record	1460		
+GCF_001436555.1	Lentilactobacillus senioris	yes		LactoTypeDB record	1575	3	3
+GCF_001436575.1	Lactobacillus gigeriorum	no	every 16S copy marked partial	LactoTypeDB record	1487		
+GCF_001436605.1	Holzapfeliella floricola	yes		LactoTypeDB record	1573	1	1
+GCF_001436615.1	Lacticaseibacillus camelliae	yes		LactoTypeDB record	1575	1	1
+GCF_001436645.1	Fructilactobacillus florum	yes		LactoTypeDB record	1574	3	3
+GCF_001436675.1	Levilactobacillus senmaizukei	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_001436695.1	Lactobacillus taiwanensis	yes		LactoTypeDB record	1573	42	42
+GCF_001436705.1	Liquorilactobacillus sucicola	yes		LactoTypeDB record	1559	1	1
+GCF_001436735.1	Liquorilactobacillus cacaonum	yes		LactoTypeDB record	1559	0	0
+GCF_001436755.1	Liquorilactobacillus aquaticus	yes		LactoTypeDB record	1559	0	0
+GCF_001436775.1	Lactobacillus acetotolerans	yes		LactoTypeDB record	1570	29	29
+GCF_001436805.1	Paralactobacillus selangorensis	no	every 16S copy marked partial	LactoTypeDB record	1558		
+GCF_001437055.1	Limosilactobacillus secaliphilus	yes		LactoTypeDB record	1575	0	0
+GCF_001437075.1	Pediococcus stilesii	no	every 16S copy marked partial	LactoTypeDB record	1487		
+GCF_001437125.1	Levilactobacillus paucivorans	yes		LactoTypeDB record	1566	0	0
+GCF_001437355.1	Weissella viridescens	no	no 16S rRNA gene copy	LactoTypeDB record	1578		
+GCF_001437425.1	Weissella minor	yes		LactoTypeDB record	1578	1	1
+GCF_001437435.1	Furfurilactobacillus siliginis	yes		LactoTypeDB record	1575	1	1
+GCF_001437465.1	Lacticaseibacillus saniviri	yes		LactoTypeDB record	1573	9	9
+GCF_001437605.1	Pediococcus argentinicus	yes		LactoTypeDB record	1577	6	6
+GCF_001438685.1	Fructilactobacillus lindneri	no	every 16S copy marked partial	LactoTypeDB record	1577		
+GCF_001438695.1	Fructobacillus fructosus	yes		LactoTypeDB record	1550	17	17
+GCF_001438705.1	Weissella kandleri	yes		LactoTypeDB record	1579	0	0
+GCF_001438805.1	Companilactobacillus kimchiensis	yes		LactoTypeDB record	1567	0	0
+GCF_001438845.1	Lactiplantibacillus xiangfangensis	yes		LactoTypeDB record	1566	9	9
+GCF_001438865.1	Ligilactobacillus pobuzihii	yes		LactoTypeDB record	1564	2	2
+GCF_001761545.1	Weissella soli	yes		LactoTypeDB record	1577	21	21
+GCF_001886915.1	Leuconostoc mesenteroides subsp. jonggajibkimchii	yes		LactoTypeDB record	1551	255	255
+GCF_001888925.1	Lactobacillus delbrueckii subsp. jakobsenii	yes		LactoTypeDB record	1564	486	485
+GCF_001888965.1	Lactobacillus delbrueckii subsp. allosunkii	yes		LactoTypeDB record	1564	483	482
+GCF_001891125.1	Leuconostoc suionicum	yes		LactoTypeDB record	1551	43	43
+GCF_001908415.1	Lactobacillus delbrueckii subsp. indicus	yes		LactoTypeDB record	1563	475	474
+GCF_002217925.1	Secundilactobacillus mixtipabuli	no	every 16S copy marked partial	LactoTypeDB record	1488		
+GCF_002217945.1	Secundilactobacillus silagei	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_002217985.1	Secundilactobacillus pentosiphilus	no	every 16S copy marked partial	LactoTypeDB record	1488		
+GCF_002278095.1	Lactobacillus delbrueckii subsp. lactis	yes		LactoTypeDB record	1564	487	486
+GCF_002370355.1	Latilactobacillus sakei subsp. sakei	yes		LactoTypeDB record	1574	343	343
+GCF_002583405.1	Secundilactobacillus silagincola	no	every 16S copy marked partial	LactoTypeDB record	1488		
+GCF_002706425.1	Loigolactobacillus coryniformis subsp. coryniformis	yes		LactoTypeDB record	1570	41	41
+GCF_002706705.1	Loigolactobacillus coryniformis subsp. torquens	yes		LactoTypeDB record	1570	41	41
+GCF_002706745.1	Companilactobacillus farciminis	yes		LactoTypeDB record	1567	14	14
+GCF_002837055.1	Lactobacillus apis	no	no 16S rRNA gene copy	LactoTypeDB record	1566		
+GCF_002849895.1	Companilactobacillus alimentarius	yes		LactoTypeDB record	1567	7	7
+GCF_002872255.1	Companilactobacillus nuruki	yes		LactoTypeDB record	1567	0	0
+GCF_002993965.1	Apilactobacillus timberlakei	no	every 16S copy marked partial	LactoTypeDB record	1431		
+GCF_002993975.1	Apilactobacillus micheneri	yes		LactoTypeDB record	1549	16	6
+GCF_002994005.1	Apilactobacillus quenuiae	yes		LactoTypeDB record	1422	0	0
+GCF_003047065.1	Lactobacillus acidophilus	yes		LactoTypeDB record	1564	124	124
+GCF_003096575.1	Convivina intestini	yes		LactoTypeDB record	1550	2	2
+GCF_003124125.1	Levilactobacillus bambusae	yes		LactoTypeDB record	1567	0	0
+GCF_003423665.1	Lactobacillus rodentium	no	every 16S copy marked partial	LactoTypeDB record	1470		
+GCF_003573575.1	Companilactobacillus musae	yes		LactoTypeDB record	1551	6	6
+GCF_003584685.1	Lactobacillus paragasseri	yes		LactoTypeDB record	1573	113	113
+GCF_003606365.2	Companilactobacillus zhachilii	yes		LactoTypeDB record	1567	2	2
+GCF_003627035.1	Apilactobacillus bombintestini	yes		LactoTypeDB record	1574	0	0
+GCF_003641145.1	Lactiplantibacillus paraplantarum	yes		LactoTypeDB record	1567	68	68
+GCF_003641165.1	Lactiplantibacillus argentoratensis	yes		LactoTypeDB record	1567	711	706
+GCF_003641185.1	Lactiplantibacillus pentosus	yes		LactoTypeDB record	1567	58	58
+GCF_003864415.1	Ligilactobacillus salitolerans	no	every 16S copy marked partial	LactoTypeDB record	1488		
+GCF_003885105.1	Lactiplantibacillus garii	yes		LactoTypeDB record	1566	0	0
+GCF_003946015.1	Companilactobacillus insicii	yes		LactoTypeDB record	1574	0	0
+GCF_003946025.1	Lacticaseibacillus songhuajiangensis	yes		LactoTypeDB record	1573	0	0
+GCF_003946045.1	Levilactobacillus mulengensis	yes		LactoTypeDB record	1566	0	0
+GCF_003946095.1	Levilactobacillus lindianensis	yes		LactoTypeDB record	1566	0	0
+GCF_003946115.1	Lacticaseibacillus daqingensis	yes		LactoTypeDB record	1568	0	0
+GCF_003946145.1	Levilactobacillus huananensis	yes		LactoTypeDB record	1566	0	0
+GCF_003946175.1	Lacticaseibacillus suibinensis	yes		LactoTypeDB record	1566	1	1
+GCF_003946215.1	Lapidilactobacillus mulanensis	yes		LactoTypeDB record	1574	0	0
+GCF_003946245.1	Levilactobacillus cerevisiae	yes		LactoTypeDB record	1566	16	16
+GCF_003946265.1	Levilactobacillus yonginensis	yes		LactoTypeDB record	1566	3	3
+GCF_003946275.1	Loigolactobacillus backii	yes		LactoTypeDB record	1569	27	27
+GCF_003946305.1	Lacticaseibacillus porcinae	yes		LactoTypeDB record	1567	0	0
+GCF_003946325.1	Companilactobacillus furfuricola	yes		LactoTypeDB record	1574	0	0
+GCF_003946335.1	Levilactobacillus fujinensis	yes		LactoTypeDB record	1566	0	0
+GCF_003946515.1	Companilactobacillus zhongbaensis	yes		LactoTypeDB record	1574	0	0
+GCF_003946555.1	Companilactobacillus hulinensis	yes		LactoTypeDB record	1574	0	0
+GCF_003946575.1	Companilactobacillus jidongensis	yes		LactoTypeDB record	1574	0	0
+GCF_003946625.1	Companilactobacillus kedongensis	yes		LactoTypeDB record	1574	0	0
+GCF_003946645.1	Lapidilactobacillus wuchangensis	yes		LactoTypeDB record	1573	0	0
+GCF_003946675.1	Lapidilactobacillus gannanensis	yes		LactoTypeDB record	1573	1	1
+GCF_003946695.1	Lapidilactobacillus bayanensis	yes		LactoTypeDB record	1574	0	0
+GCF_003950295.1	Loigolactobacillus iwatensis	yes		LactoTypeDB record	1569	0	0
+GCF_004009905.1	Lactobacillus xujianguonis	yes		LactoTypeDB record	1564	7	7
+GCF_004010095.1	Lacticaseibacillus hulanensis	yes		LactoTypeDB record	1573	0	0
+GCF_004101845.1	Latilactobacillus curvatus	yes		LactoTypeDB record	1570	199	199
+GCF_004115745.1	Levilactobacillus suantsaii	no	every 16S copy marked partial	LactoTypeDB record	1517		
+GCF_004117915.1	Companilactobacillus metriopterae	yes		LactoTypeDB record	1574	3	3
+GCF_004123795.1	Lacticaseibacillus chiayiensis	yes		LactoTypeDB record	1570	16	16
+GCF_004354545.1	Lactobacillus amylolyticus	yes		LactoTypeDB record	1564	17	17
+GCF_004354645.1	Leuconostoc fallax	yes		LactoTypeDB record	1567	5	5
+GCF_004354735.1	Secundilactobacillus malefermentans	yes		LactoTypeDB record	1566	6	6
+GCF_004354755.1	Lactobacillus pasteurii	yes		LactoTypeDB record	1564	6	6
+GCF_004354795.1	Lentilactobacillus hilgardii	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_004358325.1	Periweissella cryptocerci	yes		LactoTypeDB record	1591	0	0
+GCF_004359375.1	Acetilactobacillus jinshanensis	yes		LactoTypeDB record	1576	10	10
+GCF_004745505.1	Levilactobacillus suantsaiihabitans	no	every 16S copy marked partial	LactoTypeDB record	1518		
+GCF_004745525.1	Companilactobacillus suantsaicola	no	every 16S copy marked partial	LactoTypeDB record	1520		
+GCF_005341425.1	Limosilactobacillus fermentum	yes		LactoTypeDB record	1576	478	473
+GCF_005404945.1	Lactiplantibacillus pingfangensis	no	every 16S copy marked partial	LactoTypeDB record	1465		
+GCF_005405185.1	Secundilactobacillus hailunensis	yes		LactoTypeDB record	1566	0	0
+GCF_005405305.1	Companilactobacillus formosensis	yes		LactoTypeDB record	1567	0	0
+GCF_005405385.1	Lactiplantibacillus mudanjiangensis	yes		LactoTypeDB record	1573	2	2
+GCF_005405405.1	Lactiplantibacillus plajomi	yes		LactoTypeDB record	1567	2	2
+GCF_005405425.1	Lactiplantibacillus modestisalitolerans	yes		LactoTypeDB record	1567	0	0
+GCF_005405445.1	Paucilactobacillus nenjiangensis	yes		LactoTypeDB record	1575	5	5
+GCF_005405465.1	Weissella thailandensis	no	every 16S copy marked partial	LactoTypeDB record	1500		
+GCF_005405525.1	Weissella cibaria	no	every 16S copy marked partial	LactoTypeDB record	1462		
+GCF_005405545.1	Weissella hellenica	yes		LactoTypeDB record	1576	1	1
+GCF_006740305.1	Lactobacillus delbrueckii subsp. delbrueckii	yes		LactoTypeDB record	1564	488	487
+GCF_007095465.1	Lactobacillus mulieris	yes		LactoTypeDB record	1563	45	45
+GCF_007115095.1	Levilactobacillus enshiensis	no	every 16S copy marked partial	LactoTypeDB record	1495		
+GCF_008107635.1	Weissella muntiaci	yes		LactoTypeDB record	1552	0	0
+GCF_008107645.1	Leuconostoc litchii	yes		LactoTypeDB record	1550	7	7
+GCF_008326545.1	Leuconostoc citreum	yes		LactoTypeDB record	1550	184	184
+GCF_009687905.1	Lacticaseibacillus zhaodongensis	yes		LactoTypeDB record	1573	0	0
+GCF_009720675.1	Secundilactobacillus folii	yes		LactoTypeDB record	1566	0	0
+GCF_011304355.1	Weissella coleopterorum	yes		LactoTypeDB record	1581	0	0
+GCF_012396485.1	Leuconostoc holzapfelii	yes		LactoTypeDB record	1550	3	3
+GCF_012641075.1	Secundilactobacillus angelensis	yes		LactoTypeDB record	1566	1	1
+GCF_013167835.1	Lentilactobacillus buchneri subsp. silagei	no	every 16S copy marked partial	LactoTypeDB record	1497		
+GCF_013184075.1	Lentilactobacillus kribbianus	yes		LactoTypeDB record	1575	0	0
+GCF_013385145.1	Bombilactobacillus apium	yes		LactoTypeDB record	1564	0	0
+GCF_013407595.1	Lacticaseibacillus absianus	yes		LactoTypeDB record	1568	0	0
+GCF_014058425.1	Companilactobacillus pabuli	yes		LactoTypeDB record	1567	8	8
+GCF_014131735.1	Lactiplantibacillus plantarum	yes		LactoTypeDB record	1567	612	607
+GCF_014145455.1	Limosilactobacillus rudii	no	every 16S copy marked partial	LactoTypeDB record	1568		
+GCF_014145505.1	Limosilactobacillus fastidiosus	yes		LactoTypeDB record	1575	5	5
+GCF_014145555.1	Limosilactobacillus albertensis	yes		LactoTypeDB record	1575	3	3
+GCF_014145585.1	Limosilactobacillus agrestis	yes		LactoTypeDB record	1576	3	3
+GCF_014145615.1	Limosilactobacillus balticus	no	every 16S copy marked partial	LactoTypeDB record	1569		
+GCF_014207505.1	Leuconostoc carnosum	yes		LactoTypeDB record	1550	82	82
+GCF_014397255.1	Weissella diestrammenae	yes		LactoTypeDB record	1579	1	1
+GCF_014838735.1	Limosilactobacillus portuensis	no	every 16S copy marked partial	LactoTypeDB record	1438		
+GCF_014838745.1	Limosilactobacillus urinaemulieris	yes		LactoTypeDB record	1575	0	0
+GCF_016127255.1	Leuconostoc pseudomesenteroides	yes		LactoTypeDB record	1551	58	58
+GCF_016127775.1	Pediococcus pentosaceus	yes		LactoTypeDB record	1576	218	218
+GCF_016587775.1	Lactobacillus nasalidis	no	every 16S copy marked partial	longest genome copy	544		
+GCF_016726765.1	Pediococcus acidilactici	yes		LactoTypeDB record	1577	466	466
+GCF_016860605.1	Lentilactobacillus fungorum	yes		LactoTypeDB record	1573	0	0
+GCF_016861565.1	Secundilactobacillus yichangensis	no	every 16S copy marked partial	LactoTypeDB record	1461		
+GCF_016861605.1	Levilactobacillus wangkuiensis	yes		LactoTypeDB record	1566	1	1
+GCF_016861655.1	Levilactobacillus lanxiensis	yes		LactoTypeDB record	1566	20	20
+GCF_016861695.1	Levilactobacillus andaensis	yes		LactoTypeDB record	1566	0	0
+GCF_016861915.1	Apilactobacillus nanyangensis	yes		LactoTypeDB record	1574	2	2
+GCF_016908275.1	Periweissella beninensis	yes		LactoTypeDB record	1578	1	1
+GCF_016908715.1	Leuconostoc rapi	yes		LactoTypeDB record	1550	2	2
+GCF_017874575.1	Lactobacillus colini	yes		LactoTypeDB record	1573	0	0
+GCF_018314255.1	Lentilactobacillus buchneri subsp. buchneri	yes		LactoTypeDB record	1575	80	80
+GCF_018327645.1	Lactobacillus corticis	yes		LactoTypeDB record	1564	0	0
+GCF_018394055.1	Weissella ceti	yes		LactoTypeDB record	1578	5	5
+GCF_018437225.1	Fructobacillus papyriferae	yes		LactoTypeDB record	1550	1	1
+GCF_018437265.1	Fructobacillus parabroussonetiae	yes		LactoTypeDB record	1550	1	1
+GCF_018437275.1	Fructobacillus broussonetiae	yes		LactoTypeDB record	1550	0	0
+GCF_018987235.1	Lactobacillus crispatus	yes		LactoTypeDB record	1564	294	294
+GCF_019049135.1	Lentilactobacillus rapi subsp. dabitei	no	every 16S copy marked partial	LactoTypeDB record	1457		
+GCF_019443985.1	Liquorilactobacillus hordei	yes		LactoTypeDB record	1560	7	7
+GCF_019444005.1	Liquorilactobacillus nagelii	yes		LactoTypeDB record	1560	23	23
+GCF_019656055.1	Leuconostoc miyukkimchii	yes		LactoTypeDB record	1550	0	0
+GCF_019656215.1	Apilactobacillus zhangqiuensis	yes		LactoTypeDB record	1574	0	0
+GCF_019656235.1	Apilactobacillus xinyiensis	yes		LactoTypeDB record	1575	6	6
+GCF_019972815.1	Lactobacillus huangpiensis	yes		LactoTypeDB record	1566	3	3
+GCF_019972835.1	Lactobacillus laiwuensis	yes		LactoTypeDB record	1566	0	0
+GCF_020180945.1	Lacticaseibacillus kribbianus	yes		LactoTypeDB record	1568	0	0
+GCF_020616595.1	Lentilactobacillus laojiaonis	yes		LactoTypeDB record	1573	0	0
+GCF_020784695.1	Limosilactobacillus secundus	yes		LactoTypeDB record	1576	1	1
+GCF_020784875.1	Limosilactobacillus reuteri subsp. simiae	yes		LactoTypeDB record	1576	486	483
+GCF_020785115.1	Limosilactobacillus reuteri subsp. peregrinus	no	every 16S copy marked partial	LactoTypeDB record	1569		
+GCF_021030645.1	Agrilactobacillus fermenti	yes		LactoTypeDB record	1561	5	5
+GCF_021654115.1	Furfurilactobacillus milii	yes		LactoTypeDB record	1574	51	51
+GCF_022836475.1	Ligilactobacillus pabuli	yes		LactoTypeDB record	1564	0	0
+GCF_023218935.1	Fructobacillus cardui	yes		LactoTypeDB record	1551	6	6
+GCF_023380205.1	Nicoliella spurrieriana	yes		LactoTypeDB record	1576	0	0
+GCF_023380225.1	Apilactobacillus apisilvae	yes		LactoTypeDB record	1573	0	0
+GCF_023380245.1	Bombilactobacillus thymidiniphilus	yes		LactoTypeDB record	1567	0	0
+GCF_023380265.1	Bombilactobacillus folatiphilus	yes		LactoTypeDB record	1567	0	0
+GCF_023657405.1	Weissella uvarum	no	every 16S copy marked partial	longest genome copy	1188		
+GCF_023923085.1	Companilactobacillus allii	yes		LactoTypeDB record	1577	5	5
+GCF_024029335.1	Fructilactobacillus myrtifloralis	yes		LactoTypeDB record	1576	0	0
+GCF_024029355.1	Fructilactobacillus cliffordii	yes		LactoTypeDB record	1576	6	6
+GCF_024029435.1	Fructilactobacillus hinvesii	yes		LactoTypeDB record	1576	0	0
+GCF_024029675.1	Fructilactobacillus carniphilus	yes		LactoTypeDB record	1576	0	0
+GCF_024029775.1	Fructobacillus americanaquae	yes		LactoTypeDB record	1551	24	24
+GCF_024029915.1	Fructilactobacillus ixorae	yes		LactoTypeDB record	1576	0	0
+GCF_024160875.1	Ligilactobacillus ubinensis	no	every 16S copy marked partial	LactoTypeDB record	1522		
+GCF_024345185.1	Levilactobacillus humaensis	yes		LactoTypeDB record	1566	0	0
+GCF_024345205.1	Lapidilactobacillus luobeiensis	yes		LactoTypeDB record	1571	0	0
+GCF_024397795.1	Lactobacillus intestinalis	yes		LactoTypeDB record	1568	14	13
+GCF_024701915.1	Lactobacillus leichmannii	no	every 16S copy marked partial	LactoTypeDB record	1479		
+GCF_024718525.1	Levilactobacillus yiduensis	no	every 16S copy marked partial	LactoTypeDB record	1488		
+GCF_024718545.1	Weissella fangxianensis	no	every 16S copy marked partial	LactoTypeDB record	1453		
+GCF_025490915.1	Lacticaseibacillus parakribbianus	yes		LactoTypeDB record	1568	0	0
+GCF_025908565.2	Weissella fermenti	yes		LactoTypeDB record	1577	20	20
+GCF_026413145.1	Limosilactobacillus kribbianus	no	every 16S copy marked partial	LactoTypeDB record	1517		
+GCF_026913205.2	Lentilactobacillus terminaliae	yes		LactoTypeDB record	1575	0	0
+GCF_026948345.1	Dellaglioa carnosa	yes		LactoTypeDB record	1562	31	31
+GCF_027923585.1	Philodulcilactobacillus myokonensis	yes		LactoTypeDB record	1576	0	0
+GCF_028736235.1	Lacticaseibacillus pabuli	yes		LactoTypeDB record	1573	0	0
+GCF_029726355.1	Lacticaseibacillus huelsenbergensis	yes		LactoTypeDB record	1570	75	75
+GCF_029823155.1	Leuconostoc falkenbergense	yes		LactoTypeDB record	1551	41	41
+GCF_029916425.1	Liquorilactobacillus sicerae	yes		LactoTypeDB record	1557	0	0
+GCF_030389495.1	Ligilactobacillus cholophilus	yes		LactoTypeDB record	1564	0	0
+GCF_030770265.1	Lacticaseibacillus parahuelsenbergensis	yes		LactoTypeDB record	1570	75	75
+GCF_030770295.1	Lacticaseibacillus styriensis	yes		LactoTypeDB record	1570	76	76
+GCF_031085375.1	Lactiplantibacillus brownii	yes		LactoTypeDB record	1566	5	5
+GCF_033095965.1	Xylocopilactobacillus apis	yes		LactoTypeDB record	1568	0	0
+GCF_033095985.1	Xylocopilactobacillus apicola	yes		LactoTypeDB record	1567	0	0
+GCF_033096005.1	Lactobacillus xylocopicola	yes		LactoTypeDB record	1562	4	4
+GCF_036246185.1	Lactiplantibacillus paraxiangfangensis	yes		LactoTypeDB record	1566	2	2
+GCF_036246225.1	Lacticaseibacillus salsurivasis	yes		LactoTypeDB record	1566	0	0
+GCF_036246245.1	Companilactobacillus muriivasis	yes		LactoTypeDB record	1567	1	1
+GCF_036246285.1	Lactobacillus juensis	yes		LactoTypeDB record	1566	6	6
+GCF_036246345.1	Lactobacillus rizhaonensis	yes		LactoTypeDB record	1566	1	1
+GCF_036621895.1	Limosilactobacillus reuteri subsp. porcinus	no	every complete 16S copy carries a run of six or more N	LactoTypeDB record	1568		
+GCF_036913615.1	Companilactobacillus miaonis	no	every 16S copy marked partial	LactoTypeDB record	1475		
+GCF_037546065.1	Holzapfeliella saturejae	yes		LactoTypeDB record	1572	0	0
+GCF_037546185.1	Nicoliella lavandulae	yes		LactoTypeDB record	1576	0	0
+GCF_039521485.1	Ligilactobacillus aviarius	no	every 16S copy marked partial	LactoTypeDB record	1539		
+GCF_039534855.1	Ligilactobacillus murinus	no	every 16S copy marked partial	LactoTypeDB record	1407		
+GCF_039535625.1	Lactobacillus kefiranofaciens subsp. kefirgranum	no	every 16S copy marked partial	LactoTypeDB record	1564		
+GCF_039535645.1	Lentilactobacillus parakefiri	no	every 16S copy marked partial	LactoTypeDB record	1406		
+GCF_039535745.1	Fructilactobacillus sanfranciscensis	no	every 16S copy marked partial	LactoTypeDB record	1578		
+GCF_039535765.1	Lentilactobacillus kefiri	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_039538585.1	Secundilactobacillus similis	no	every 16S copy marked partial	LactoTypeDB record	1528		
+GCF_039538625.1	Lactobacillus hamsteri	no	every 16S copy marked partial	LactoTypeDB record	1564		
+GCF_039906175.1	Limosilactobacillus allomucosae	yes		LactoTypeDB record	1577	40	40
+GCF_040369555.1	Apilactobacillus pseudapinorum	no	every 16S copy marked partial	LactoTypeDB record	1499		
+GCF_040838325.1	Leuconostoc aquikimchii	yes		LactoTypeDB record	1550	4	4
+GCF_042652945.1	Fructobacillus durionis	yes		LactoTypeDB record	1550	1	1
+GCF_042658865.1	Lactiplantibacillus nangangensis	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_042659265.1	Companilactobacillus baiquanensis	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_042659285.1	Weissella sagaensis	no	every 16S copy marked partial	LactoTypeDB record	1486		
+GCF_042659365.1	Levilactobacillus tangyuanensis	yes		LactoTypeDB record	1566	1	1
+GCF_042659385.1	Lactiplantibacillus daoliensis	yes		LactoTypeDB record	1566	1	1
+GCF_042659405.1	Lactiplantibacillus daowaiensis	yes		LactoTypeDB record	1565	1	1
+GCF_042659475.1	Lactiplantibacillus dongliensis	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_042659505.1	Levilactobacillus tongjiangensis	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_042659575.1	Levilactobacillus angrenensis	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_042659605.1	Lapidilactobacillus achengensis	yes		LactoTypeDB record	1571	1	1
+GCF_042663105.1	Lactobacillus kullabergensis	no	every 16S copy marked partial	LactoTypeDB record	1438		
+GCF_042664855.1	Apilactobacillus apinorum	no	every 16S copy marked partial	LactoTypeDB record	1446		
+GCF_042664975.1	Lactobacillus kimbladii	no	every 16S copy marked partial	LactoTypeDB record	1409		
+GCF_042676505.1	Loigolactobacillus binensis	no	every 16S copy marked partial	LactoTypeDB record	1570		
+GCF_042679465.1	Lactobacillus melliventris	yes		LactoTypeDB record	1566	13	13
+GCF_042680185.1	Lacticaseibacillus mingshuiensis	yes		LactoTypeDB record	1574	3	3
+GCF_042680235.1	Lacticaseibacillus suilingensis	no	every 16S copy marked partial	LactoTypeDB record	1566		
+GCF_042680305.1	Lactiplantibacillus songbeiensis	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_042680385.1	Lacticaseibacillus yichunensis	no	every 16S copy marked partial	LactoTypeDB record	1574		
+GCF_042680405.1	Lacticaseibacillus hegangensis	yes		LactoTypeDB record	1574	3	3
+GCF_042680425.1	Agrilactobacillus yilanensis	no	every 16S copy marked partial	LactoTypeDB record	1560		
+GCF_042680445.1	Levilactobacillus fuyuanensis	yes		LactoTypeDB record	1566	1	1
+GCF_042680465.1	Companilactobacillus keshanensis	yes		LactoTypeDB record	1577	1	1
+GCF_042680485.1	Lacticaseibacillus baoqingensis	no	every 16S copy marked partial	LactoTypeDB record	1568		
+GCF_042680505.1	Companilactobacillus mishanensis	yes		LactoTypeDB record	1574	3	3
+GCF_042680545.1	Lacticaseibacillus jixianensis	no	every 16S copy marked partial	LactoTypeDB record	1577		
+GCF_042847315.1	Lacticaseibacillus jixiensis	yes		LactoTypeDB record	1567	0	0
+GCF_043386705.1	Limosilactobacillus mucosae	yes		LactoTypeDB record	1577	155	155
+GCF_044007575.1	Fructilactobacillus frigidiflavus	yes		LactoTypeDB record	1577	17	17
+GCF_044053895.1	Levilactobacillus lettrarii	yes		LactoTypeDB record	1566	15	15
+GCF_045862015.1	Levilactobacillus muriae	yes		LactoTypeDB record	1566	0	0
+GCF_045862175.1	Lacticaseibacillus salsurae	no	every 16S copy marked partial	LactoTypeDB record	1493		
+GCF_045862745.1	Furfurilactobacillus entadae	no	every 16S copy marked partial	LactoTypeDB record	1453		
+GCF_045862785.1	Furfurilactobacillus curtus	no	every 16S copy marked partial	LactoTypeDB record	1575		
+GCF_046115505.1	Dellaglioa kimchii	yes		LactoTypeDB record	1561	16	16
+GCF_048961765.1	Furfurilactobacillus cerevisiae	yes		LactoTypeDB record	1574	9	9
+GCF_049166695.1	Apilactobacillus intestinapis	yes		LactoTypeDB record	1574	22	22
+GCF_049674265.1	Latilactobacillus parasakei	yes		LactoTypeDB record	1574	325	325
+GCF_050433465.1	Limosilactobacillus caviae	yes		LactoTypeDB record	1575	3	3
+GCF_052828685.1	Daquilactobacillus linshuiensis	yes		LactoTypeDB record	1575	0	0
+GCF_053758645.1	Periweissella fabalis	yes		LactoTypeDB record	1569	2	2
+GCF_053759585.1	Leuconostoc palmae	no	every 16S copy marked partial	LactoTypeDB record	1550		
+GCF_054053885.1	Leuconostoc lactis	yes		LactoTypeDB record	1550	63	63
+GCF_054053905.1	Leuconostoc inhae	yes		LactoTypeDB record	1550	1	1
+GCF_054729175.1	Limosilactobacillus reuteri subsp. reuteri	yes		LactoTypeDB record	1576	633	630
+GCF_054784995.1	Paucilactobacillus salsurae	yes		LactoTypeDB record	1577	0	0
+GCF_054785075.1	Lacticaseibacillus suihuaensis	yes		LactoTypeDB record	1568	0	0
+GCF_054785195.1	Secundilactobacillus muriivasis	no	every 16S copy marked partial	LactoTypeDB record	1486		
+GCF_054785215.1	Lapidilactobacillus salsurivasis	yes		LactoTypeDB record	1571	1	1
+GCF_055379735.1	Levilactobacillus acidifarinae	yes		LactoTypeDB record	1566	3	3
+GCF_055385235.1	Ligilactobacillus faecis	yes		LactoTypeDB record	1565	12	12
+GCF_055396815.1	Secundilactobacillus oryzae	yes		LactoTypeDB record	1566	1	1
+GCF_900094835.1	Weissella bombi	no	every 16S copy marked partial	LactoTypeDB record	1502		
+GCF_900103655.1	Lactobacillus kefiranofaciens subsp. kefiranofaciens	yes		LactoTypeDB record	1564	41	38
+GCF_900108455.1	Fructobacillus pseudoficulneus	no	every 16S copy marked partial	LactoTypeDB record	1468		
+GCF_900112665.1	Lactobacillus bombicola	yes		LactoTypeDB record	1566	11	11
+GCF_900113455.1	Ligilactobacillus ruminis	yes		LactoTypeDB record	1563	85	85
+GCF_900156885.1	Limosilactobacillus caccae	yes		LactoTypeDB record	1574	0	0
+GCF_900411375.1	Lentilactobacillus raoultii	yes		LactoTypeDB record	1573	0	0
+GCF_900636965.1	Lactobacillus rhamnosus	yes		LactoTypeDB record	1570	339	338
+GCF_905332535.1	Latilactobacillus fragifolii	yes		LactoTypeDB record	1572	1	1
+GCF_918814575.1	Periweissella fabaria	yes		LactoTypeDB record	1569	1	1
+GCF_918814755.1	Periweissella ghanensis	yes		LactoTypeDB record	1569	1	1
+GCF_933208505.1	Convivina praedatoris	yes		LactoTypeDB record	1550	2	2
+GCF_943192935.1	Limosilactobacillus caecicola	yes		LactoTypeDB record	1575	0	0
+GCF_943193025.1	Lactobacillus agrestimuris	yes		LactoTypeDB record	1565	0	0
+GCF_943193105.1	Limosilactobacillus agrestimuris	no	every 16S copy marked partial	LactoTypeDB record	1526		
+GCF_947381485.1	Limosilactobacillus avium	no	every 16S copy marked partial	LactoTypeDB record	1443		
+GCF_947381495.1	Limosilactobacillus galli	no	every 16S copy marked partial	LactoTypeDB record	1401		
+GCF_947381555.1	Limosilactobacillus pulli	no	every 16S copy marked partial	longest genome copy	806		
+GCF_947381805.1	Ligilactobacillus hohenheimensis	no	every 16S copy marked partial	longest genome copy	1026		
+GCF_947387495.1	Limosilactobacillus difficilis	yes		LactoTypeDB record	1575	0	0
+GCF_947387525.1	Limosilactobacillus viscerum	no	every 16S copy marked partial	longest genome copy	971		
+GCF_947539375.1	Lactobacillus isalae	yes		LactoTypeDB record	1573	0	0
+GCF_963243745.1	Levilactobacillus zymae	yes		LactoTypeDB record	1566	14	14
+GCF_963580165.1	Fructobacillus evanidus	yes		LactoTypeDB record	1551	3	3
+GCF_963930865.1	Eupransor demetentiae	yes		LactoTypeDB record	1550	0	0
+GCF_964340835.1	Bombilactobacillus bombi	yes		LactoTypeDB record	1563	7	7
+GCF_965135865.1	Weissella confusa	yes		LactoTypeDB record	1577	170	170
+GCF_965136025.1	Ligilactobacillus salivarius	no	every 16S copy marked partial	LactoTypeDB record	1562		
+GCF_965136155.1	Levilactobacillus brevis	yes		LactoTypeDB record	1430	338	337
+GCF_965211585.1	Companilactobacillus crustorum	yes		LactoTypeDB record	1567	19	19

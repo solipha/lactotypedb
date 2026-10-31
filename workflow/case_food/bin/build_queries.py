@@ -3,7 +3,8 @@
 
     python build_queries.py <asvs_tsv> <study_accn> <out_dir>
 
-One record per distinct sequence, with an occurrence sidecar. The identifier is a content hash, so
+One record per distinct sequence, with an occurrence sidecar. The per-sample read counts the chimera
+screen needs come from `export_seqtab.R`, because the variant table read here carries no counts. The identifier is a content hash, so
 it is stable across runs and cannot collide with a different sequence, and every downstream join
 keys on it.
 
@@ -87,7 +88,6 @@ def main():
 
     fasta = os.path.join(a.out_dir, "queries.fasta")
     sidecar = os.path.join(a.out_dir, "queries_occurrences.tsv")
-    abundance = os.path.join(a.out_dir, "queries_abundance.tsv")
     region_tsv = os.path.join(a.out_dir, "feat_region.tsv")
 
     # The region, read from the study's own record before anything is written. Resolved here rather
@@ -110,10 +110,8 @@ def main():
     seen_ids = {}
     # LF pinned on write; a stray CR would survive into a FASTA header downstream.
     with open(fasta, "w", newline="\n") as fh, \
-         open(sidecar, "w", newline="\n") as sh, \
-         open(abundance, "w", newline="\n") as ah:
+         open(sidecar, "w", newline="\n") as sh:
         sh.write("feature\tstudy_accn\tn_occurrences\tasv_indices\tfmbn_genera\tseq_len\n")
-        ah.write("feature\tsize\n")
         for seq in sorted(occ):                       # sorted: no set-order leak
             fid = "f" + hashlib.sha256(seq.encode()).hexdigest()[:16]
             assert ID_RE.match(fid)
@@ -130,7 +128,6 @@ def main():
             lens[len(seq)] += 1
             fh.write(f">{fid}\n{seq}\n")
             sh.write(f"{fid}\t{a.study_accn}\t{len(rs)}\t{idx}\t{gen}\t{len(seq)}\n")
-            ah.write(f"{fid}\t{len(rs)}\n")
 
     # feat_region.tsv is keyed on feat_id, so it is ORDERED on feat_id. Emitting it inside the loop
     # above wrote it in sequence order, which is a different ordering of the same set and makes two
@@ -152,7 +149,7 @@ def main():
     if degenerate:
         print(f"  NOTE: {n_degenerate} sequence(s) carry a degenerate base and will be rejected by "
               f"dada2::assignSpecies; the exact-match denominator is not {len(seen_ids)}.")
-    print(f"\nwrote {fasta}\n      {sidecar}\n      {abundance}\n      {region_tsv}")
+    print(f"\nwrote {fasta}\n      {sidecar}\n      {region_tsv}")
 
 
 if __name__ == "__main__":

@@ -24,16 +24,19 @@ known-red input at import time, and they can be replayed with `bash src/run.sh c
 
 ## guard_rhamnosus.py — name resolution follows the correct-name link, not the form
 
-**Asserts (GREEN):** *Lacticaseibacillus rhamnosus* (the 2020 combination, filed by LPSN as a
-suspended synonym) and *Lactobacillus rhamnosus* (the correct name LPSN retained, recommended
-for medical use) both resolve to the same code within the family, and that code is the retained name.
-This is the one name in the family where the correct name and the modern combination point
-opposite ways, so the resolver follows `lpsn_correct_name_id` rather than the form of the name.
+**Asserts (GREEN):** *Lacticaseibacillus rhamnosus* and *Lactobacillus rhamnosus* both resolve to
+the same code within the family, and that code is the code of the name the snapshot's own records
+give as correct. LPSN has given each name as correct. The 2026-07-11 snapshot keeps *Lactobacillus
+rhamnosus* (recommended for medical use) with *Lacticaseibacillus rhamnosus* as a suspended synonym,
+and LPSN as fetched on 2026-10-29, a snapshot this release does not ship, gives *Lacticaseibacillus
+rhamnosus*. Because LPSN has changed which name is correct, the resolver must follow
+`lpsn_correct_name_id` rather than the form of the name. The guard reads which name is correct from
+the records' status field, not from the resolver it tests.
 
-**Catches (RED):** a copy of the snapshot in which the modern combination's correct-name link
-is cut (it points at itself). The guard fires because the modern name is then searchable to
-nothing. It is a membership assertion (both names in the searchable set), a set and not a
-count, shown non-vacuous.
+**Catches (RED):** a copy of the snapshot in which the synonym's correct-name link is cut (it
+points at itself). The guard fires because the synonym is then searchable to nothing. It is a
+membership assertion (both names in the searchable set), a set and not a count, shown
+non-vacuous.
 
 **Run:** `python3 validation/guard_rhamnosus.py [lpsn_raw.json]` (defaults to the current
 snapshot).
@@ -53,12 +56,12 @@ boolean. Collapsing it is how a non-type assembly is promoted to type.
 ## guard_mimag.py — the CheckM completeness and contamination thresholds
 
 The script keeps its name because `passes_mimag` is a deposited column and renaming it would
-move every checksum in `RUN.json`. The name is historical. These are **not** the MIMAG bounds,
+move every checksum in `RUN.json`. The name is historical. These are **not** the MIMAG thresholds,
 which are strict `>90%` / `<5%` and scoped to metagenome-assembled and single-amplified genomes.
 See `CITATIONS.md`.
 
 **Asserts (GREEN):** two things. A genome >=90% complete and <=5% contamination is admitted, both
-boundaries inclusive. A genome with no CheckM value (assumed worst) is out-ranked by a
+thresholds inclusive. A genome with no CheckM value (assumed worst) is out-ranked by a
 confirmed-good genome, even where the CheckM-missing one is the better assembly (RefSeq / Complete /
 higher N50), so the genome with better values replaces the missing one.
 
@@ -83,13 +86,13 @@ uses and shows it rejecting a decoy.
 ## guard_tier3.py — the tier-3 RefSeq NR_ join
 
 **Asserts (GREEN):** an NR_ record filed under a name that resolves to the code, whose strain
-is one of the code's LPSN type strains, and whose length is at least the length floor, is selected.
+is one of the code's LPSN type strains, and whose length is at least the length threshold, is selected.
 
 **Catches (RED):** two refusals. An NR_ record filed under the right name but naming a **non-type
 strain** is refused, the code abstaining rather than admitting an unverified, non-type sequence into
-a type-strain database. A verified record below the length floor is refused. Both keep tier 3
-type-anchored, by testing the record's own strain field against the code's LPSN type strains rather
-than accepting the name the record is filed under.
+a type-strain database. A verified record below the length threshold is refused. Both restrict tier 3
+to type-strain records, by testing the record's own strain field against the code's LPSN type strains
+rather than accepting the name the record is filed under.
 
 **Run:** `python3 validation/guard_tier3.py`
 
@@ -100,9 +103,9 @@ string (as emit does) or an int, and a `/strain` of `BIEM52 = DSM 113849` matche
 the original designation or the DSM number (the `=` split).
 
 **Catches (RED):** a record whose `/strain` is not a type designation, one below the length
-floor, one over 1% IUPAC, and a **short/generic strain token** (`14`) that must not
-false-match (the >=4-character rule). This keeps the broadest, least-curated tier type-anchored
-without the substring fragility that a name-only match would introduce.
+threshold, one over 1% IUPAC, and a **short/generic strain token** (`14`) that must not
+false-match (the >=4-character rule). This restricts the broadest, least-curated tier to type-strain
+records without the substring fragility that a name-only match would introduce.
 
 **Run:** `python3 validation/guard_tier4.py`
 
@@ -118,7 +121,7 @@ was written by this build's own earlier run.
 
 ## guard_manifest.py — RUN.json describes the bytes the deposit ships
 
-**Asserts (GREEN):** every hashed file under `outputs/v1.0.0/` is named in `RUN.json`, every
+**Asserts (GREEN):** every hashed file under `outputs/v1.1.0/` is named in `RUN.json`, every
 `RUN.json` entry is present on disk, and each file's recomputed sha256 equals the recorded one.
 Coverage is asserted as **set equality in both directions** rather than as a count. A deleted
 correct row and an added spurious row leave the count unchanged. Two files
@@ -139,22 +142,54 @@ it.
 
 ## guard_reproduce.py — a rebuild is the same database
 
-**Asserts (GREEN):** every record in a rebuild carries an identical 16S rRNA gene sequence and an
-identical representative-genome accession to the deposited release. That pairing is the
-reproducibility contract, and it is checked per record rather than as a count.
+**Asserts (GREEN):** every record of `lactotypedb.fasta` in a rebuild, keyed on its name, carries
+an identical 16S rRNA gene sequence to the deposited release, and every code of
+`tables/representative_genome.csv`, keyed on `lpsn_id`, an identical representative-genome
+accession. That pairing is the reproducibility contract. It is checked per record and per code
+rather than as a count, and a name or code that occurs twice in either tree is a violation.
 
-The contract is deliberately narrower than byte-identity. `staging.csv` records file-level hashes
-that move with a genome's compression or format, and the whole-genome ANI tables move when a
-re-fetched GenBank assembly is revised in place. Neither changes the database, so neither is part
-of the contract.
+`staging.csv` is outside the contract. It records file-level hashes, which change with a genome
+file's compression and sequence headers, so in `staging.csv` a rebuild that downloads its genomes
+differs from one that reads the genome archive. No table and no FASTA record is computed from it,
+and `src/finalize.py` reads it only to hash it into `RUN.json`. The two whole-genome ANI tables pair
+only the admitted, non-quarantined type genomes the staging step stages, so both rebuild routes
+compute them alike.
 
-**Catches (RED):** `--self-test` changes one 16S sequence and requires the comparison to report it,
-having first required an untouched copy to pass.
+**Catches (RED):** `--self-test` requires an untouched copy to match and be accepted, and the guard
+to stop on the deposit itself, on a copy made of symbolic links to it, and on a copy whose
+representative-genome table lacks the `accession` column. It then makes six changes, each to its
+own copy, and requires the comparison to report each with its own message. The changes are a
+repeated, a dropped and a changed FASTA record, and a repeated, a dropped and a changed row of
+`tables/representative_genome.csv`.
 
-**Run:** `python3 validation/guard_reproduce.py <rebuilt output root>` and
-`python3 validation/guard_reproduce.py --self-test`. The argument is the tree to compare against
-the deposit. `README_REPRODUCE.md` in the Zenodo deposit passes an unmodified copy of
-`outputs/v1.0.0/` after rebuilding in place.
+**Run:** `python3 validation/guard_reproduce.py <copy of outputs/v1.1.0>` and `python3
+validation/guard_reproduce.py --self-test`. `bash src/run.sh pipeline frozen` rebuilds
+`outputs/v1.1.0/` in place, so the argument is a copy made before the build (section 2 of
+`README.md` at the repository root). The guard stops with exit code 2 on any argument list other
+than one path or `--self-test`, when either tree lacks the FASTA or a representative-genome table
+with `lpsn_id` and `accession` columns, and when the other tree's copy of either file is the
+repository's own file, reached through the folder itself, a link to it, or a copy whose files are
+symbolic or hard links (`cp -as`, `cp -al`). The guard would then read the repository's files twice
+and pass whatever the build wrote. The messages name each tree by its path.
+
+## guard_conspecific_benchmark.py — the false-novelty test scores non-type sequences only
+
+**Asserts (GREEN):** `outputs/classifier/validation/conspecific_benchmark.tsv` describes the
+sequences of `family_conspecifics.fasta` under their labels, its benchmark rows are exactly those
+from assemblies the release neither designates as type material nor quarantines, recomputed from
+`type_genomes.csv` and `qc_contaminated_genomes.csv` rather than read from the table's own flags,
+and each sequence's closest species is its closest seed's and one whose seed admits the assembly at
+ANI >= 95%. All copies of one assembly carry the same closest seed. Where the `stackebrandtcurves`
+output, its RefSeq 16S database and `data/classifier/seeds.txt` are on the machine, each assembly's
+closest seed is recomputed from that output and `benchmark_ani_pairs.tsv`, the pairs the campaign
+never computed, and the guard reports SKIP for this check where they are absent.
+
+**Catches (RED):** scoring every sequence of the conspecific set (filter d), which admits the type
+material the search returns, a type-material row planted as `benchmark=yes`, the filter's first-seed
+labels in place of the closest species, and, with the campaign output, closest seeds taken per 16S
+copy from the seeds whose search returned that copy.
+
+**Run:** `python3 validation/guard_conspecific_benchmark.py`
 
 ## guard_unassigner_patch_inert.py — the Unassigner patch changes no call under the pinned vsearch
 

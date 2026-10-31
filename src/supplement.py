@@ -46,6 +46,7 @@ import zipfile
 from Bio import Align
 
 import snapshot
+from emit import FAMILY_BOUNDARY
 
 OUT = snapshot.OUT                    # the active build's output root (outputs/<version> or <date>)
 TABLES = snapshot.TABLES              # the active build's tables/
@@ -380,9 +381,9 @@ def build_workbook():
     sheet(wb, "Quarantine", _rd("tables/qc_contaminated_genomes.csv"), [
         ("Assembly", "accession"), ("Lowest copy identity to family", "min_copy_family_id"),
         ("Action", "action"),
-    ], notes="A genome carrying any 16S copy below the family-rank identity floor is quarantined "
-             "WHOLE, not per copy: a contaminant's intact copy would otherwise be preferred over "
-             "the target's fragmented one. The code then falls back down the tier ladder.")
+    ], notes=f"A genome carrying any 16S copy below the {FAMILY_BOUNDARY}% family boundary is "
+             f"quarantined whole, because a contaminant's intact copy would otherwise be preferred "
+             f"over the target's fragmented one. The code then falls back down the tier ladder.")
 
     sheet(wb, "Synonyms", _rd("tables/synonyms.csv"), [
         ("Synonym LPSN id", "syn_lpsn_id"), ("Synonym name", "syn_name"),

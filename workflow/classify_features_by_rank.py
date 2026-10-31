@@ -15,6 +15,11 @@ this family and at which rank.
     empty                   86.5 - 94.5 %                     novel genus
     empty                   < 86.5 %, or no alignable hit     not this family
     empty, artefact fate    -                                 removed by the artefact cascade
+    any, called chimeric    -                                 removed by the artefact cascade
+
+The chimera screen applies to every in-family feature, because a chimera of two described species
+can be compatible with one of them, or with a set. The other artefact filters apply to the empty
+set alone.
 
 The rule is region-adaptive by construction: a region carrying more sequence information rules more
 species out, so its sets are smaller and it reports deeper. No region is held to another's limit, and
@@ -36,31 +41,34 @@ import os
 import re
 import sys
 
+import paths
+
 # Rank boundaries on 16S identity. Each states its source below, so a cited value stays
 # distinguishable from a placeholder.
 #
 #   98.65  species boundary, gaps excluded. Kim, Oh, Park & Chun 2014, IJSEM 64:346-351,
 #          doi:10.1099/ijs.0.059774-0. The source is not Yarza, which defines no such boundary.
 #   94.5   genus boundary.  Yarza et al. 2014, Nat Rev Microbiol 12:635-645, doi:10.1038/nrmicro3330
-#   86.5   family floor.    Yarza et al. 2014, same table as the genus boundary.
+#   86.5   family boundary. Yarza et al. 2014, same table as the genus boundary. Its one definition
+#          is src/version.py, read through paths.py, which the database build reads as well.
 #
 # All three are derived from full-length 16S and are applied here to fragments. The per-region
 # outcome profile is emitted alongside, so each region's behaviour under the same rule is visible
 # rather than pooled into one number.
 #
-# FAMILY_FLOOR does not decide family membership. Step 1 owns it, and a query that leaves
+# FAMILY_BOUNDARY does not decide family membership. Step 1 owns it, and a query that leaves
 # the Lactobacillaceae lineage at any assigned rank leaves the workflow there. 16S identity alone
 # cannot decide family membership in this family, because derive_family_bounds.py measures the
 # within-family and sister-family distributions overlapping almost completely, which is why the
-# verdict is step 1's and not a threshold's. FAMILY_FLOOR is applied only below that verdict, to a
-# query with an empty compatible set, as the boundary between a candidate novel genus and an
-# exclusion. It is the same 86.5% the build applies to quarantine a contaminated genome per copy.
+# verdict is step 1's and not a threshold's. FAMILY_BOUNDARY is applied only below that verdict, to a
+# query with an empty compatible set, as the boundary between a candidate undescribed genus-level
+# unit and an exclusion. It is the same 86.5% the build applies to quarantine a contaminated genome per copy.
 SPECIES_BOUNDARY = 98.65
 GENUS_BOUNDARY = 94.5
-FAMILY_FLOOR = 86.5
+FAMILY_BOUNDARY = paths.FAMILY_BOUNDARY
 
 # The stage-3 fate that reached clustering without being withdrawn by any artefact filter.
-SURVIVED_ARTEFACT_CASCADE = "novel_candidate_clustered"
+SURVIVED_ARTEFACT_CASCADE = "candidate_clustered"
 
 # The fate that names a described species rather than an artefact. Filter g screens a novelty
 # candidate against LactoTypeDB's per-region inserts for the described species the reference carries
@@ -77,14 +85,31 @@ FALLBACK_RESCUED = "removed_unrepresented_species"
 # A row's rank call is measured against the deposited 460 full-length type
 # strains. The fallback is a primer-flanked regional insert from a sequence that failed the
 # reference's own admission gates, which is weaker evidence for the same conclusion, so the two stay
-# distinguishable in the deposited table.
+# distinguishable in the deposited table. Stage 3 searches an abstaining type strain with no fallback
+# insert at a region through the inserts it cuts from the strain's rrn copies, and a name matched
+# that way carries a value of its own.
 EVIDENCE_REFERENCE = "type_strain_reference"
 EVIDENCE_FALLBACK = "region_fallback_insert"
+EVIDENCE_RRN_COPY = "region_rrn_copy_insert"
+# The source field stage 3 writes into the header of an insert cut from an rrn copy.
+RRN_COPY_SOURCE = "multicopy_rrn"
+
+
+def evidence_for(from_reference, names, via_rrn_copy):
+    """The evidence value of a row, joined by '+': type_strain_reference where stage 2's set is not
+    empty, region_fallback_insert where one of `names` matched a fallback insert, and
+    region_rrn_copy_insert where one of them matched an insert cut from an rrn copy."""
+    parts = [EVIDENCE_REFERENCE] if from_reference else []
+    if set(names) - via_rrn_copy:
+        parts.append(EVIDENCE_FALLBACK)
+    if set(names) & via_rrn_copy:
+        parts.append(EVIDENCE_RRN_COPY)
+    return "+".join(parts)
 
 # Ordered so the emitted tables and the printed profile agree, and so the ranks read in order.
 OUTCOMES = ("species", "genus", "family",
-            "novel_species", "novel_genus",
-            "not_novel_overshoot", "excluded_not_family", "removed_artefact")
+            "undescribed_species", "undescribed_genus",
+            "excluded_overshoot", "excluded_not_family", "removed_artefact")
 
 # The display name of each outcome. Held here, beside the rule that assigns them, so a table
 # and a figure cannot label one outcome two ways. The two undescribed classes share a label because
@@ -93,11 +118,11 @@ OUTCOME_LABEL = {
     "species": "named to species",
     "genus": "named to genus",
     "family": "ambiguous: in-family, genus not resolvable",
-    "novel_species": "undescribed",
-    "novel_genus": "undescribed",
+    "undescribed_species": "candidate undescribed",
+    "undescribed_genus": "candidate undescribed",
     "removed_artefact": "removed as an artefact",
-    "excluded_not_family": "excluded: below the family floor",
-    "not_novel_overshoot": "excluded: rule-out overshoot",
+    "excluded_not_family": "excluded: below the family boundary",
+    "excluded_overshoot": "excluded: rule-out overshoot",
 }
 
 
@@ -106,12 +131,9 @@ def outcome_label(code):
     return OUTCOME_LABEL.get(code, code)
 
 
-# The outcomes that name a taxon at each rank. Used by the summary builders so the membership
-# rule has one definition rather than a copy per table.
-NAMES_GENUS = frozenset({"species", "genus"})
-NAMES_SPECIES = frozenset({"species"})
-NOVEL = frozenset({"novel_species", "novel_genus"})
-DETECTS_FAMILY = frozenset({"species", "genus", "family", "novel_species", "novel_genus"})
+# The two candidate undescribed outcomes, read by the worked example's analysis scripts, so the
+# set has one definition.
+UNDESCRIBED = frozenset({"undescribed_species", "undescribed_genus"})
 
 
 def sha256(path):
@@ -205,8 +227,8 @@ def load_artefact_fates(stage3_path):
 
     A blank identity means vsearch returned no alignable hit at any identity, which is not the same
     quantity as a low identity and must not be coerced to one. It is carried as
-    None and lands in the same outcome as a below-floor hit, but the two are counted separately in
-    the provenance sidecar so the split stays visible.
+    None and lands in the same outcome as a hit below the family boundary, but the two are counted
+    separately in the provenance sidecar so the split stays visible.
     """
     fate_of, identity_of = {}, {}
     no_hit = 0
@@ -235,12 +257,15 @@ def load_artefact_fates(stage3_path):
     return fate_of, identity_of, no_hit
 
 
-def load_fallback_matches(path):
-    """feature -> {described species} for every feature filter g withdrew to a reference-absent species.
+def load_fallback_matches(path, source=None):
+    """feature -> {described species} it matched in a stage 3 fallback match table, or, given
+    `source`, the species of its matches to a target of that source. filter_g.matched.tsv holds the
+    empty sets filter g withdrew to a reference-absent species, and fallback_all.matched.tsv every
+    in-family query.
 
     The header's first '|'-delimited field is the species, by the fallback reference's own documented
-    contract. Names arrive underscore-joined and are normalised to the binomial spelling used
-    everywhere else, so nothing downstream has to know which reference a name came from.
+    contract, and the second the source of the sequence. Names arrive underscore-joined and are
+    normalised to the binomial spelling used everywhere else.
     """
     out = collections.defaultdict(set)
     if not os.path.exists(path):
@@ -249,12 +274,63 @@ def load_fallback_matches(path):
         for line in fh:
             p = line.rstrip("\n").split("\t")
             if len(p) >= 2 and p[0]:
-                out[p[0].split(";")[0]].add(p[1].split("|")[0].replace("_", " ").strip())
+                head = p[1].split("|")
+                if source is None or head[1:2] == [source]:
+                    out[p[0].split(";")[0]].add(head[0].replace("_", " ").strip())
     return out
 
 
-def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback):
+# The artefact class of each stage-3 fate that withdraws a feature, carried per row so the single
+# `removed_artefact` outcome stays separable by cause in the deposited table.
+ARTEFACT_CLASS = {
+    "removed_chimera": "chimera",
+    "removed_multicopy_rrn": "multicopy_rrn",
+    "removed_conspecific": "conspecific",
+}
+
+
+def load_chimera_calls(path, in_family):
+    """feature -> (samples_present, samples_chimeric, samples_borderline, call), required for every
+    in-family feature."""
+    out = {}
+    with open(path, newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            if row["call"] not in ("chimeric", "not_chimeric"):
+                sys.exit(f"FAIL: {path} carries an unrecognised call {row['call']!r}")
+            out[row["feature"]] = (int(row["samples_present"]), int(row["samples_chimeric"]),
+                                   int(row["samples_borderline"]), row["call"])
+    missing = in_family - set(out)
+    if missing:
+        sys.exit(f"FAIL: {len(missing)} in-family features carry no chimera call, e.g. "
+                 f"{sorted(missing)[:3]}. The call table and stage 1 are not from one query set.")
+    return out
+
+
+def load_fallback_screen(path):
+    """feature -> (fallback_screen, {matched names}, abstaining_untested_at_region), for every
+    in-family query, from stage 3's fallback_screen_all.tsv. abstaining_untested_at_region names the
+    type strains for which the release holds no sequence that yields the query's region insert: the
+    abstaining type strains with no fallback insert there and no rrn copy that yields one, and the
+    type strains whose record begins or ends inside the region's insert. Stage 3 writes the table on
+    every run, including a run without fallback inserts, so an absent table is a stage 3 from another
+    build."""
+    out = {}
+    if not os.path.exists(path):
+        sys.exit(f"FAIL: {path} does not exist. Stage 3 writes it on every run, so the stage-3 "
+                 "directory is from another build of the workflow.")
+    with open(path, newline="") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            names = {n.strip() for n in row["fallback_names"].split(";") if n.strip()}
+            out[row["feature"]] = (row["fallback_screen"], names,
+                                   row["abstaining_untested_at_region"])
+    return out
+
+
+def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback, chimera=None,
+             fb_screen=None, via_rrn_copy=None):
     """One row per in-family feature. Outcomes are mutually exclusive and exhaustive over in_family."""
+    fb_screen = fb_screen or {}
+    via_rrn_copy = via_rrn_copy or {}
     rows = []
     seen = set()
     unmapped = collections.Counter()
@@ -276,7 +352,16 @@ def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback):
         genera = sorted({s.split(" ")[0] for s in compatible})
         identity = identity_of.get(feat)
         evidence = EVIDENCE_REFERENCE
+        artefact = ""
+        screen, fb_names, untested = fb_screen.get(feat, ("not_recorded", set(), ""))
 
+        # A non-empty set that also matches the insert of a name the reference cannot represent
+        # carries that name, because the reference's rule-out never tested it. The set is then
+        # counted by the same cardinality rule.
+        if raw and fb_names - set(compatible):
+            evidence = evidence_for(True, fb_names - set(compatible), via_rrn_copy.get(feat, set()))
+            compatible = sorted(set(compatible) | fb_names)
+            genera = sorted({s.split(" ")[0] for s in compatible})
         if len(compatible) == 1:
             outcome, genus, species = "species", genera[0], compatible[0]
         elif len(compatible) > 1 and len(genera) == 1:
@@ -300,7 +385,7 @@ def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback):
                              "the evidence for which one is missing, so the feature cannot be placed. "
                              "Pass --filter-g pointing at the stage-3 run that produced this fate.")
                 fgen = sorted({s.split(" ")[0] for s in fb})
-                evidence = EVIDENCE_FALLBACK
+                evidence = evidence_for(False, fb, via_rrn_copy.get(feat, set()))
                 compatible, genera = fb, fgen
                 if len(fb) == 1:
                     outcome, genus, species = "species", fgen[0], fb[0]
@@ -310,7 +395,8 @@ def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback):
                     outcome, genus, species = "family", "", ""
             elif fate != SURVIVED_ARTEFACT_CASCADE:
                 outcome = "removed_artefact"
-            elif identity is None or identity < FAMILY_FLOOR:
+                artefact = ARTEFACT_CLASS.get(fate, fate)
+            elif identity is None or identity < FAMILY_BOUNDARY:
                 # A divergence backstop against a stage-1 false admission, rather than a rank
                 # determination. Stage 1 owns the family verdict and is validated by hold-out. This
                 # line stops a sibling-family sequence being reported as an undescribed
@@ -319,21 +405,39 @@ def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback):
                 # The full-length value is applied to a fragment, which is safe in the one direction
                 # that matters here. For distant pairs only the conserved stretches align, so a
                 # fragment reports higher identity than the whole gene, and a feature measured below
-                # this floor on a fragment is below it at full length too. A fragment can fail to push
-                # an impostor below the floor and cannot push a true family member below it, so the
-                # floor is permissive.
+                # this boundary on a fragment is below it at full length too. A fragment can fail to
+                # push an impostor below the boundary and cannot push a true family member below it,
+                # so the boundary is permissive.
                 outcome = "excluded_not_family"
             elif identity >= SPECIES_BOUNDARY:
-                outcome = "not_novel_overshoot"
+                outcome = "excluded_overshoot"
             elif identity >= GENUS_BOUNDARY:
-                outcome = "novel_species"
+                outcome = "undescribed_species"
             else:
-                outcome = "novel_genus"
+                outcome = "undescribed_genus"
+
+        if chimera is None:
+            present = flagged = border = "not_applied"
+            # A stage-3 chimera withdrawal comes from a call table. Without that table here, the
+            # non-empty sets it calls chimeric would stay reported and every row would read
+            # not_applied, so the run stops.
+            if fate_of.get(feat) == "removed_chimera":
+                sys.exit(f"FAIL: {feat} has stage-3 fate 'removed_chimera' and step 4 was given no "
+                         f"--chimera-calls; pass it the call table stage 3 read")
+        else:
+            present, flagged, border, ccall = chimera[feat]
+            # Stage 3 withdraws an empty set as chimeric from the same calls. The two must agree.
+            if (fate_of.get(feat) == "removed_chimera") != (not raw and ccall == "chimeric"):
+                sys.exit(f"FAIL: {feat} has stage-3 fate {fate_of.get(feat)!r} and chimera call "
+                         f"{ccall!r}; stage 3 and the call table are not from one run")
+            if ccall == "chimeric" and outcome != "removed_artefact":
+                outcome, genus, species, artefact = "removed_artefact", "", "", "chimera"
 
         # The raw record count is carried beside the canonical one so the collapse stays observable
         # and invertible in the deposited table.
         rows.append((feat, outcome, genus, species, len(compatible), len(genera),
-                     "" if identity is None else f"{identity:.1f}", len(raw), evidence))
+                     "" if identity is None else f"{identity:.1f}", len(raw), evidence,
+                     artefact, present, flagged, border, screen, untested))
 
     if unmapped:
         sys.exit(f"FAIL: {len(unmapped)} distinct compatible-set labels are absent from the "
@@ -362,10 +466,20 @@ def main():
                     help="the stage-2 reference FASTA, read for its accession-to-label header map")
     ap.add_argument("--canonical-species", default=CANON_TSV,
                     help="accession -> canonical species binomial, from the reference project")
+    ap.add_argument("--chimera-calls", default=None,
+                    help="chimera_calls.tsv from pipeline/chimera_screen.py over the same query set; "
+                         "without it the chimera screen is recorded as not applied on every row")
     ap.add_argument("--out", required=True, help="output directory; must not already exist")
     a = ap.parse_args()
     if os.path.exists(a.out):
         sys.exit(f"REFUSING: {a.out} exists. These builds are never overwritten in place.")
+    # Stage 3 removes an earlier run's outputs when it starts and writes this record on every exit
+    # that completes, so a missing record means stage 3 did not complete in this folder, and any
+    # stage 3 table beside it belongs to no finished run.
+    s3_prov = os.path.join(os.path.dirname(os.path.abspath(a.stage3)), "stage3.provenance.tsv")
+    if not os.path.exists(s3_prov):
+        sys.exit(f"FAIL: {s3_prov} is absent. Stage 3 writes it on every run that completes, so stage 3 "
+                 f"stopped in this folder or was not run there; re-run stage 3 before step 4")
 
     canon, renamed = load_canonical_roster(a.reference, a.canonical_species)
     print(f"canonical roster: {len(canon)} emitted labels -> {len(set(canon.values()))} species; "
@@ -390,7 +504,30 @@ def main():
     print(f"filter-g rescue: {n_rescued} feature(s) withdrawn to a described species the reference "
           f"cannot represent; {len(fallback)} carry a match row")
 
-    rows = classify(a.stage2, in_family, fate_of, identity_of, canon, fallback)
+    chimera = load_chimera_calls(a.chimera_calls, in_family) if a.chimera_calls else None
+    # Stage 3 records whether filter a read a call table. Where it did, this step reads one too, or
+    # the non-empty sets the table calls chimeric would be reported as named calls.
+    with open(s3_prov, newline="") as fh:
+        prov = dict(line.rstrip("\n").split("\t", 1) for line in fh if "\t" in line)
+    if chimera is None and prov.get("filter_a_chimera") == "applied":
+        sys.exit(f"FAIL: {s3_prov} records filter a as applied, from "
+                 f"{prov.get('filter_a_chimera_calls', 'an unrecorded table')}, and step 4 was "
+                 f"given no --chimera-calls; pass it the same call table")
+    fb_screen = load_fallback_screen(os.path.join(os.path.dirname(os.path.abspath(a.stage3)),
+                                                  "fallback_screen_all.tsv"))
+    missing_fb = in_family - set(fb_screen)
+    if missing_fb:
+        sys.exit(f"FAIL: {len(missing_fb)} in-family features have no fallback screen row, e.g. "
+                 f"{sorted(missing_fb)[:3]}. The screen and stage 1 are not from one query set.")
+    # The fallback matches of every in-family query, whose target headers name the source of each
+    # matched sequence, so a name matched through an insert cut from an rrn copy is marked as such.
+    fa_path = os.path.join(os.path.dirname(os.path.abspath(a.stage3)), "fallback_all.matched.tsv")
+    if not os.path.exists(fa_path):
+        sys.exit(f"FAIL: {fa_path} does not exist. Stage 3 writes it on every run, so the stage-3 "
+                 "directory is from another build of the workflow.")
+    via_rrn_copy = load_fallback_matches(fa_path, RRN_COPY_SOURCE)
+    rows = classify(a.stage2, in_family, fate_of, identity_of, canon, fallback, chimera, fb_screen,
+                    via_rrn_copy)
 
     counts = collections.Counter(r[1] for r in rows)
     unknown = set(counts) - set(OUTCOMES)
@@ -404,7 +541,10 @@ def main():
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["feature", "outcome", "genus", "species", "n_compatible_species",
                     "n_compatible_genera", "identity_to_type_strains",
-                    "n_compatible_records_raw", "evidence"])
+                    "n_compatible_records_raw", "evidence", "artefact_class",
+                    "chimera_samples_present", "chimera_samples_called",
+                    "chimera_samples_borderline", "fallback_screen",
+                    "abstaining_untested_at_region"])
         w.writerows(sorted(rows))
 
     with open(os.path.join(a.out, "rank_outcome_summary.tsv"), "w", newline="") as fh:
@@ -454,8 +594,8 @@ def main():
         w.writerow(["species_boundary_origin", "Kim et al. 2014 IJSEM, doi:10.1099/ijs.0.059774-0"])
         w.writerow(["genus_boundary_pct", GENUS_BOUNDARY])
         w.writerow(["genus_boundary_origin", "Yarza et al. 2014 Nat Rev Microbiol, doi:10.1038/nrmicro3330"])
-        w.writerow(["family_floor_pct", FAMILY_FLOOR])
-        w.writerow(["family_floor_origin", "Yarza et al. 2014, same table as the genus boundary"])
+        w.writerow(["family_boundary_pct", FAMILY_BOUNDARY])
+        w.writerow(["family_boundary_origin", "Yarza et al. 2014, same table as the genus boundary"])
         w.writerow(["boundaries_derived_from", "full-length 16S; applied to fragments (stated limitation)"])
         w.writerow(["set_cardinality_rank", "species; the reference's record labels are resolved to "
                     "canonical species before counting"])
@@ -485,15 +625,28 @@ def main():
             w.writerow(["sha256_filter_g", sha256(fg_path)])
         else:
             w.writerow(["input_filter_g", "absent"])
+        w.writerow(["input_fallback_all", os.path.abspath(fa_path)])
+        w.writerow(["sha256_fallback_all", sha256(fa_path)])
         w.writerow(["filter_g_features_rescued", n_rescued])
         w.writerow(["filter_g_rule", "a described species the reference cannot represent at the "
                                      "feature's own region is placed by the SAME compatible-set "
                                      "cardinality rule as every other feature, and marked "
-                                     f"evidence={EVIDENCE_FALLBACK}"])
+                                     f"evidence={EVIDENCE_FALLBACK}, or evidence={EVIDENCE_RRN_COPY} "
+                                     "where it matched an insert cut from an rrn copy"])
         for ev, n in sorted(collections.Counter(r[8] for r in rows).items()):
             w.writerow([f"evidence_{ev}", n])
-        w.writerow(["family_floor_role", "a divergence backstop against a stage-1 false admission, not "
-                                         "a rank determination; stage 1 owns the family verdict"])
+        if a.chimera_calls:
+            w.writerow(["input_chimera_calls", os.path.abspath(a.chimera_calls)])
+            w.writerow(["sha256_chimera_calls", sha256(a.chimera_calls)])
+        else:
+            w.writerow(["input_chimera_calls", "not_applied"])
+        for ac, n in sorted(collections.Counter(r[9] for r in rows if r[9]).items()):
+            w.writerow([f"artefact_class_{ac}", n])
+        for fs, n in sorted(collections.Counter(r[13] for r in rows).items()):
+            w.writerow([f"fallback_screen_{fs}", n])
+        role = ("a divergence backstop against a stage-1 false admission, not a rank determination; "
+                "stage 1 owns the family verdict")
+        w.writerow(["family_boundary_role", role])
         w.writerow(["in_family_features", len(in_family)])
         for o in OUTCOMES:
             w.writerow([f"outcome_{o}", counts[o]])

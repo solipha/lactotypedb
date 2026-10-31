@@ -1,0 +1,43 @@
+reference	region	rule	queries	scored	resolved	misassigned	ambiguous	no_call
+LactoTypeDB-460	full_length	within95	1830	1830	634	7	1168	21
+LactoTypeDB-460	full_length	closest	1830	1830	634	7	1168	21
+LactoTypeDB-460	V1-V2	within95	1829	1829	793	389	501	146
+LactoTypeDB-460	V1-V2	closest	1829	1829	793	389	501	146
+LactoTypeDB-460	V1-V3	within95	1830	1830	747	40	1009	34
+LactoTypeDB-460	V1-V3	closest	1830	1830	747	40	1009	34
+LactoTypeDB-460	V3	within95	1829	1829	647	0	1182	0
+LactoTypeDB-460	V3	closest	1829	1829	647	0	1182	0
+LactoTypeDB-460	V3-V4	within95	1828	1828	623	0	1205	0
+LactoTypeDB-460	V3-V4	closest	1828	1828	623	0	1205	0
+LactoTypeDB-460	V3-V5	within95	1826	1826	31	0	1794	1
+LactoTypeDB-460	V3-V5	closest	1826	1826	31	0	1794	1
+LactoTypeDB-460	V4	within95	1829	1829	4	0	1824	1
+LactoTypeDB-460	V4	closest	1829	1829	4	0	1824	1
+LactoTypeDB-460	V4-V5	within95	1827	1827	0	0	1826	1
+LactoTypeDB-460	V4-V5	closest	1827	1827	0	0	1826	1
+LactoTypeDB-460	V5-V6	within95	1825	1825	2	0	1819	4
+LactoTypeDB-460	V5-V6	closest	1825	1825	2	0	1819	4
+LactoTypeDB-460	V6	within95	1759	1759	572	2	1175	10
+LactoTypeDB-460	V6	closest	1759	1759	572	2	1175	10
+LTP_08_2023 (our460-substituted)	full_length	within95	1830	1830	634	7	1168	21
+LTP_08_2023 (our460-substituted)	full_length	closest	1830	1830	634	7	1168	21
+LTP_08_2023 (our460-substituted)	V1-V2	within95	1829	1829	793	389	501	146
+LTP_08_2023 (our460-substituted)	V1-V2	closest	1829	1829	793	389	501	146
+LTP_08_2023 (our460-substituted)	V1-V3	within95	1830	1830	747	40	1009	34
+LTP_08_2023 (our460-substituted)	V1-V3	closest	1830	1830	747	40	1009	34
+LTP_08_2023 (our460-substituted)	V3	within95	1829	1829	647	0	1182	0
+LTP_08_2023 (our460-substituted)	V3	closest	1829	1829	647	0	1182	0
+LTP_08_2023 (our460-substituted)	V3-V4	within95	1828	1828	623	0	1205	0
+LTP_08_2023 (our460-substituted)	V3-V4	closest	1828	1828	623	0	1205	0
+LTP_08_2023 (our460-substituted)	V3-V5	within95	1826	1826	31	0	1794	1
+LTP_08_2023 (our460-substituted)	V3-V5	closest	1826	1826	31	0	1794	1
+LTP_08_2023 (our460-substituted)	V4	within95	1829	1829	4	0	1824	1
+LTP_08_2023 (our460-substituted)	V4	closest	1829	1829	4	0	1824	1
+LTP_08_2023 (our460-substituted)	V4-V5	within95	1827	1827	0	0	1826	1
+LTP_08_2023 (our460-substituted)	V4-V5	closest	1827	1827	0	0	1826	1
+LTP_08_2023 (our460-substituted)	V5-V6	within95	1825	1825	2	0	1819	4
+LTP_08_2023 (our460-substituted)	V5-V6	closest	1825	1825	2	0	1819	4
+LTP_08_2023 (our460-substituted)	V6	within95	1759	1759	572	2	1175	10
+LTP_08_2023 (our460-substituted)	V6	closest	1759	1759	572	2	1175	10
+LTP_08_2023 (stock)	full_length	within95	1830	1830	1325	264	142	99
+LTP_08_2023 (stock)	full_length	closest	1830	1830	1325	264	142	99

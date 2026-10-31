@@ -22,6 +22,7 @@ from Bio import Align
 
 import checks  # noqa: F401
 import lib
+import operons
 import schemas
 import snapshot
 import sources
@@ -61,9 +62,10 @@ def _b(x) -> str:
 # whose 16S assembled complete (an E. coli copy in a "Levilactobacillus tujiorum" type genome)
 # scores ~77% to the family and would otherwise be chosen as complete + ribovore-passing; a
 # taxon reclassified out of the family (Lachnospira rogosae, ~79%) has no genome to catch it and
-# must be stopped at the deposited-16S tier. The comparator is the independent, type-anchored
-# RefSeq NR_ Lactobacillaceae set already acquired for tier 3.
-FAMILY_FLOOR = 86.5  # Yarza 2014 Table 1: family-rank 16S identity boundary
+# must be stopped at the deposited-16S tier. The comparator is the independent RefSeq NR_
+# Lactobacillaceae type-strain set already acquired for tier 3. The family boundary has its one
+# definition, and its source, in version.py.
+FAMILY_BOUNDARY = version.FAMILY_BOUNDARY
 
 # vsearch computes the coherence identities that drive the contamination quarantine, and it
 # shells out from PATH, so a wrong version moves the scores and the quarantine set. The pinned
@@ -76,7 +78,7 @@ VSEARCH = ("vsearch", ["vsearch", "--version"], r"vsearch\s+v?(\d+\.\d+\.\d+)",
 
 def family_best_id(seq_by_sha: dict[str, str], workdir: str) -> dict[str, float]:
     """sha256 -> best % identity to the RefSeq NR_ Lactobacillaceae comparator. Within the
-    family a copy matches a congener far above FAMILY_FLOOR; a contaminant/out-of-family
+    family a copy matches a congener far above FAMILY_BOUNDARY; a contaminant/out-of-family
     sequence falls well below it."""
     if not seq_by_sha:
         return {}
@@ -152,8 +154,8 @@ def _nr_for_code(cid: int, code_row, nr: dict, idx) -> tuple[str, str] | None:
 
     A RefSeq NR_ record is admissible for a code only if the name it is filed under
     resolves to that code (never a substring), and the strain it names is one of the code's
-    LPSN type-strain designations. Absent a strain match, the record is not type-anchored
-    and the code abstains rather than accept an unverified sequence.
+    LPSN type-strain designations. Absent a strain match, the record is not shown to come from
+    the type strain, and the code abstains rather than accept an unverified sequence.
     """
     cid = int(cid)  # the codes table hands us a str; lookup_name returns an int. Compare as int.
     ts = code_row.type_strain_names
@@ -196,7 +198,7 @@ def _load_insdc_16s() -> dict | None:
 def _insdc_for_code(cid, code_row, insdc: dict) -> tuple[str, str] | None:
     """Re-verify the tier-4 record at consumption (recompute; do not trust metadata):
     the /strain must still intersect the code's LPSN type designations, and the sequence must
-    still clear the length floor and the deposited-record IUPAC cap."""
+    still clear the length threshold and the deposited-record IUPAC cap."""
     rec = insdc.get(str(cid))
     if rec is None:
         return None
@@ -223,8 +225,7 @@ def load_operon_seqs() -> dict[tuple[str, str, str], str]:
     seqs: dict[tuple[str, str, str], str] = {}
     tg = lib.read_table(f"{TABLES}/type_genomes.csv")
     tg = tg[tg["passes_mimag"] != "false"]  # admission gate: rejected genomes were never staged
-    work = os.environ.get("LTDB_SCRATCH", "/tmp/ltdb_operons")
-    os.makedirs(work, exist_ok=True)
+    work = lib.run_scratch("ltdb_emit_")
     for acc in lib.stable_sorted(set(tg["accession"])):
         pg = f"data/pgap/{acc}.rna.fna.gz"
         copies = op.pgap_copies(pg) if os.path.exists(pg) else []
@@ -273,18 +274,18 @@ def main() -> int:
     print("every re-extracted sequence hashes to the value operons.csv recorded")
 
     # ---- Guard A: screen every operon copy for family coherence. A single copy
-    # below the floor condemns the whole assembly (contamination is not guaranteed to stop at the
+    # below the family boundary condemns the whole assembly (contamination is not guaranteed to stop at the
     # 16S) -- it represents nothing here and must also be dropped from genome-level work (ANI/dDDH),
     # for which it is written to qc_contaminated_genomes.csv.
-    cwork = os.path.join(os.environ.get("LTDB_SCRATCH", "/tmp/ltdb_operons"), "coherence")
+    cwork = lib.run_scratch("ltdb_coherence_")
     coh = family_best_id({lib.sha256_seq(s): s for s in seqs.values()}, cwork)
     genome_min_coh: dict[str, float] = {}
     for (acc, _locus, _method), s in seqs.items():
         genome_min_coh[acc] = min(genome_min_coh.get(acc, 100.0), coh[lib.sha256_seq(s)])
-    contaminated = {acc for acc, v in genome_min_coh.items() if v < FAMILY_FLOOR}
+    contaminated = {acc for acc, v in genome_min_coh.items() if v < FAMILY_BOUNDARY}
     for acc in lib.stable_sorted(contaminated):
         print(f"  CONTAMINATED {acc}: an operon copy is {genome_min_coh[acc]:.1f}% to the family "
-              f"(< {FAMILY_FLOOR}); distrusting the whole assembly")
+              f"(< {FAMILY_BOUNDARY}); distrusting the whole assembly")
 
     by_code_genomes = collections.defaultdict(list)
     for r in tgen.itertuples(index=False):
@@ -394,9 +395,9 @@ def main() -> int:
         # (Lachnospira rogosae, ~79%), which has no genome for the per-copy screen to catch, is
         # kept out -- it falls through to abstention rather than pollute the reference.
         scoh = family_best_id({lib.sha256_seq(s): s}, cwork)[lib.sha256_seq(s)]
-        if scoh < FAMILY_FLOOR:
+        if scoh < FAMILY_BOUNDARY:
             tier2_fail.append((cid, c, f"LPSN 16S {key} is {scoh:.1f}% to the family "
-                                       f"(< {FAMILY_FLOOR}); not a Lactobacillaceae 16S"))
+                                       f"(< {FAMILY_BOUNDARY}); not a Lactobacillaceae 16S"))
             continue
         rows.append({
             "lpsn_id": cid, "name": c.name, "source": "lpsn_16s", "source_accession": key,
@@ -405,8 +406,9 @@ def main() -> int:
             "n_copies": "1", "intragenomic_spread": "", "sha256": lib.sha256_seq(s),
         })
 
-    # ---- tier 3: RefSeq NR_ curated 16S; tier 4: INSDC type-strain 16S. Both type-anchored:
-    #      the name resolves to the code (tier 3) or the /strain is a verified type designation.
+    # ---- tier 3: RefSeq NR_ curated 16S; tier 4: INSDC type-strain 16S. Both hold type-strain
+    #      records: tier 3 needs the name to resolve to the code and the strain to be one of its LPSN
+    #      type-strain designations, and tier 4 needs the /strain to be a verified type designation.
     nr = _load_refseq_nr()
     insdc = _load_insdc_16s()
 
@@ -445,15 +447,15 @@ def main() -> int:
                for r in rows}
     rep_coh = family_best_id({lib.sha256_seq(s): s for s in rep_seq.values()}, cwork)
     out_of_family = lib.stable_sorted(
-        (cid for cid, s in rep_seq.items() if rep_coh[lib.sha256_seq(s)] < FAMILY_FLOOR))
+        (cid for cid, s in rep_seq.items() if rep_coh[lib.sha256_seq(s)] < FAMILY_BOUNDARY))
     if out_of_family:
         raise lib.LactoError(
-            f"{len(out_of_family)} represented 16S are out-of-family (< {FAMILY_FLOOR}%): "
+            f"{len(out_of_family)} represented 16S are out-of-family (< {FAMILY_BOUNDARY}%): "
             + ", ".join(f"{cid}={rep_coh[lib.sha256_seq(rep_seq[cid])]:.1f}%" for cid in out_of_family[:5]))
-    print(f"    PASS  every represented 16S is family-coherent (>= {FAMILY_FLOOR}%)")
+    print(f"    PASS  every represented 16S is family-coherent (>= {FAMILY_BOUNDARY}%)")
     # non-vacuity: the guard must reject a known out-of-family sequence
     es = next(iter(dict(lib.read_fasta("data/qc/known_out_of_family_ecoli_16s.fasta")).values())).upper()
-    if family_best_id({lib.sha256_seq(es): es}, cwork)[lib.sha256_seq(es)] >= FAMILY_FLOOR:
+    if family_best_id({lib.sha256_seq(es): es}, cwork)[lib.sha256_seq(es)] >= FAMILY_BOUNDARY:
         raise lib.VacuousCheck("the family-coherence guard did not reject a known E. coli 16S; "
                                "it cannot be shown to catch a contaminant")
     print("    non-vacuous: the guard rejects a known E. coli 16S")

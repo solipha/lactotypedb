@@ -1,11 +1,11 @@
 metric,count,definition
 abstained_taxa,7,species with no usable type-strain 16S; each with a reason in database_ledger.csv
-autonym_sequences,11,nominotypical autonyms; each IS its species; already inside the species count
-heterotypic_subspecies_sequences,26,extra infraspecific taxa; fold into their species; NOT separate species
+autonym_sequences,11,nominotypical autonyms; each is its species; already inside the species count
+heterotypic_subspecies_sequences,26,extra infraspecific taxa; fold into their species; not separate species
 ledger_rows_total,467,represented sequences + abstained taxa
 plain_species_sequences,423,sequences labelled with a bare species name
 reference_16S_sequences,460,16S sequences in the reference = plain-species + autonyms + heterotypic subspecies
-species_level_taxa_total,441,TOTAL species-level taxa in scope = species with usable 16S + abstained
+species_level_taxa_total,441,total species-level taxa in scope = species with usable 16S + abstained
 species_with_usable_16S,434,distinct species represented in the reference
 stale_genus_synonyms,2,old-genus names folding to the current species; a naive subsp-strip double-counts these
-subspecies_labelled_entries,37,autonyms + heterotypic; NOT droppable subspecies
+subspecies_labelled_entries,37,autonyms + heterotypic; not droppable subspecies

@@ -11,8 +11,10 @@ file, then tampers the file and shows the read going to FAIL.
 
 from __future__ import annotations
 
+import atexit
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -23,6 +25,7 @@ import snapshot  # noqa: E402
 
 def main() -> int:
     tmp = tempfile.mkdtemp(prefix="ltdb_guard_snap_")
+    atexit.register(shutil.rmtree, tmp, True)
     src = os.path.join(tmp, "lpsn_raw.json")
     with open(src, "w", encoding="utf-8") as fh:
         fh.write('{"728": {"id": 728}}')

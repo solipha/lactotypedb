@@ -679,7 +679,7 @@ def _best_insdc_16s(ids: list[str], ts_norm: set[str]) -> tuple | None:
     """The best type-strain 16S among `ids`: prefer NCBI-flagged type material, then fewest
     IUPAC, then longest, then lowest accession. A record qualifies only if its /strain, split
     on ';,=', shares a >=4-char token with the code's LPSN type designations (exact normalised
-    intersection, never a substring), is at least the length floor, and is <= 1% IUPAC.
+    intersection, never a substring), is at least the length threshold, and is <= 1% IUPAC.
     """
     from operons import MIN_16S_LEN
 

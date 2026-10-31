@@ -11,7 +11,8 @@
 # not passed, so the tool applies its own.
 #
 # resolution   : classify each type strain's own region against the 460 -> can 16S resolve it to itself?
-# falsenovelty : classify the 10,329 ANI>=95 conspecifics (genome-truth species labels, non-type) ->
+# falsenovelty : classify the 10,329 ANI>=95 conspecifics; the scorers read the 9,952 non-type ones
+#                conspecific_benchmark.tsv marks, each against its closest type genome's species ->
 #                is the true species in the compatible set, or is it wrongly ruled out (false novelty)?
 #
 # Flag choices. --type_strain_fasta is the only flag that never downloads
@@ -53,7 +54,7 @@ JOBS=${JOBS:-20}
 CPUS=${CPUS:-3}   # unassign is single-threaded per cell (only vsearch --threads); more CELLS, not CPUs
 
 # --- preflight, able to FAIL (the row-validation fix must be the running build) ---------
-vsearch --version 2>&1 | grep -q 'v2\.31\.' || { echo "FATAL: vsearch not 2.31.x (row-validation fix)"; exit 1; }
+ltdb_check_vsearch "$(command -v vsearch)" > /dev/null || exit 1
 python - <<'PY' || exit 1
 import os, sys, unassigner
 p = os.path.join(os.path.dirname(unassigner.__file__), "align.py")

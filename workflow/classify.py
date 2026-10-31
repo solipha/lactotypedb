@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Classify wrapper around Unassigner (Tanes 2024).
 
-Runs `unassign` on the 460-species Lactobacillaceae type-strain reference and turns its
+Runs `unassign` on the 460-record Lactobacillaceae type-strain reference and turns its
 per-(query, type-strain) rule-out probabilities into a compatible set per query.
 
 Decision rule, from Tanes 2024 main text p.5. A species is compatible, meaning not ruled out, when

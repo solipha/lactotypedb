@@ -11,11 +11,11 @@ Imports master_provenance so the hashing and path logic are the code that wrote 
 """
 import csv
 import os
-import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import master_provenance as mp  # noqa: E402  (recomputes live fixed-input shas at import)
+import paths  # noqa: E402
 
 CL = mp.CL
 MASTER = f"{CL}/master_provenance.tsv"
@@ -62,12 +62,8 @@ def verify(rows):
 
 
 def live_vsearch_ok():
-    try:
-        out = subprocess.run(["vsearch", "--version"], capture_output=True, text=True).stderr \
-            or subprocess.run(["vsearch", "--version"], capture_output=True, text=True).stdout
-    except FileNotFoundError:
-        return False, "vsearch not on PATH"
-    return ("v2.31." in out), out.splitlines()[0] if out else "(no output)"
+    line, problem = paths.vsearch_problem("vsearch")
+    return problem is None, problem or line
 
 
 def main():

@@ -1,11 +1,11 @@
 #!/usr/bin/env python
 """Novelty screen -- the conservative novel-candidate screen.
 
-Runs Unassigner on the complete 460-species type-anchored Lactobacillaceae reference and reads its
+Runs Unassigner on the 460-record type-strain Lactobacillaceae reference and reads its
 compatible set per query into a novelty call. The novel-candidate signal is Unassigner's own "not
 assigned", an empty compatible set, from software "built to unassign, rather than assign" (Tanes
-2024). No floor and no model are added here. An empty set records that no described species could
-be matched, which is weaker than evidence for a new one, so the call is "candidate". The
+2024). No threshold and no model are added here. An empty set records that no described species
+could be matched, which is weaker than evidence for a new one, so the call is "candidate". The
 conservatism comes from Unassigner's beta-binomial and from the completeness of the reference: a
 species the reference does not hold produces an empty set for the same reason a genuinely new one
 does.
@@ -70,16 +70,16 @@ CLUSTERS_TSV = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cluster
 #
 # This does not license removing the 86.5% boundary from the recommended workflow, where it means
 # something else. There, step 1 decides family membership with dada2::assignTaxonomy against SILVA,
-# and 86.5% (Yarza 2014) is applied below that verdict, separating a candidate novel genus from an
-# exclusion. See FAMILY_FLOOR in classify_features_by_rank.py, which is the deposited rule. The
-# measurement above is why the verdict is step 1's rather than a threshold's, and it is not an
-# argument against the boundary in the role the workflow gives it.
+# and 86.5% (Yarza 2014) is applied below that verdict, separating a candidate undescribed
+# genus-level unit from an exclusion. See FAMILY_BOUNDARY in classify_features_by_rank.py, which is
+# the deposited rule. The measurement above is why the verdict is step 1's rather than a
+# threshold's, and it is not an argument against the boundary in the role the workflow gives it.
 
 
 def family_membership(query_fasta, reference, min_qcov=0.9):
     """Best gap-inclusive (iddef 1) identity per query over >=min_qcov of the query.
-    Returns {query_id: best_pct_id}. It reports EVIDENCE, not a verdict: there is no family
-    floor to threshold against (see the header), so an in_family boolean would be a claim the
+    Returns {query_id: best_pct_id}. It reports evidence and no verdict. No identity value separates
+    the family from its sisters (see the header), so an in_family boolean would be a claim the
     measurement refutes.
 
     This is the identity over >=90% of the query, not a full-length projection. For a 250 bp V4

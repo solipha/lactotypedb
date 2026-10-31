@@ -37,6 +37,8 @@ python3 validation/guard_manifest.py --self-test
 echo
 python3 validation/guard_reproduce.py --self-test
 echo
+python3 validation/guard_conspecific_benchmark.py
+echo
 # guard_unassigner_patch_inert.py is deliberately not run here. It imports and executes the
 # amplicon classifier's tools, which live in the ltdb_classifier environment rather than this one,
 # and it needs a checkout of the pinned unassigner commit. Run it there:
@@ -45,7 +47,11 @@ echo
 echo "note: guard_unassigner_patch_inert.py runs under ltdb_classifier; see validation/README.md"
 echo
 echo "=================== shipped harnesses (src/) ========================="
-python3 src/test_lib.py >/dev/null && echo "src/test_lib.py: OK (primitives FAIL+PASS)"
-python3 src/checks.py --fail >/dev/null && echo "src/checks.py --fail: OK (every registered check fires FAIL)"
+# Each harness's exit status is read directly. Under set -e, `cmd && echo` does not stop the script
+# when cmd fails, and the run would end with the line below.
+python3 src/test_lib.py >/dev/null || { echo "FAIL: src/test_lib.py" >&2; exit 1; }
+echo "src/test_lib.py: OK (primitives FAIL+PASS)"
+python3 src/checks.py --fail >/dev/null || { echo "FAIL: src/checks.py --fail" >&2; exit 1; }
+echo "src/checks.py --fail: OK (every registered check fires FAIL)"
 echo
 echo "all guards passed: correct on real data, and each proven able to go to FAIL."

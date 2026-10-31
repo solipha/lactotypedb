@@ -277,9 +277,11 @@ def parse_organism(organism: str) -> str | None:
     """Parse the name structurally from the raw `Organism` string.
 
     `Organism` is '<Genus> <species>[ subsp. <x>][ <strain string>] (firmicutes)'. The
-    strain string is never parsed; it is discarded. Returns None for anything that is not
-    a binomial: 'Candidatus ...', '[Lactobacillus] timonensis', 'Lactobacillus sp. X',
-    'uncultured Lactobacillus', 'Lactobacillaceae bacterium'.
+    strain string is never parsed; it is discarded. Returns None where the first two words are not
+    a capitalised word and a lower-case epithet: 'Candidatus ...', '[Lactobacillus] timonensis',
+    'Lactobacillus sp. X', 'uncultured Lactobacillus'. A string of that shape that is no name,
+    such as 'Lactobacillaceae bacterium', is returned as it stands, and the LPSN lookup finds no
+    record for it.
     """
     o = _ORGANISM_SUFFIX.sub("", organism)
     t = o.split()
@@ -366,7 +368,7 @@ def classify(rec: dict, idx: LpsnIndex) -> Verdict:
 
     if cls == "heterotypic_synonym_type":
         # NCBI itself says this is type material of a *different* strain.
-        return Verdict("non_type", "heterotypic synonym type material (NCBI enum)", cid, "heterotypic")
+        return Verdict("non_type", schemas.HET_ENUM_REASON, cid, "heterotypic")
     if cls == "non_type":
         return Verdict("non_type", "not type material", cid, "")
 
@@ -377,9 +379,11 @@ def classify(rec: dict, idx: LpsnIndex) -> Verdict:
     for i in ids:
         ts_n |= type_strain_names(idx.recs[i])
 
-    # Order matters: an autonym-folded name resolves to ids that already contain `cid`,
-    # so testing `cid in ids` first would report 'self' and hide that a fold occurred.
-    if how == "autonym_fold":
+    # A folded name resolves to the ids of its species. Where those ids contain `cid`, the fold
+    # reached the correct name itself, and the fold is recorded before the `cid in ids` test, which
+    # would report 'self'. Where they do not, the folded species is a synonym of `cid`, and the
+    # type-strain test below decides between homotypic and heterotypic, as for an exact name.
+    if how == "autonym_fold" and cid in ids:
         return Verdict("type", "type material recovered by autonym fold", cid, "autonym_fold")
     if cid in ids:
         return Verdict("type", "type material for its own name", cid, "self")
@@ -392,7 +396,7 @@ def classify(rec: dict, idx: LpsnIndex) -> Verdict:
     if ts_n & ts_c:
         return Verdict("type", "type material for a homotypic synonym's correct name", cid, "homotypic")
     return Verdict(
-        "non_type", "type material filed under a heterotypic synonym name", cid, "heterotypic"
+        "non_type", schemas.HET_NAME_REASON, cid, "heterotypic"
     )
 
 

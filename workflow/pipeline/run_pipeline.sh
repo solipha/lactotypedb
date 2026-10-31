@@ -6,15 +6,20 @@
 #   stage 3  novelty cascade + de novo clustering (vsearch)
 #
 # Stage 1 dominates the runtime and is chunked across processes. Features are classified
-# independently, so the chunk boundary does not enter the classification, and chunking was verified
-# to change no family verdict and no genus call. A fixed thread count per process is used because it
-# runs faster than handing every core to one process. It does not make the output byte-identical,
-# and across machines it cannot.
+# independently, but dada2's bootstrap draws depend on which features share a chunk, so the chunking
+# changes bootstrap values and, at the minBoot thresholds, some family verdicts and genus calls.
+# workflow/case_food/README.md gives the measured effect on the worked example, and the chunking is
+# part of a run's configuration. A fixed thread count per process is used because it runs faster
+# than handing every core to one process. Repeat runs, at the same or a different thread count,
+# differ in the bootstrap values of a few features by one point and changed no verdict, so the
+# stage 1 table is not byte-identical between runs, and across machines it cannot be.
 #
 # Usage:
 #   run_pipeline.sh --input <features.fasta> --outdir <dir>
 #                   [--chunks N] [--threads-per-chunk 8] [--stage2-jobs 8]
 #                   [--multicopy <fa>] [--conspecific <fa>] [--abundance <tsv>]
+#                   [--chimera-calls <tsv>] [--abstaining <csv>]
+#                   [--silva-trainset <silva_nr99_v138.2_toGenus_trainset.fa.gz>]
 set -euo pipefail
 
 BIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -44,10 +49,13 @@ MULTICOPY=""; CONSPECIFIC=""; ABUNDANCE=""
 # the record had to be produced by a hand invocation (the code that ran is not the code
 # in the repository). Both are passed through unchanged; stage 3 refuses filter g without --featregion.
 FALLBACK=""; FEATREGION=""
-# Two-machine split. Stage 1 is the only splittable part: features are classified independently, and
-# chunking was verified not to change any family verdict or genus call. Stages 2 and 3 need the MERGED
+# Stage 3's filter a reads the per-variant calls of pipeline/chimera_screen.py, and its per-candidate
+# fallback record reads the release ledger's abstained names. Both pass through unchanged.
+CHIMERA_CALLS=""; ABSTAINING=""
+# Two-machine split. Stage 1 is the only splittable part, because features are classified
+# independently, and the chunking is part of the run's configuration (see the header). Stages 2 and 3 need the MERGED
 # stage-1 table (stage 2 must see every in_family feature at once) and run on one host.
-STAGE1_ONLY=0; FROM_STAGE1=""
+STAGE1_ONLY=0; FROM_STAGE1=""; SILVA_TRAINSET=""
 # Stage 3 flags novel candidates that sit far from every type strain, i.e. features stage 1 may have
 # admitted to the family in error. It is the same 460-sequence reference stage 2 rules out against.
 # Resolved from this repository rather than from a literal home directory. The reference ships here, so a
@@ -57,13 +65,14 @@ TYPESTRAINS="$REPO/outputs/classifier/db/unassigner_species.fasta"
 # path: a hardcoded path that happens to exist on another machine would run an unvalidated build silently.
 RSCRIPT=""
 ENVNAME=""
+mapfile -t CONDA_ROOTS < <(ltdb_conda_roots)
 for e in ${LTDB_DADA2_ENVS:-dada2}; do
-  for root in "$HOME/miniforge3" "$HOME/miniconda3"; do
+  for root in "${CONDA_ROOTS[@]}"; do
     [ -z "$RSCRIPT" ] && [ -x "$root/envs/$e/bin/Rscript" ] && RSCRIPT="$root/envs/$e/bin/Rscript"
   done
 done
 for e in ${LTDB_CLASSIFIER_ENVS:-ltdb_classifier}; do
-  for root in "$HOME/miniforge3" "$HOME/miniconda3"; do
+  for root in "${CONDA_ROOTS[@]}"; do
     [ -z "$ENVNAME" ] && [ -x "$root/envs/$e/bin/python" ] && ENVNAME="$e"
   done
 done
@@ -83,25 +92,35 @@ while [ $# -gt 0 ]; do
     --abundance)         ABUNDANCE=$2; shift 2 ;;
     --fallback)          FALLBACK=$2; shift 2 ;;
     --featregion)        FEATREGION=$2; shift 2 ;;
+    --chimera-calls)     CHIMERA_CALLS=$2; shift 2 ;;
+    --abstaining)        ABSTAINING=$2; shift 2 ;;
     --typestrains)       TYPESTRAINS=$2; shift 2 ;;
     --rscript)           RSCRIPT=$2; shift 2 ;;
     --env)               ENVNAME=$2; shift 2 ;;
     --stage1-only)       STAGE1_ONLY=1; shift ;;
     --from-stage1)       FROM_STAGE1=$2; shift 2 ;;
+    --silva-trainset)    SILVA_TRAINSET=$2; shift 2 ;;
     *) echo "unknown argument: $1" >&2; exit 2 ;;
   esac
 done
 [ -n "$INPUT" ] && [ -n "$OUTDIR" ] || { echo "--input and --outdir are required" >&2; exit 2; }
 [ -s "$INPUT" ] || { echo "FATAL: input missing or empty: $INPUT" >&2; exit 1; }
-[ -x "$RSCRIPT" ] || { echo "FATAL: no dada2 Rscript found on $(hostname); pass --rscript" >&2; exit 1; }
-[ -n "$ENVNAME" ] || { echo "FATAL: no unassigner env found on $(hostname); pass --env" >&2; exit 1; }
+[ -x "$RSCRIPT" ] || {
+  echo "FATAL: no Rscript in a conda environment named ${LTDB_DADA2_ENVS:-dada2} under ${CONDA_ROOTS[*]} on $(hostname)." >&2
+  echo "       Name the environment with LTDB_DADA2_ENVS, or pass --rscript <path>." >&2; exit 1; }
+[ -n "$ENVNAME" ] || {
+  echo "FATAL: no conda environment named ${LTDB_CLASSIFIER_ENVS:-ltdb_classifier} under ${CONDA_ROOTS[*]} on $(hostname)." >&2
+  echo "       Build it with workflow/env/build_env.sh, or name it with LTDB_CLASSIFIER_ENVS or --env." >&2; exit 1; }
 
-# Assert the TOOL VERSIONS, not just that the binaries exist. The whole validation record is tied to these.
-"$RSCRIPT" -e 'q <- function(m) { cat("FATAL:", m, "\n"); quit(status=1) }
-  v <- as.character(packageVersion("dada2")); r <- paste(R.version$major, R.version$minor, sep=".")
-  if (v != "1.38.0") q(paste("dada2", v, "!= 1.38.0 (the validated build)"))
-  if (r != "4.5.3")  q(paste("R", r, "!= 4.5.3 (the validated build)"))
-  cat("  guard: dada2", v, "/ R", r, "\n")' || exit 1
+# Assert the tool versions from the line the interpreter prints, not from its exit status. The whole
+# validation record is tied to these versions. An interpreter that runs nothing and exits 0, such as
+# /bin/true, prints no line and stops here, as a wrong version does.
+DADA2_PIN="1.38.0"; R_PIN="4.5.3"   # the validated build
+RVER=$("$RSCRIPT" -e 'cat(sprintf("dada2 %s R %s.%s\n", as.character(packageVersion("dada2")), R.version$major, R.version$minor))' 2>/dev/null || true)
+[ "$RVER" = "dada2 $DADA2_PIN R $R_PIN" ] || {
+  echo "FATAL: $RSCRIPT reports '${RVER:-no version line}'; the validated build is dada2 $DADA2_PIN with R $R_PIN." >&2
+  echo "       Check with: $RSCRIPT -e 'packageVersion(\"dada2\")'" >&2; exit 1; }
+echo "  guard: dada2 $DADA2_PIN / R $R_PIN"
 mkdir -p "$OUTDIR"
 
 count_fasta () {
@@ -132,7 +151,7 @@ if [ -z "$FROM_STAGE1" ]; then
 mkdir -p "$OUTDIR/stage1"
 if [ "$CHUNKS" -le 1 ]; then
   "$RSCRIPT" "$BIN/stage1_classify.R" --input "$INPUT" --outdir "$OUTDIR/stage1" \
-      --threads "$TPC"
+      --threads "$TPC" ${SILVA_TRAINSET:+--reference "$SILVA_TRAINSET"}
   cp "$OUTDIR/stage1/stage1.tsv" "$OUTDIR/stage1_all.tsv"
 else
   mkdir -p "$OUTDIR/stage1/chunks"
@@ -180,7 +199,7 @@ else
     done
     n_run=$((n_run+1))
     "$RSCRIPT" "$BIN/stage1_classify.R" --input "$f" --outdir "$OUTDIR/stage1" \
-        --chunk "$id" --threads "$TPC" \
+        --chunk "$id" --threads "$TPC" ${SILVA_TRAINSET:+--reference "$SILVA_TRAINSET"} \
         > "$OUTDIR/stage1/$id.log" 2>&1 &
     pids+=($!)
     # Let this process reach its working set before admitting the next, so the memory check above sees
@@ -233,7 +252,7 @@ fi
 # Stage 3 takes its sequences from the ORIENTED stage-2 file, not from the raw input. Its candidate
 # set is the stage-2 not_assigned subset, which is a subset of in_family, so the oriented file covers every
 # sequence it needs. Passing "$INPUT" here would hand stage 3 un-oriented sequences and silently reinstate
-# the plus-strand-only defect in the chimera, multi-copy, conspecific and family-floor searches, none of
+# the plus-strand-only defect in the chimera, multi-copy, conspecific and type-strain identity searches, none of
 # which can be repaired by a flag (--uchime_denovo takes no --strand option).
 "$BIN/stage3_novelty.sh" --stage2 "$OUTDIR/stage2/stage2_summary.tsv" \
     --fasta "$OUTDIR/stage2/in_family.oriented.fasta" \
@@ -243,22 +262,17 @@ fi
     ${ABUNDANCE:+--abundance "$ABUNDANCE"} \
     ${FALLBACK:+--fallback "$FALLBACK"} \
     ${FEATREGION:+--featregion "$FEATREGION"} \
+    ${CHIMERA_CALLS:+--chimera-calls "$CHIMERA_CALLS"} \
+    ${ABSTAINING:+--abstaining "$ABSTAINING"} \
     ${TYPESTRAINS:+--typestrains "$TYPESTRAINS"}
 
 ## ------------------------------------------------------------------ combined report
-# Resolve the interpreter before the heredoc. The previous form was
-#   "$HOME/.../dada2/bin/python" - "$OUTDIR" 2>/dev/null || python3 - "$OUTDIR" <<'PY'
-# in which the here-document binds to the second command alone, so the first reads its program from the
-# script's own stdin. It survived solely because the dada2 env is R-only and has no bin/python, making
-# the first command fail 127 every time; the day a python lands in that env the first command reads an
-# empty program, exits 0, and the `||` short-circuits, so the summary is never written and neither
-# reconciliation below ever runs -- silently, with 2>/dev/null hiding the reason
-# Verified 2026-07-29. Choose the interpreter first, then run exactly one command.
-PYBIN=""
-for cand in "$HOME/miniconda3/envs/dada2/bin/python" "$HOME/miniforge3/envs/dada2/bin/python" python3; do
-  if command -v "$cand" >/dev/null 2>&1; then PYBIN=$(command -v "$cand"); break; fi
-done
-[ -n "$PYBIN" ] || { echo "FATAL: no python found for the cross-stage reconciliation report" >&2; exit 1; }
+# The report runs under the python of the classifier environment resolved above, chosen before the
+# here-document and run as exactly one command. A fallback written as `a - <<'PY' || b - <<'PY'`
+# binds the here-document to the second command alone, so the first would read its program from
+# the script's own stdin.
+PYBIN="$(ltdb_env_bin "$ENVNAME")/python"
+[ -x "$PYBIN" ] || { echo "FATAL: no python in the $ENVNAME environment for the cross-stage reconciliation report" >&2; exit 1; }
 "$PYBIN" - "$OUTDIR" <<'PY'
 import csv, os, sys
 d = sys.argv[1]
@@ -297,14 +311,24 @@ PY
   printf 'pipeline\tlactotypedb_workflow\n'
   printf 'input\t%s\n' "$(readlink -f "$INPUT")"
   printf 'input_features\t%s\n' "$N_INPUT"
-  printf 'chunks\t%s\n' "$CHUNKS"
-  printf 'threads_per_chunk\t%s\n' "$TPC"
+  # A run from an adopted stage 1 table records that table, because its batching is not this run's.
+  if [ -n "$FROM_STAGE1" ]; then
+    printf 'stage1_adopted\t%s\n' "$(readlink -f "$FROM_STAGE1")"
+    printf 'stage1_adopted_sha256\t%s\n' "$(sha256sum < "$OUTDIR/stage1_all.tsv" | cut -d' ' -f1)"
+  else
+    printf 'chunks\t%s\n' "$CHUNKS"
+    printf 'threads_per_chunk\t%s\n' "$TPC"
+  fi
   printf 'host\t%s\n' "$(hostname)"
   printf 'rscript_resolved\t%s\n' "$RSCRIPT"
   printf 'unassigner_env\t%s\n' "$ENVNAME"
   printf 'elapsed_seconds\t%s\n' "$(( $(date +%s) - START ))"
 } > "$OUTDIR/pipeline.provenance.tsv"
-for p in "$OUTDIR"/stage1/*.provenance.tsv "$OUTDIR"/stage2/stage2.provenance.tsv "$OUTDIR"/stage3/stage3.provenance.tsv; do
+# A run from an adopted stage 1 table runs no stage 1, so a stage 1 record in its folder is an earlier
+# run's and is left out.
+S1_PROV=()
+[ -n "$FROM_STAGE1" ] || S1_PROV=("$OUTDIR"/stage1/*.provenance.tsv)
+for p in "${S1_PROV[@]+"${S1_PROV[@]}"}" "$OUTDIR"/stage2/stage2.provenance.tsv "$OUTDIR"/stage3/stage3.provenance.tsv; do
   [ -s "$p" ] && { printf '\n# %s\n' "$(basename "$p")" >> "$OUTDIR/pipeline.provenance.tsv"; cat "$p" >> "$OUTDIR/pipeline.provenance.tsv"; }
 done
 

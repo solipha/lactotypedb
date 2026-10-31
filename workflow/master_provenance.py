@@ -40,7 +40,9 @@ CL = us.CL                               # the classifier output root, resolved 
 LTP = us.paths.LTP_RAW
 HERE = os.path.dirname(os.path.abspath(__file__))
 UPATH = os.path.dirname(importlib.import_module("unassigner").__file__)
-EXPECTED_N = {"resolution": 460, "falsenovelty": 10329}  # queries with a ground-truth mapping
+# Queries with a ground-truth mapping: the 460 type strains, and the benchmark rows unified_score
+# reads from conspecific_benchmark.tsv.
+EXPECTED_N = {"resolution": 460, "falsenovelty": len(us.BENCHMARK)}
 
 
 @functools.lru_cache(maxsize=None)
@@ -73,7 +75,9 @@ def nrows(fp):
 
 VSEARCH = "2.31.0"
 ALIGN_SHA = sha(f"{UPATH}/align.py")
-GROUND_SHA = sha(f"{CL}/canonical_species.tsv") + "+" + sha(f"{CL}/canonical_label_map.tsv")
+# The false-novelty ground truth is the benchmark table, so its hash is part of the ground truth.
+GROUND_SHA = "+".join(sha(f"{CL}/{f}") for f in ("canonical_species.tsv", "canonical_label_map.tsv",
+                                                 "validation/conspecific_benchmark.tsv"))
 SCORER_SHA = sha(f"{HERE}/unified_score.py") + "+" + sha(f"{HERE}/species_rank.py")
 GG_KNOWN_SHA = "cfe28f439413"  # gg_mismatch_raw.tsv, recorded from the run rather than read locally
 

@@ -3,15 +3,15 @@
 
     python nearest_type_strain.py <stage3_dir> <reference_fasta> <region> <out_tsv>
 
-This is a separate step because stage 3 runs the same search for its family-floor flag but asks
+This is a separate step because stage 3 runs the same search for its low-identity flag but asks
 vsearch for `query+id` only. The identity alone answers "how far from anything described". It
 cannot answer "what does it sit next to", which is the question that decides where to look for the
 organism. This runs the same search with the target retained.
 
 The identity of the two searches is asserted in code rather than stated here. Every parameter below
-is copied from `stage3_novelty.sh`'s family-floor block (`--id 0.0 --maxaccepts 0 --maxrejects 0
+is copied from `stage3_novelty.sh`'s type-strain identity block (`--id 0.0 --maxaccepts 0 --maxrejects 0
 --top_hits_only`), and the per-feature best identity this run computes is checked against the value
-stage 3 deposited in `floor_identity.tsv`. A disagreement means the two searches are not the same
+stage 3 deposited in `type_strain_identity.tsv`. A disagreement means the two searches are not the same
 search and the run stops, which is what makes this a check rather than a second opinion
 
 `--id 0.0` is not a threshold. It is the absence of one: the flag exists to surface distant
@@ -41,7 +41,7 @@ import paths  # noqa: E402
 import attribution as H  # noqa: E402  (the attribution rule, imported not re-implemented)
 from classify_features_by_rank import CANON_TSV  # noqa: E402
 
-# Copied from stage3_novelty.sh's family-floor block. Named here so the two can be diffed.
+# Copied from stage3_novelty.sh's type-strain identity block. Named here so the two can be diffed.
 VSEARCH_FIELDS = "query+target+id"
 VSEARCH_ARGS = ["--id", "0.0", "--maxaccepts", "0", "--maxrejects", "0", "--top_hits_only"]
 
@@ -82,22 +82,16 @@ def main():
                     help="vsearch binary (default: the one on PATH); its version is checked")
     a = ap.parse_args()
 
-    # vsearch writes its banner to stderr on some builds and stdout on others, so both are read
-    # rather than one being assumed. An empty banner means the probe was malformed or the binary is
-    # absent. The run stops there rather than passing an empty string into the version test.
-    probe = run([a.vsearch, "--version"])
-    banner = (probe.stderr or "") + (probe.stdout or "")
-    lines = [ln for ln in banner.splitlines() if ln.strip()]
-    if not lines:
-        sys.exit(f"FATAL: {a.vsearch} --version produced no output on either stream")
-    ver = lines[0]
-    if "v2.31." not in ver:
-        sys.exit(f"FATAL: vsearch must be 2.31.x, found: {ver!r}")
+    # The run stops unless the binary is the vsearch src/version.py pins.
+    ver = paths.check_vsearch(a.vsearch)
     print(f"  guard: {ver}")
 
     cand = os.path.join(a.stage3_dir, "candidates.fasta")
-    floor = os.path.join(a.stage3_dir, "floor_identity.tsv")
-    for p in (cand, floor, a.reference_fasta):
+    ident_fp = os.path.join(a.stage3_dir, "type_strain_identity.tsv")
+    if not os.path.exists(ident_fp):
+        # A stage 3 directory written by the first release holds the same table as floor_identity.tsv.
+        ident_fp = os.path.join(a.stage3_dir, "floor_identity.tsv")
+    for p in (cand, ident_fp, a.reference_fasta):
         if not os.path.exists(p) or os.path.getsize(p) == 0:
             sys.exit(f"FATAL: required input missing or empty: {p}")
 
@@ -108,7 +102,7 @@ def main():
 
     mine = best_per_query(hits)
     theirs = {}
-    with open(floor) as fh:
+    with open(ident_fp) as fh:
         for line in fh:
             p = line.rstrip("\n").split("\t")
             if len(p) >= 2:
@@ -125,7 +119,7 @@ def main():
                  f"{len(only_theirs)} e.g. {sorted(only_theirs)[:3]}")
     bad = [(q, mine[q][0], theirs[q]) for q in sorted(mine) if abs(mine[q][0] - theirs[q]) > 0.05]
     if bad:
-        sys.exit(f"FATAL: {len(bad)} feature(s) disagree with stage 3's own family-floor identity, "
+        sys.exit(f"FATAL: {len(bad)} feature(s) disagree with stage 3's own type-strain identity, "
                  f"e.g. {bad[:3]}. The two searches are not the same search, so the target names "
                  f"below do not belong to the identities stage 3 published.")
     print(f"  check: {len(mine)} candidates, best identity agrees with stage 3 on every one")

@@ -7,12 +7,14 @@ false-novelty scorer folded "ambiguous set that contains the truth" into `correc
 while b4_score.py kept `ambiguous` separate (4 categories). One comparison table needs one scheme.
 The 4-category scheme is applied on both axes, being the more granular one and covering every query:
 
-    correct1   : compatible set == {expected}                (resolved, right)
+    correct1   : compatible set == {one own species}         (resolved, right)
     wrong1     : compatible set == {one other species}       (resolved, wrong = misassignment)
     ambiguous  : |compatible set| >= 2                        (could not resolve to one)
     none       : compatible set is empty                      (novel on false-novelty; no call on resolution)
 
-plus expected_in_set = the count where the truth is anywhere in the set (any size), for context.
+plus expected_in_set = the count where an own species is anywhere in the set (any size), for context.
+A query's own species is the expected species below, and on the falsenovelty axis also every other
+species whose type genome lies within 95% ANI of its assembly.
 
 Compatible set per method, from raw:
   UNASSIGNER : per-query rows of unassigner_output.tsv; a species is compatible iff
@@ -22,13 +24,24 @@ Compatible set per method, from raw:
 
 EXPECTED (ground truth):
   resolution   : accession -> canonical binomial (canonical_species.tsv)
-  falsenovelty : conspecific label -> canonical binomial (canonical_label_map.tsv); for Unassigner
-                 cells whose per-query file carries only the query_id, the id->label map is rebuilt
-                 from the conspecific FASTA headers.
+  falsenovelty : the non-type conspecific benchmark (validation/conspecific_benchmark.tsv, written by
+                 build_conspecifics.py --benchmark). A query is scored only if its row reads
+                 benchmark=yes, and its expected species is that of the type genome closest to it by
+                 ANI, through canonical_label_map.tsv. A query from a type-material or quarantined
+                 assembly, or one the table does not hold, is left out of every method's denominator
+                 alike, whatever label the method's own output file carries. The query's own species
+                 are every species whose type genome lies within 95% ANI of its assembly (the table's
+                 species_within_95), so a set of exactly one of them is correct1, and
+                 expected_in_set counts a set holding any of them. score_cell(..., closest_only=True)
+                 takes the closest type genome's species alone, for the sensitivity analysis.
 
-Nomenclature reconciliation (LTP carries 3-year-old names): a call counts as hitting the expected
-species if the binomials agree after subspecies collapse, OR the epithet agrees and the epithet is
-not shared across genera in the roster (the genus-transfer case, e.g. Lactobacillus->Lacticaseibacillus).
+    python3 unified_score.py [--out <table>]     (default: outputs/classifier/supplementary_comparison.tsv)
+
+Nomenclature reconciliation (LTP carries 3-year-old names): every called name is first read as the
+correct name the release's synonyms table gives it, where it is a homotypic or heterotypic synonym in
+the snapshot, and then folded to species rank. A call counts as hitting the expected species if the
+binomials agree, OR the epithet agrees and the epithet is not shared across genera in the roster
+(the genus-transfer case, e.g. Lactobacillus->Lacticaseibacillus).
 """
 import collections
 import csv
@@ -45,6 +58,29 @@ CUTOFF = 0.5
 HOME = os.path.expanduser("~")
 CL = paths.CLASSIFIER_OUT                # resolved from this repository, not from a home directory
 LEVELS = ["full_length", "V1-V2", "V1-V3", "V3", "V3-V4", "V3-V5", "V4", "V4-V5", "V5-V6", "V6"]
+
+# Every input main() and the module-level tables below read, named before any is read. A clone holds
+# the roster, the synonym table and the benchmark; the others are the scoring campaigns' outputs,
+# held outside the repository, and tables earlier steps write. A script importing this module checks
+# the inputs it needs itself, as sensitivity_ani_bound.py does.
+REQUIRED = [
+    (f"{CL}/canonical_species.tsv", None, "the canonical species roster"),
+    (f"{CL}/canonical_label_map.tsv", None, "the label map workflow/build_canonical_species.py writes"),
+    (os.path.join(paths.DB_OUTPUT_ROOT, "tables", "synonyms.csv"), None, "the release's synonym table"),
+    (f"{CL}/validation/conspecific_benchmark.tsv", None, "the conspecific benchmark"),
+    (paths.MATRIX_OUT, "LTDB_MATRIX_OUT", "the per-query outputs of the LactoTypeDB scoring campaign"),
+    (paths.LTP_RAW, "LTDB_LTP_RAW", "the per-query outputs of the Living Tree Project scoring campaign"),
+    (f"{CL}/b3/dada2/dada2_raw.tsv", None, "the DADA2 calls against LactoTypeDB, from workflow/b3_dada2.R"),
+    (f"{CL}/method_matrix/dada2_ltp_raw.tsv", None,
+     "the DADA2 calls against LTP 08_2023, from workflow/method_ltp_dada2.R"),
+    (f"{CL}/b3/idtaxa/idtaxa_raw.tsv", None, "the IDTAXA calls against LactoTypeDB, from workflow/b3_idtaxa.R"),
+    (f"{CL}/method_matrix/idtaxa_stock_ltp_raw.tsv", None,
+     "the IDTAXA calls against LTP 08_2023, from workflow/method_ltp_idtaxa.R"),
+    (f"{CL}/method_matrix/idtaxa_sub_ltp_raw.tsv", None,
+     "the IDTAXA calls against LTP 08_2023 with LactoTypeDB substituted, from workflow/method_ltp_idtaxa.R"),
+]
+if __name__ == "__main__":
+    paths.require_inputs(REQUIRED)
 
 
 # collapse (species-rank fold) and epithet are imported from species_rank: one shared definition
@@ -63,6 +99,19 @@ _byep = collections.defaultdict(set)
 for b in OURS:
     _byep[epithet(b)].add(collapse(b).split()[0])
 HOMONYMS = {e for e, g in _byep.items() if len(g) > 1}
+
+# Synonym name -> correct name, for the synonyms whose correct name is in scope, from the release's
+# synonyms table. LTP 08_2023 files some species under names the snapshot treats as synonyms, for
+# example Companilactobacillus salsicarnum for C. mishanensis.
+with open(os.path.join(paths.DB_OUTPUT_ROOT, "tables", "synonyms.csv"), newline="") as _f:
+    SYN2CORRECT = {r["syn_name"]: r["correct_name"] for r in csv.DictReader(_f)
+                   if r["relation"] in ("homotypic", "heterotypic")}
+
+
+def species_of(name):
+    """The species, at species rank and under the snapshot's names, that a called name denotes."""
+    s = collapse(SYN2CORRECT.get(name, name))
+    return collapse(SYN2CORRECT.get(s, s))
 
 
 def hits(called, expected):
@@ -84,37 +133,49 @@ def parse_fasta_headers(fp):
     return ids
 
 
-# conspecific query_id -> canonical, rebuilt from the FASTA headers (for Unassigner falsenovelty cells)
-_CONSPEC = {}
-for fp in [f"{CL}/validation/family_conspecifics.fasta"] + \
-          [f"{CL}/validation/conspecific_regions/{lv}.fasta" for lv in LEVELS if lv != "full_length"]:
-    if os.path.exists(fp):
-        for qid, lab in parse_fasta_headers(fp).items():
-            b = LAB2SP.get(lab) or collapse(lab)
-            if b:
-                _CONSPEC[qid.split()[0]] = b
+# conspecific query_id -> canonical binomial of its closest type genome, and -> the canonical binomials
+# of every species whose type genome lies within 95% ANI of its assembly, for the benchmark's queries only
+BENCHMARK, WITHIN_95 = {}, {}
+with open(f"{CL}/validation/conspecific_benchmark.tsv", newline="") as _f:
+    for _r in csv.DictReader(_f, delimiter="\t"):
+        if _r["benchmark"] == "yes":
+            BENCHMARK[_r["seqid"]] = LAB2SP.get(_r["closest_species"]) or collapse(_r["closest_species"])
+            WITHIN_95[_r["seqid"]] = {LAB2SP.get(s) or collapse(s) for s in _r["species_within_95"].split(";") if s}
+if not BENCHMARK:
+    sys.exit("FATAL: conspecific_benchmark.tsv marks no query benchmark=yes")
+_outside = [q for q in BENCHMARK if BENCHMARK[q] not in WITHIN_95[q]]
+if _outside:
+    sys.exit(f"FATAL: {len(_outside)} benchmark rows whose closest species is not among species_within_95, "
+             f"for example {_outside[0]}")
 
 
 def expected_for(axis, qid, label=None, given=None):
+    if axis == "falsenovelty":
+        return BENCHMARK.get(qid.split()[0])
     if given:
         return given
     if axis == "resolution":
         return ACC2SP.get(qid)
     if label:
         return LAB2SP.get(label) or collapse(label)
-    return _CONSPEC.get(qid)
+    return None
 
 
-def score_cell(rows_qid_to_set, axis):
-    """rows_qid_to_set: {qid: (expected, compatible_set)}. Returns the 4 counts + expected_in_set."""
+def score_cell(rows_qid_to_set, axis, closest_only=False, within=None):
+    """rows_qid_to_set: {qid: (expected, compatible_set)}. Returns the 4 counts + expected_in_set.
+    On the falsenovelty axis a query's own species are those `within` maps it to, WITHIN_95 unless
+    the caller passes the map of its own sequences, or with closest_only the expected species alone."""
+    within = WITHIN_95 if within is None else within
     c = collections.Counter()
     ein = 0
     for qid, (exp, mset) in rows_qid_to_set.items():
-        # Count at species rank: two subspecies of one species are one compatible species to 16S,
-        # so the singleton ("resolved") test folds subspecies first. DADA2/IDTAXA
-        # sets carry no subspecies, so this is a no-op for them and changes only Unassigner cells.
-        cset = {collapse(m) for m in mset}
-        in_set = any(hits(m, exp) for m in cset)
+        # Count at species rank under the snapshot's names: each called name is read through the
+        # synonyms table, and two subspecies of one species are one compatible species to 16S, so the
+        # singleton ("resolved") test folds both first. The fold changes only Unassigner cells, whose
+        # sets carry subspecies; the synonym reading changes the cells of references with older names.
+        cset = {species_of(m) for m in mset}
+        own = {exp} if axis != "falsenovelty" or closest_only else within.get(qid.split()[0], {exp})
+        in_set = any(hits(m, e) for m in cset for e in own)
         if in_set:
             ein += 1
         if len(cset) == 0:
@@ -234,7 +295,7 @@ def read_unassigner_ltp(source):
                        f"{source}/{sub}/{base}")
 
 
-def main():
+def main(out=None):
     sources = []
     # Unassigner (both references)
     sources += list(read_unassigner_460(os.path.basename(paths.MATRIX_OUT)))
@@ -286,7 +347,7 @@ def main():
 
     out_rows.sort(key=lambda r: (r["axis"], r["method"], r["reference"], r["config"],
                                  LEVELS.index(r["region"]) if r["region"] in LEVELS else 99))
-    out = f"{CL}/supplementary_comparison.tsv"
+    out = out or f"{CL}/supplementary_comparison.tsv"
     with open(out, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(out_rows[0].keys()), delimiter="\t")
         w.writeheader(); w.writerows(out_rows)
@@ -301,4 +362,7 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    import argparse
+    _ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    _ap.add_argument("--out", default=None, help="write the table here instead of outputs/classifier/")
+    sys.exit(main(_ap.parse_args().out))

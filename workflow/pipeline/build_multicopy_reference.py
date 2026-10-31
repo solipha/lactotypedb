@@ -9,8 +9,22 @@ would have matched. Without this reference that artefact class is indistinguisha
 The operon table records a sha256 per operon. Every extracted sequence is hashed and compared against it,
 so a coordinate, strand or off-by-one error fails loudly instead of producing a plausible wrong sequence.
 
+A genome the build quarantined as contaminated is dropped whole. Its copies below the family boundary
+belong to another organism, and a variant matching one would be withdrawn as a further copy of a
+type-strain genome. The operon table holds a barrnap call beside the PGAP call of the same locus for
+some genomes, and both carry the same locus identifier. A barrnap record overlapping a PGAP record of
+the same genome, contig and strand is dropped, PGAP being the source the build prefers, so each locus
+is written once and each record identifier names one sequence. The PGAP call is kept where the
+barrnap call of the locus is longer; on the release's operon table that happens once, a PGAP call
+1,371 nt long against a barrnap call of 1,503 nt from the same start, and every amplicon region
+step 3 cuts lies within the shorter span. Each record is named <method>:<locus>|<accession>. PGAP and
+barrnap number the loci of a contig independently, so the method in the name keeps a barrnap locus
+PGAP did not call apart from a PGAP locus that carries the same number, and the run stops only where
+one name would still name two sequences.
+
 Usage:
-    build_multicopy_reference.py --operons <operons.csv> --genomes <dir> --out <fasta>
+    build_multicopy_reference.py --operons <operons.csv> --genomes <dir>
+                                 --quarantine <qc_contaminated_genomes.csv> --out <fasta>
                                  [--min-length 1000] [--keep-partial]
 """
 import argparse
@@ -57,6 +71,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--operons", required=True)
     ap.add_argument("--genomes", required=True)
+    ap.add_argument("--quarantine", required=True,
+                    help="the release's qc_contaminated_genomes.csv; every accession in it is dropped")
     ap.add_argument("--out", required=True)
     ap.add_argument("--min-length", type=int, default=1000)
     ap.add_argument("--keep-partial", action="store_true")
@@ -65,6 +81,14 @@ def main():
     with open(args.operons) as fh:
         rows = list(csv.DictReader(fh))
     print(f"  operon records: {len(rows)}")
+    with open(args.quarantine) as fh:
+        quarantined = {r["accession"] for r in csv.DictReader(fh)}
+    if not quarantined:
+        sys.exit(f"FATAL: {args.quarantine} lists no accession; the quarantine cannot be applied")
+    known = {r["accession"] for r in rows}
+    unknown = sorted(quarantined - known)
+    if unknown:
+        sys.exit(f"FATAL: quarantined accessions absent from the operon table: {unknown}")
 
     # Group by genome so each assembly is read from disk once.
     by_acc = {}
@@ -75,15 +99,29 @@ def main():
     written = 0
     sha_ok = sha_bad = 0
     skipped_partial = skipped_short = skipped_nogenome = skipped_nocontig = 0
+    skipped_quarantined = skipped_barrnap_of_pgap = 0
     bad_examples = []
+    names = set()
 
-    with open(args.out, "w") as out:
+    # The output is written to a temporary file and moved into place only after every check
+    # passes, so a run that stops leaves the previous reference untouched.
+    tmp = args.out + ".tmp"
+    with open(tmp, "w") as out:
         for acc in sorted(by_acc):
+            if acc in quarantined:
+                skipped_quarantined += len(by_acc[acc])
+                continue
             gpath = find_genome(args.genomes, acc)
             if gpath is None:
                 skipped_nogenome += len(by_acc[acc])
                 continue
             contigs = read_fasta(gpath)
+            # Only a PGAP record this run writes can stand in for a barrnap call of the same locus;
+            # a partial or short PGAP call leaves the barrnap copy as the locus's only record.
+            pgap_spans = [(r["contig"], r.get("strand"), int(r["start"]), int(r["end"]))
+                          for r in by_acc[acc] if r.get("extraction_method") == "pgap"
+                          and (args.keep_partial or str(r.get("is_partial", "")).lower() != "true")
+                          and int(r["length"]) >= args.min_length]
             for r in by_acc[acc]:
                 if not args.keep_partial and str(r.get("is_partial", "")).lower() == "true":
                     skipped_partial += 1
@@ -111,27 +149,42 @@ def main():
                         if len(bad_examples) < 3:
                             bad_examples.append(f"{acc} {r['locus']} recorded {recorded[:12]} live {live[:12]}")
                         continue
-                name = f"{r['locus']}|{acc}"
+                if r.get("extraction_method") == "barrnap" and any(
+                        c == contig and s == r.get("strand") and a <= end and start <= b
+                        for c, s, a, b in pgap_spans):
+                    skipped_barrnap_of_pgap += 1
+                    continue
+                name = f"{r['extraction_method']}:{r['locus']}|{acc}"
+                if name in names:
+                    out.close()
+                    os.remove(tmp)
+                    sys.exit(f"FATAL: record identifier {name} would name two sequences")
+                names.add(name)
                 species = (r.get("name") or "").strip()
                 out.write(f">{name} {species}\n")
                 for i in range(0, len(seq), 80):
                     out.write(seq[i:i + 80] + "\n")
                 written += 1
 
-    print(f"  extracted and sha-verified: {written}")
+    print(f"  records written: {written}")
     print(f"    sha256 match: {sha_ok}   MISMATCH: {sha_bad}")
     for b in bad_examples:
         print(f"      {b}")
-    print(f"  skipped -- partial: {skipped_partial}, shorter than {args.min_length}: {skipped_short}, "
-          f"genome absent: {skipped_nogenome}, contig absent: {skipped_nocontig}")
-    print(f"  wrote {args.out}")
+    print(f"  skipped -- quarantined genome: {skipped_quarantined}, partial: {skipped_partial}, "
+          f"shorter than {args.min_length}: {skipped_short}, barrnap call of a PGAP locus: "
+          f"{skipped_barrnap_of_pgap}, genome absent: {skipped_nogenome}, contig absent: {skipped_nocontig}")
+    print(f"  assemblies written: {len({n.split('|')[-1] for n in names})}")
 
     # A silent mismatch would mean the reference holds plausible but wrong sequences, which is worse than
     # having no reference at all: filter c would then remove genuine novelty.
     if sha_bad:
+        os.remove(tmp)
         sys.exit(f"FATAL: {sha_bad} extracted sequences do not match their recorded sha256")
     if written == 0:
+        os.remove(tmp)
         sys.exit("FATAL: no sequences extracted")
+    os.replace(tmp, args.out)
+    print(f"  wrote {args.out}")
 
 
 if __name__ == "__main__":

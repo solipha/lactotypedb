@@ -21,6 +21,7 @@ import os
 import shutil
 import sys
 import urllib.request
+import zlib
 
 import pandas as pd
 
@@ -83,8 +84,14 @@ def _md5_map(ftp_base: str) -> dict[str, str]:
 
 
 def _verify_gzip(path: str) -> None:
-    with gzip.open(path, "rb") as fh:
-        fh.read(4096)  # raises BadGzipFile on a truncated / html-error download
+    """Decompress the whole file. gzip checks the CRC and length at the end of the stream, so a
+    truncated download or an HTML error page raises here."""
+    try:
+        with gzip.open(path, "rb") as fh:
+            while fh.read(1 << 20):
+                pass
+    except (OSError, EOFError, zlib.error) as e:
+        raise lib.LactoError(f"{path}: not a complete gzip file ({type(e).__name__}: {e})") from e
 
 
 def _borrow_or_download(acc: str, paired: str, ftp_base: str, kind: str,
@@ -126,15 +133,26 @@ def _borrow_or_download(acc: str, paired: str, ftp_base: str, kind: str,
         if kind == "pgap":
             return None  # not every assembly has PGAP rna; barrnap will cover it
         raise lib.LactoError(f"{acc}: genome download failed: {e}") from e
+    # The download is written under a temporary name and moved into place only after NCBI's md5 and
+    # a full decompression pass, so a file that failed either check never sits where a later run
+    # would borrow it.
     dst = os.path.join(dst_dir, f"{acc}{suffix_dl}")
+    part = f"{dst}.part"
     os.makedirs(dst_dir, exist_ok=True)
-    with open(dst, "wb") as fo:
+    with open(part, "wb") as fo:
         fo.write(blob)
-    md5 = _md5_map(base).get(remote_fn)
-    if md5 is not None and _md5_of(dst) != md5:
-        os.unlink(dst)
-        raise lib.LactoError(f"{acc}: downloaded {remote_fn} md5 mismatch against NCBI's checksum")
-    _verify_gzip(dst)
+    try:
+        md5 = _md5_map(base).get(remote_fn)
+        if md5 is None:
+            raise lib.LactoError(f"{acc}: NCBI's md5checksums.txt lists no {remote_fn}, so the download "
+                                 f"cannot be verified")
+        if _md5_of(part) != md5:
+            raise lib.LactoError(f"{acc}: downloaded {remote_fn} md5 mismatch against NCBI's checksum")
+        _verify_gzip(part)
+    except Exception:
+        os.unlink(part)
+        raise
+    os.replace(part, dst)
     return {"accession": acc, "kind": kind, "origin": "downloaded",
             "path": dst, "sha256": lib.sha256_file(dst), "size_bytes": str(os.path.getsize(dst))}
 
@@ -179,9 +197,9 @@ def main() -> int:
         paired = paired_of(acc)
         g = _borrow_or_download(acc, paired, ftp, "genome", genomes, ".fna.gz", "_genomic.fna.gz")
         if g is None:
-            # the genome vanished from NCBI (a GenBank assembly can be replaced or suppressed):
-            # abstain it from the pool rather than hard-stop; its code falls back or abstains
-            # downstream. This keeps an update runnable when one assembly disappears.
+            # The assembly record carries no FTP path, which NCBI leaves on a suppressed or replaced
+            # assembly. The genome is abstained from the pool, and its code falls back or abstains
+            # downstream. A download that fails, or fails verification, stops the build instead.
             abstained.append(acc)
             continue
         rows.append(g); n_dl += g["origin"] == "downloaded"; n_borrow += g["origin"] != "downloaded"

@@ -8,15 +8,16 @@ A machine-readable citation is in [`CITATION.cff`](CITATION.cff), which GitHub r
 "Cite this repository" button. For licence and redistribution status, see
 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
-**Scope: tools and methods this repository uses, and nothing else.** A citation belongs here
-only if the database build or the amplicon workflow invokes the tool or applies the method,
-traceable to a line of code. Software is in section 2, reference data and taxonomic standards in
-section 3, and published methods and values the code applies in section 4. Background literature
-on *Lactobacillaceae* taxonomy and comparisons against other databases are out of scope and live
-with the article. Two further sets are deliberately out of scope here and cited where they are
-used: the published studies the worked examples re-analyse, in `workflow/case_food/README.md` and
-`workflow/case_parente/README.md`, and the alternative methods and references the method
-comparison scores against, in the scripts under `workflow/` that run it.
+**Scope: tools and methods this repository uses, and nothing else.** A citation belongs here only if
+the database build, the amplicon workflow or the supplementary analyses under
+`workflow/case_food/bin/` invoke the tool or apply the method, traceable to a line of code. Software
+is in section 2, reference data and taxonomic standards in section 3, and published methods and
+values the code applies in section 4. Background literature on *Lactobacillaceae* taxonomy and
+comparisons against other databases are out of scope and live with the article. Two further sets are
+deliberately out of scope here and cited where they are used: the published studies the worked
+examples re-analyse, in `workflow/case_food/README.md` and `workflow/case_parente/README.md`, and
+the alternative methods and references the method comparison scores against, in the scripts under
+`workflow/` that run it.
 
 ---
 
@@ -29,14 +30,17 @@ comparison scores against, in the scripts under `workflow/` that run it.
 
 **Software and database archive**
 
-> Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB v1.0.0: a type-strain 16S rRNA
-> reference database for *Lactobacillaceae* and its reproducible build pipeline. Zenodo.
-> DOI: [10.5281/zenodo.20673517](https://doi.org/10.5281/zenodo.20673517).
+> Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB: a type-strain 16S rRNA reference
+> database for the family *Lactobacillaceae*, version v1.1.0. Zenodo.
+> DOI: the version DOI of v1.1.0, given in [`CITATION.cff`](CITATION.cff).
 
-**Note.** That DOI is the version DOI of v1.0.0 and resolves to this archive alone. Zenodo also
-mints an all-versions DOI, which resolves to whichever version is latest; cite the version DOI
-where the exact archive matters, which is every case in which a result is reproduced. The article
-reference is filled in at acceptance. See [`ZENODO_MANIFEST.md`](ZENODO_MANIFEST.md).
+**Note.** That DOI is the version DOI of v1.1.0 and resolves to this archive alone. Release v1.1.0
+supersedes v1.0.0 (DOI [10.5281/zenodo.20673517](https://doi.org/10.5281/zenodo.20673517)), which is
+deprecated. Zenodo also mints an all-versions DOI,
+[10.5281/zenodo.20673516](https://doi.org/10.5281/zenodo.20673516), which resolves to whichever
+version is latest. Cite the version DOI where the exact archive matters, which is every case in
+which a result is reproduced. The article reference is filled in at acceptance. See
+[`ZENODO_MANIFEST.md`](ZENODO_MANIFEST.md).
 
 ---
 
@@ -56,7 +60,7 @@ under any other version.
   against a vsearch regression fixed upstream before the version this build pins, and returns the
   same table as the pristine build there, which `validation/guard_unassigner_patch_inert.py`
   measures. Cite the version; `THIRD_PARTY_LICENSES.md` gives the patch's licence position.
-- **stackebrandtcurves** (the genome-to-genome campaign the non-type conspecific set is selected
+- **stackebrandtcurves** (the genome-to-genome campaign the conspecific set is selected
   from, in `build_conspecifics.py`) — Bittinger K. stackebrandtcurves.
   https://github.com/kylebittinger/stackebrandtcurves
   It publishes no release, so a citation quotes the commit: `7f34e19`, run patched.
@@ -64,9 +68,9 @@ under any other version.
   whose vsearch rows fail validation) — Daily J. Parasail: SIMD C library for global, semi-global,
   and local pairwise sequence alignments. *BMC Bioinformatics.* 2016;17:81.
   https://doi.org/10.1186/s12859-016-0930-z
-- **VSEARCH** (family-coherence identities, and the amplicon workflow's step 3 searches) — Rognes T, Flouri T, Nichols B, Quince C, Mahé F.
-  VSEARCH: a versatile open source tool for metagenomics. *PeerJ.* 2016;4:e2584.
-  https://doi.org/10.7717/peerj.2584
+- **VSEARCH** (family-coherence identities, and the amplicon workflow's step 3 chimera screen and
+  searches) — Rognes T, Flouri T, Nichols B, Quince C, Mahé F. VSEARCH: a versatile open source tool
+  for metagenomics. *PeerJ.* 2016;4:e2584. https://doi.org/10.7717/peerj.2584
 - **barrnap** (rRNA prediction, 16S extraction fallback) — Seemann T. barrnap: rapid ribosomal
   RNA prediction. https://github.com/tseemann/barrnap
 - **Infernal** (covariance-model search, barrnap's backend) — Nawrocki EP, Eddy SR. Infernal
@@ -76,9 +80,10 @@ under any other version.
   copy-eligibility conditions in `src/operons.py`) — Schäffer AA, et al. Ribovore:
   ribosomal RNA sequence analysis for GenBank submissions and database curation. *BMC
   Bioinformatics.* 2021;22:400. https://doi.org/10.1186/s12859-021-04316-z
-- **FastANI** (within-species ANI coherence) — Jain C, Rodriguez-R LM, Phillippy AM,
-  Konstantinidis KT, Aluru S. High throughput ANI analysis of 90K prokaryotic genomes reveals
-  clear species boundaries. *Nat Commun.* 2018;9:5114. https://doi.org/10.1038/s41467-018-07641-9
+- **FastANI** (ANI coherence of the type genomes of each type strain, and the ANI of the
+  unsearched-seed sensitivity analysis) — Jain C, Rodriguez-R LM, Phillippy AM, Konstantinidis KT,
+  Aluru S. High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries.
+  *Nat Commun.* 2018;9:5114. https://doi.org/10.1038/s41467-018-07641-9
 - **NCBI PGAP** (primary 16S extraction from RefSeq annotation) — Tatusova T, et al. NCBI
   prokaryotic genome annotation pipeline. *Nucleic Acids Res.* 2016;44:6614-6624.
   https://doi.org/10.1093/nar/gkw569
@@ -96,7 +101,8 @@ under any other version.
 
 ## 3. Reference data, services and taxonomic standards
 
-- **SILVA SSU Ref NR99** (amplicon workflow step 1 training set) — Quast C, Pruesse E,
+- **SILVA SSU Ref NR99** (amplicon workflow step 1 training set, and the records
+  `workflow/case_food/bin/chimera_crosscheck_silva.py` searches) — Quast C, Pruesse E,
   Yilmaz P, Gerken J, Schweer T, Yarza P, Peplies J, Glöckner FO. The SILVA ribosomal RNA gene
   database project: improved data processing and web-based tools. *Nucleic Acids Res.*
   2013;41:D590-D596. https://doi.org/10.1093/nar/gks1219
@@ -109,13 +115,13 @@ under any other version.
   Res.* 2015;25(7):1043-1055. https://doi.org/10.1101/gr.186072.114
   The values are read from NCBI Datasets (CheckM v1). This build does not run CheckM.
   An assembly is discarded where completeness is below 90% or contamination above 5%, so an
-  assembly on either boundary is kept. The threshold is not cited to a standard. It is stated
+  assembly on either threshold is kept. The thresholds are not cited to a standard. They are stated
   here as what the build does.
 - **MIMAG** — **not an authority over this build, and not cited by the article.** The
   identifiers `MIMAG_MIN_COMPLETENESS`, `MIMAG_MAX_CONTAMINATION`, `passes_mimag` and the
   deposited column of that name are historical. They are code identifiers, kept unrenamed because
   renaming a deposited column would move every checksum in `RUN.json`. MIMAG
-  itself sets **strict** `>90%` / `<5%` bounds, is scoped to metagenome-assembled and
+  itself sets **strict** `>90%` / `<5%` thresholds, is scoped to metagenome-assembled and
   single-amplified genomes rather than isolate assemblies, and additionally requires the rRNA
   genes and a minimum tRNA complement, none of which this build checks. One candidate,
   `GCF_965136155.1` (*Levilactobacillus brevis*), sits at exactly 5.00% contamination and is
@@ -127,14 +133,15 @@ under any other version.
   Christensen H, Arahal DR, da Costa MS, Rooney AP, Yi H, Xu X, De Meyer S, Trujillo ME.
   Proposed minimal standards for the use of genome data for the taxonomy of prokaryotes. *Int J
   Syst Evol Microbiol.* 2018;68(1):461-466. https://doi.org/10.1099/ijsem.0.002516
-- **Family-rank 16S identity boundary (86.5%)** — Yarza P, et al. Uniting the classification of
+- **Family boundary, 86.5% 16S rRNA gene identity** — Yarza P, et al. Uniting the classification of
   cultured and uncultured bacteria and archaea using 16S rRNA gene sequences. *Nat Rev
   Microbiol.* 2014;12:635-645. https://doi.org/10.1038/nrmicro3330
-  Applied as `FAMILY_FLOOR` in `src/emit.py` and `src/qc_16s_coherence.py`, quoting Table 1.
-- **ANI / 16S coherence boundary** — Kim M, Oh HS, Park SC, Chun J. Towards a taxonomic
-  coherence between average nucleotide identity and 16S rRNA gene sequence similarity for
-  species demarcation of prokaryotes. *Int J Syst Evol Microbiol.* 2014;64:346-351.
-  https://doi.org/10.1099/ijs.0.059774-0
+  Defined once as `FAMILY_BOUNDARY` in `src/version.py`, quoting Table 1, and applied by
+  `src/emit.py`, `src/qc_16s_coherence.py` and `workflow/classify_features_by_rank.py`.
+- **Species boundary, 98.65% 16S rRNA gene identity, the 16S identity corresponding to 95% ANI** —
+  Kim M, Oh HS, Park SC, Chun J. Towards a taxonomic coherence between average nucleotide identity
+  and 16S rRNA gene sequence similarity for species demarcation of prokaryotes. *Int J Syst Evol
+  Microbiol.* 2014;64:346-351. https://doi.org/10.1099/ijs.0.059774-0
 
 ---
 
@@ -206,6 +213,12 @@ group and the region at which it holds.
   S, Salvetti E, Franz CMAP, Harris HMB, Mattarelli P, O'Toole PW, Pot B, Vandamme P, Walter J,
   Watanabe K, Wuyts S, Felis GE, Gänzle MG, Lebeer S. *Int J Syst Evol Microbiol.*
   2020;70(4):2782-2858. https://doi.org/10.1099/ijsem.0.004107
+- **Yarza et al. 2014** and **Kim et al. 2014** (the identity boundaries of amplicon workflow step
+  4, `FAMILY_BOUNDARY` of `src/version.py`, read through `workflow/paths.py`, and `GENUS_BOUNDARY =
+  94.5` and `SPECIES_BOUNDARY = 98.65` in `workflow/classify_features_by_rank.py`, and the step 3
+  clustering threshold `CLUSTER_ID=0.987` in `workflow/pipeline/stage3_novelty.sh`) — the 86.5%
+  family and 94.5% genus boundaries and the 98.7% species clustering threshold of Yarza et al., and
+  the 98.65% species boundary of Kim et al. Both are cited in full in section 3.
 - **Goris et al. 2007** (with Kim 2014 and Jain 2018, the origin of `ANI_SAME_SPECIES = 95.0` in
   `workflow/build_conspecifics.py`) — 70% DDH corresponds to 95% ANI. Goris J, Konstantinidis KT,
   Klappenbach JA, Coenye T, Vandamme P, Tiedje JM. DNA-DNA hybridization values and their
@@ -220,6 +233,34 @@ group and the region at which it holds.
   Rideout JR, et al. Subsampled open-reference clustering creates consistent, comprehensive OTU
   definitions and scales to billions of sequences. *PeerJ.* 2014;2:e545.
   https://doi.org/10.7717/peerj.545
+
+### Chimera detection
+
+- **Edgar et al. 2011** (the de novo chimera algorithm `vsearch --uchime_denovo` implements, run per
+  sample by `workflow/pipeline/chimera_screen.py`; its reference mode, `vsearch --uchime_ref`, run
+  against SILVA by `workflow/case_food/bin/chimera_crosscheck_silva.py`; and the simulated
+  two-parent chimeras, each segment unique to one parent and with point substitutions added, that
+  the planted controls of `chimera_calibration.py` and `chimera_crosscheck_silva.py` follow) — Edgar
+  RC, Haas BJ, Clemente JC, Quince C, Knight R. UCHIME improves sensitivity and speed of chimera
+  detection. *Bioinformatics.* 2011;27(16):2194-2200. https://doi.org/10.1093/bioinformatics/btr381
+- **Haas et al. 2011** (simulated chimeras of two reference sequences joined at a single random
+  breakpoint, the construction of the planted chimeras of `chimera_calibration.py` and
+  `chimera_crosscheck_silva.py`) — Haas BJ, Gevers D, Earl AM, Feldgarden M, Ward DV, Giannoukos G,
+  Ciulla D, Tabbaa D, Highlander SK, Sodergren E, Methé B, DeSantis TZ, The Human Microbiome
+  Consortium, Petrosino JF, Knight R, Birren BW. Chimeric 16S rRNA sequence formation and detection
+  in Sanger and 454-pyrosequenced PCR amplicons. *Genome Res.* 2011;21:494-504.
+  https://doi.org/10.1101/gr.112730.110
+- **Edgar 2016** (the UCHIME2 algorithm of `--uchime2_denovo` and `--uchime3_denovo`, scored but
+  not used by `workflow/case_food/bin/chimera_calibration.py`) — Edgar RC. UCHIME2: improved chimera
+  prediction for amplicon sequencing. *bioRxiv.* 2016. https://doi.org/10.1101/074252
+- **Callahan et al. 2025** (dada2 v1.38.0, whose consensus test `isBimeraDenovoTable`, the test
+  `removeBimeraDenovo(method = "consensus")` applies, is scored on the planted controls by
+  `workflow/case_food/bin/chimera_calibration_dada2.R` and run across the study's samples by
+  `chimera_tests_dada2.R`) — Callahan BJ, McMurdie PJ, Holmes SP. dada2, version 1.38.0.
+  Bioconductor. 2025. https://doi.org/10.18129/B9.bioc.dada2 `candidates_by_chimera_test.py` sets
+  the consensus test's 90% vote beside the majority vote of `chimera_screen.py`. Callahan et al.
+  2016, cited in section 2, describes the per-sequence test `isBimeraDenovo` and not the consensus
+  test.
 
 ### Measured against, not applied
 

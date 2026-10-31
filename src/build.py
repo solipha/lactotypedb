@@ -82,8 +82,13 @@ def build_tables() -> dict[str, pd.DataFrame]:
 
     # ---------------------------------------------------------------- synonyms
     syn_rows = []
+    # A record with no category is neither a species nor a subspecies here, so it is left out of
+    # the synonyms table. It is counted and named, so the omission shows in the build log.
+    no_category = lib.stable_sorted((i, r.get("full_name")) for i, r in lpsn.items() if not r.get("category"))
+    print(f"LPSN records with no category, left out of the synonyms table: {len(no_category)}"
+          + (f", e.g. {no_category[:5]}" if no_category else ""))
     for i, r in lpsn.items():
-        if r["category"] not in ("species", "subspecies"):
+        if r.get("category") not in ("species", "subspecies"):
             continue
         res = idx.resolve(i)
         final = idx.canonical(res.terminal_id) if res.in_snapshot else None
@@ -181,9 +186,9 @@ def build_tables() -> dict[str, pd.DataFrame]:
                                                          a.get("CheckmContamination", "")),
                 }
             )
-        if v.reason == "type material filed under a heterotypic synonym name":
+        if v.reason == schemas.HET_NAME_REASON:
             removed_by_name.append((acc, sources.parse_organism(a["Organism"]), idx.in_scope[v.lpsn_id]["full_name"]))
-        if v.reason == "heterotypic synonym type material (NCBI enum)":
+        if v.reason == schemas.HET_ENUM_REASON:
             removed_by_enum.append(acc)
         if v.relation == "undetermined":
             undetermined.append((acc, sources.parse_organism(a["Organism"])))
@@ -200,6 +205,109 @@ def build_tables() -> dict[str, pd.DataFrame]:
     print(f"\nheterotypic-NAME filter removed {len(removed_by_name)} assemblies:")
     for acc, filed, correct in lib.stable_sorted(removed_by_name):
         print(f"    {acc}  filed under {filed!r}, would have been type of {correct!r}")
+    # The data of the heterotypic_name_* checks of checks.py. `het_names` holds the heterotypic
+    # synonym names derived from the synonyms table and the LPSN index. Each LPSN record of such a
+    # name has a synonyms-table row, and the name equals the record's genus and epithets, joined
+    # with "subsp." before a subspecies epithet. The name test reads the LPSN fields and does not
+    # call sources.parse_organism. A probe is classified under the name parse_organism returns.
+    # A probe the rule does not remove, or removes under a correct name other than the one its name
+    # resolves to, is kept, and heterotypic_name_rule_removes_every_probe stops the build. The records
+    # resolve to one terminal record, because lookup_name raises LactoError on a name whose records
+    # resolve to more than one. At least one row is heterotypic and the rest are heterotypic or
+    # undetermined. A row is heterotypic when its record and the correct name both have type strain
+    # names and share none, and sources.classify applies the same test to the union of the type
+    # strain names of the name's records. A name with a heterotypic row that fails one of these
+    # conditions is printed with the first condition it fails. `het_forms` maps each such name to
+    # itself and, for a species name, maps its autonym trinomial to it where LPSN holds no record of
+    # the trinomial, because sources.lookup_name folds that trinomial onto the species. `expected`
+    # holds the assemblies whose FromType is a type value and which are filed under one of these
+    # forms, with the correct name. Each probe copies the first type-material record of this snapshot
+    # and files it under one such form, once for each type FromType value without a strain string
+    # and, where a type-material assembly of the snapshot carries one, again with it appended.
+    def lpsn_form(i):
+        r = idx.recs[i]
+        keys = ["monomial", "species_epithet"] + (["subspecies_epithet"] if r.get("category") == "subspecies" else [])
+        vals = [r.get(k) for k in keys]
+        if not all(isinstance(v, str) and v for v in vals):
+            return None
+        return " ".join(vals[:2] + (["subsp.", vals[2]] if len(vals) == 3 else []))
+
+    def het_name_problem(n, rs):
+        ids = idx.name2ids.get(n, ())
+        if len(rs) < len(ids):
+            return "an LPSN record of the name has no synonyms-table row"
+        if len(rs) > len(ids):
+            return "a synonyms-table row of the name matches no LPSN record by name"
+        if not all(r["relation"] in ("heterotypic", "undetermined") for r in rs):
+            return "a row of the name is neither heterotypic nor undetermined"
+        if len({idx.resolve(i).terminal_id for i in ids}) != 1:
+            return "the records of the name resolve to more than one terminal record"
+        if not all(lpsn_form(i) == n for i in ids):
+            return "an LPSN record's genus and epithets are absent, not text, or do not give the name"
+        return None
+
+    rows_by_name = collections.defaultdict(list)
+    for s in synonyms.to_dict("records"):
+        rows_by_name[s["syn_name"]].append(s)
+    het_names, left_out = {}, []
+    for n, rs in rows_by_name.items():
+        if not any(r["relation"] == "heterotypic" for r in rs):
+            continue
+        problem = het_name_problem(n, rs)
+        if problem is None:
+            het_names[n] = next(r for r in rs if r["relation"] == "heterotypic")
+        else:
+            left_out.append((n, problem))
+    het_forms = {}
+    for n in het_names:
+        het_forms[n] = n
+        w = n.split()
+        aut = f"{w[0]} {w[1]} subsp. {w[1]}" if len(w) == 2 else None
+        if aut and aut not in idx.name2ids and sources.fold_autonym(aut) == n:
+            het_forms[aut] = n
+    expected = {}
+    for a in asm:
+        n = sources.parse_organism(a["Organism"])
+        if sources.from_type_class(a["FromType"]) == "type" and n in het_forms:
+            h = het_names[het_forms[n]]
+            expected[a["AssemblyAccession"]] = (n, h["correct_lpsn_id"], h["correct_name"])
+    het_ledger = {
+        r["accession"]: (r["label"], r["lpsn_id"], r["name"])
+        for r in genome_ledger[genome_ledger["reason"] == schemas.HET_NAME_REASON].to_dict("records")
+    }
+    type_hits = lib.stable_sorted(
+        (r["accession"], r["filed_under_name"]) for r in type_genomes.to_dict("records")
+        if r["filed_under_name"] in het_forms
+    )
+    type_values = [ft for ft, c in schemas.FROM_TYPE.items() if c == "type"]
+    template = next((a for a in asm if sources.from_type_class(a["FromType"]) == "type"), None)
+    strain = ""
+    for a in asm:
+        n = sources.parse_organism(a["Organism"])
+        rest = a["Organism"][len(n):].strip() if n and a["Organism"].startswith(n) else ""
+        if sources.from_type_class(a["FromType"]) == "type" and rest and rest != "(firmicutes)":
+            strain = " " + rest
+            break
+    probes = []
+    if template is not None:
+        for f, n in het_forms.items():
+            s = het_names[n]
+            for ft in type_values:
+                for form in [f] + ([f + strain] if strain else []):
+                    v = sources.classify(dict(template, FromType=ft, Organism=form), idx)
+                    probes.append((form, ft, s["correct_name"], v.label, v.reason,
+                                   _s(v.lpsn_id), _s(s["correct_lpsn_id"])))
+    kept = [p for p in probes
+            if not (p[3] == "non_type" and p[4] == schemas.HET_NAME_REASON and p[5] == p[6])]
+    print(f"  probe: the rule removes {len(probes) - len(kept)} of {len(probes)} probe records filed under "
+          f"{len(het_names)} heterotypic synonym names and {len(het_forms) - len(het_names)} autonym forms "
+          f"of them, and the synonyms table gives {len(expected)} expected removals")
+    for n, problem in left_out:
+        print(f"    {n!r} is left out of the heterotypic synonym names the heterotypic_name_* checks test, "
+              f"because {problem}")
+    for form, ft, correct, label, reason, got_id, want_id in kept:
+        print(f"    kept: a {ft!r} record filed under {form!r}, a heterotypic synonym of {correct!r} "
+              f"(lpsn {want_id}), classified {label!r}, {reason!r}, lpsn {got_id or 'none'}")
     print(f"heterotypic-ENUM filter removed {len(removed_by_enum)} assemblies (disjoint set: "
           f"{len(set(removed_by_enum) & {a for a, _, _ in removed_by_name})} overlap)")
     if undetermined:
@@ -269,13 +377,22 @@ def build_tables() -> dict[str, pd.DataFrame]:
         for p, a in lib.stable_sorted(idx.alias_parent_to_autonym.items())
     ]
     to_run = [
-        ("heterotypic_name_filter_is_live", removed_by_name),
+        ("heterotypic_name_removals_are_named", (removed_by_name, {(f, het_names[n]["correct_name"]) for f, n in het_forms.items()})),
+        ("heterotypic_name_removed_set_is_the_ledger_set", ({acc for acc, _, _ in removed_by_name}, set(het_ledger))),
+        ("heterotypic_name_ledger_rows_are_non_type", het_ledger),
+        ("heterotypic_name_ledger_set_is_expected", (set(het_ledger), set(expected))),
+        ("heterotypic_name_ledger_rows_carry_the_correct_name", (het_ledger, expected)),
+        ("heterotypic_name_absent_from_type_genomes", type_hits),
+        ("heterotypic_name_probes_exist", (len(het_names), template is not None, len(probes))),
+        ("heterotypic_name_rule_removes_every_probe", kept),
         ("no_heterotypic_enum_in_type_set", type_rows),
         ("type_set_carries_only_type_enum", type_rows),
         ("resolver_exhibits_two_hops", fixpoint_hops),
         ("resolver_exhibits_self_pointer", fixpoint_hops),
         ("name_key_loses_codes", (len(lpsn), len(name_keyed))),
         ("ledger_labels_every_assembly", ({a["AssemblyAccession"] for a in asm}, set(genome_ledger["accession"]))),
+        ("ledger_rows_carry_their_code", (genome_ledger.to_dict("records"),
+                                          {_s(i): r["full_name"] for i, r in idx.in_scope.items()})),
         ("type_genomes_name_an_in_scope_code", ({int(r["lpsn_id"]) for r in type_rows}, set(idx.in_scope))),
         ("autonym_shares_parent_type", autonym_pairs),
     ]

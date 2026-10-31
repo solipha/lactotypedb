@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Re-score resolution on the CANONICAL species basis, from cached unassign outputs (no re-align).
 
-Basis (outputs/v1.0.0/tables/database_universe_accounting.csv + database_universe_counts.csv):
+Basis (the release's tables/database_universe_accounting.csv + database_universe_counts.csv):
   - species count = `species_with_usable_16S` = 434 representatives (is_species_representative=TRUE:
     the 423 plain-species + 11 autonyms). The 26 heterotypic subspecies fold into their species and
     are not separate species, so they are excluded from the species denominator (a naive count over

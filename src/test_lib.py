@@ -11,9 +11,11 @@ Run:  bash src/run.sh test
 
 from __future__ import annotations
 
+import atexit
 import contextlib
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -98,6 +100,7 @@ def section(t: str) -> None:
 def main() -> int:
     lib.provenance(lib)
     tmp = tempfile.mkdtemp(prefix="ltdb_testlib_")
+    atexit.register(shutil.rmtree, tmp, True)
 
     # ------------------------------------------------------------------ environment
     section("assert_deterministic_env")
@@ -347,8 +350,15 @@ def main() -> int:
     import version as _ver
     _src = os.path.dirname(os.path.abspath(__file__))
     _repo = os.path.dirname(_src)
-    _shipping = sorted(glob.glob(os.path.join(_src, "*.py"))
-                       + glob.glob(os.path.join(_repo, "validation", "*.py")))
+    # Code files of src/, validation/ and workflow/ down to workflow/case_food/bin; the worked
+    # example's outputs folder holds no code.
+    _code = ("*.py", "*.sh", "*.R")
+    _shipping = sorted(
+        [p for e in _code for p in glob.glob(os.path.join(_src, e))]
+        + glob.glob(os.path.join(_repo, "validation", "*.py"))
+        + [p for e in _code for d in ("", "*", "*/*")
+           for p in glob.glob(os.path.join(_repo, "workflow", d, e))
+           if "/outputs/" not in p])
     _holders = [os.path.relpath(p, _repo) for p in _shipping
                 if _ver.VERSION in open(p, encoding="utf-8").read()]
     eq(f"the version literal {_ver.VERSION!r} appears in exactly one shipping code file",
@@ -357,6 +367,20 @@ def main() -> int:
     # hardcoded copy of the version is caught, so the check is capable of going to FAIL.
     _multi = [p for p in _shipping if "import lib" in open(p, encoding="utf-8").read()]
     eq("the scan sees a token present in >1 file, so the guard is not vacuous", len(_multi) > 1, True)
+    eq("the scan reads workflow/ code", any("/workflow/pipeline/" in p for p in _shipping), True)
+    # .gitignore cannot import version.py, so its re-inclusion of the release folder is a copy, checked here.
+    _gi = open(os.path.join(_repo, ".gitignore"), encoding="utf-8").read().splitlines()
+    eq(f"the .gitignore re-includes {_ver.OUTPUT_ROOT}/", f"!{_ver.OUTPUT_ROOT}/" in _gi, True)
+
+    # The family boundary decides the build's contamination quarantine and step 4's exclusion, so the
+    # same scan requires one shipping code file to assign its value to a name. The scan must find
+    # version.py's own assignment, so a pattern that matches nothing fails here as well.
+    section("the family boundary has exactly one definition")
+    _bdef = re.compile(rf"^\s*[A-Za-z_]\w*\s*=\s*{re.escape(repr(_ver.FAMILY_BOUNDARY))}\b", re.M)
+    _bholders = [os.path.relpath(p, _repo) for p in _shipping
+                 if _bdef.search(open(p, encoding="utf-8").read())]
+    eq(f"the family boundary {_ver.FAMILY_BOUNDARY!r} is assigned in exactly one shipping code file",
+       _bholders, ["src/version.py"])
 
     # ------------------------------------------------------ pinned tools agree everywhere
     # Every external tool whose output reaches a deposited artefact is pinned once in version.py

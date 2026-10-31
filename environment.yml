@@ -2,16 +2,16 @@
 #   conda env create -f environment.yml
 #   conda activate lactotypedb
 #
-# Pins are set by whether a tool's version can reach the deposited bytes in outputs/v1.0.0.
+# Pins are set by whether a tool's version can reach the deposited bytes in outputs/<version>.
 #   exact  barrnap, vsearch, fastANI, and ribotyper (installed per the README) run against the
 #          frozen snapshot, so their version reaches the artefact. The build checks each version
 #          at the point of use and stops on any other (src/lib.py assert_tool_version). Bump one
 #          only after re-validating reproduction. python, pandas and biopython also run against
 #          the snapshot and are not code-checked. RUN.json's output hashes catch any drift they
 #          introduce.
-#   floor  ncbi-datasets-cli and lpsn run during a live pull, which writes a fresh sha256-pinned
-#          snapshot. A newer version makes a newer snapshot and never alters the reproduction of
-#          an existing one, so both may float (>=).
+#   minimum  ncbi-datasets-cli and lpsn run during a live pull, which writes a fresh
+#            sha256-pinned snapshot. A newer version makes a newer snapshot and never alters the
+#            reproduction of an existing one, so both carry a minimum version (>=).
 #
 # barrnap note: the bioconda package 1.10.6 ships a barrnap tool that self-reports
 # "barrnap 1.10.5". The build checks the tool's self-report, so the checked value is 1.10.5.

@@ -3,8 +3,8 @@
 
     python3 validation/guard_tier3.py
 
-Tier 3 is type-anchored: a RefSeq NR_ 16S record may represent a code only if the name it
-is filed under resolves to that code and the strain it names is one of the code's LPSN
+Tier 3 holds type-strain records only: a RefSeq NR_ 16S record may represent a code only if the
+name it is filed under resolves to that code and the strain it names is one of the code's LPSN
 type-strain designations. The failure mode this guards against is accepting an NR_ record on
 the strength of the name alone, when the strain is not the type strain (an unverified,
 non-type sequence entering a type-strain database). The guard shows the join accepting a
@@ -59,12 +59,12 @@ def main() -> int:
     else:
         raise AssertionError("an unverified (non-type strain) NR_ record was accepted into a type database")
 
-    # FAIL: verified strain but below the length floor -> refused.
+    # FAIL: verified strain but below the length threshold -> refused.
     nr_short = {"Lactobacillus exemplaris": [
         {"acc": "NR_000003.1", "seq": "ACGT" * 250, "strain": "ATCC12345", "complete": True, "len": 1000},
     ]}
     if emit._nr_for_code(str(CID), code, nr_short, idx) is None:
-        print(f"  FAIL  a verified NR_ record below the {emit.MIN_16S_LEN} nt floor is refused")
+        print(f"  FAIL  a verified NR_ record below the {emit.MIN_16S_LEN} nt length threshold is refused")
     else:
         raise AssertionError("a too-short NR_ record was accepted")
 

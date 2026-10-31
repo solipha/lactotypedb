@@ -58,7 +58,7 @@ def main() -> int:
         ("type_genomes_per_code", "", "; ".join(f"{k}:{v}" for k, v in sorted(tg_dist.items()))),
         ("representatives_total", str(len(reps)), _counter(reps["source"])),
         ("representatives_by_source", "", _counter(reps["source"])),
-        ("codes_abstaining", str(len(all_codes - represented)), "no type-anchored 16S in any tier"),
+        ("codes_abstaining", str(len(all_codes - represented)), "no eligible 16S in any tier"),
     ]
     df = __import__("pandas").DataFrame(rows, columns=list(SUMMARY.columns))
     h = lib.write_table(df, f"{snapshot.OUT}/deliverables_summary.csv", SUMMARY)

@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""The single definition of the release version, imported everywhere it is used.
+"""The single definition of the database release version, imported everywhere it is used, and of
+the other values the database build and the amplicon workflow must share.
 
-This module holds the release tag and the output paths derived from it, and every call site
-imports them from here. Changing the release is therefore a one-line edit, and a hardcoded copy
-elsewhere in the tree is a divergence `test_lib.py` reports. This module imports nothing, so even
-the dependency-light quarantine gate can read the version without pulling in pandas.
+This module holds the database release tag and the output paths derived from it, and every call
+site imports them from here. A repository release that changes only code and documentation keeps
+it, and CITATION.cff names the repository release. Changing the database release is therefore a
+one-line edit here, and a hardcoded copy elsewhere in the tree is a divergence `test_lib.py`
+reports. This module imports nothing, so even the dependency-light quarantine gate can read the
+version without pulling in pandas.
 
 test_lib.py asserts this literal appears in exactly one shipping code file; a second
 hardcoded copy makes that check go to FAIL.
 """
 from __future__ import annotations
 
-VERSION = "v1.0.0"                    # the current release tag; the single definition
-OUTPUT_ROOT = f"outputs/{VERSION}"    # the current release's deposit root (guard_manifest checks it)
+VERSION = "v1.1.0"                    # the current database release tag; the single definition
+OUTPUT_ROOT = f"outputs/{VERSION}"    # that release's deposit root (guard_manifest checks it)
 
 # Releases are minted here, infrequently, by the maintainer: each pins a version tag to the
 # snapshot date it was built from. An end-user who re-fetches the live sources produces a new
@@ -20,8 +23,10 @@ OUTPUT_ROOT = f"outputs/{VERSION}"    # the current release's deposit root (guar
 # to outputs/<version>; an update writes to outputs/<date>. So a deposited release is never
 # overwritten by an update, and every release stays reproducible by its snapshot date after later
 # version bumps.
+# Release v1.1.0 supersedes v1.0.0, built from the same snapshot, so the snapshot maps to v1.1.0 alone
+# and v1.0.0 is rebuilt only from its own tag.
 RELEASES = {
-    "v1.0.0": "2026-07-11",
+    "v1.1.0": "2026-07-11",
 }
 
 
@@ -47,6 +52,16 @@ def baseline_release(snapshot_date: str) -> tuple[str, str] | None:
     has no baseline and reports every code as new. ISO dates, so string order is date order."""
     earlier = [(v, s) for v, s in RELEASES.items() if s < snapshot_date]
     return max(earlier, key=lambda vs: vs[1]) if earlier else None
+
+
+# ---------------------------------------------------------------- the family boundary
+#
+# 86.5% 16S rRNA gene identity, the family-rank boundary of Yarza et al. 2014, Nat Rev Microbiol
+# 12:635-645, Table 1 (doi:10.1038/nrmicro3330). The build quarantines a genome with any copy below
+# it (emit.py), qc_16s_coherence.py flags a sequence below it, and step 4 of the amplicon workflow
+# excludes an empty compatible set below it (workflow/classify_features_by_rank.py, through
+# workflow/paths.py). test_lib.py asserts that this is its one definition.
+FAMILY_BOUNDARY = 86.5
 
 
 # ---------------------------------------------------------------- pinned external tools
@@ -93,8 +108,8 @@ TOOL_PINS = {
         "upstream": "https://github.com/tseemann/barrnap",
         "changelog": "https://github.com/tseemann/barrnap/releases",
         "conda_spec": True,          # spec says barrnap=1.10.6; the tool self-reports 1.10.5
-        "why": "0.9 calls 16S boundaries differently (~9 nt median shift) and renders a contaminant "
-               "16S a partial, letting a contaminated genome escape the coherence screen.",
+        "why": "0.9 places the ends of the 16S gene differently (~9 nt median shift) and renders a "
+               "contaminant 16S a partial, letting a contaminated genome escape the coherence screen.",
     },
     "ribotyper": {
         "version": RIBOTYPER_VERSION,
@@ -111,7 +126,7 @@ TOOL_PINS = {
         "upstream": "https://github.com/ParBLiSS/FastANI",
         "changelog": "https://github.com/ParBLiSS/FastANI/releases",
         "conda_spec": True,
-        "why": "ANI decides same-species labelling at the 95% boundary; a different version moves "
-               "the calibration the species threshold is derived from.",
+        "why": "ANI decides same-species labelling at the 95% bound. A different version moves the "
+               "calibration from which the family-tuned 16S species threshold is derived.",
     },
 }

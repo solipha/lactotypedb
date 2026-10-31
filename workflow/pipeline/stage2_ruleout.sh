@@ -56,11 +56,12 @@ done
 # at another installation that may hold a different build. A wrong-but-present interpreter is worse
 # than a missing one: it runs, and the run is unattributable.
 ENVBIN=""
-for root in "$HOME/miniforge3" "$HOME/miniconda3"; do
+mapfile -t CONDA_ROOTS < <(ltdb_conda_roots)
+for root in "${CONDA_ROOTS[@]}"; do
   if [ -x "$root/envs/$ENVNAME/bin/python" ]; then ENVBIN="$root/envs/$ENVNAME/bin"; break; fi
 done
 [ -n "$ENVBIN" ] || {
-  echo "FATAL: conda env '$ENVNAME' not found under ~/miniforge3 or ~/miniconda3 on $(hostname)." >&2
+  echo "FATAL: conda env '$ENVNAME' not found under ${CONDA_ROOTS[*]} on $(hostname)." >&2
   echo "       Pass --env with the env name for this machine (default: ltdb_classifier)." >&2
   exit 1; }
 echo "  env: $ENVNAME -> $ENVBIN"
@@ -98,12 +99,8 @@ PYGUARD
 # Capture then test, with NO pipe anywhere. Piping --version into head or grep closes the pipe after the
 # first line, vsearch dies on SIGPIPE, and pipefail turns that into a script abort (exit 141) that reads
 # as a missing binary. Take the whole output and slice the first line in the shell instead.
-VS_RAW=$("$ENVBIN/vsearch" --version 2>&1 || true)
-VS_OUT=${VS_RAW%%$'\n'*}
-case "$VS_OUT" in
-  *v2.31.*) echo "  guard: $VS_OUT" ;;
-  *) echo "FATAL: vsearch must be 2.31.x, found: $VS_OUT" >&2; exit 1 ;;
-esac
+VS_OUT=$(ltdb_check_vsearch "$ENVBIN/vsearch") || exit 1
+echo "  guard: $VS_OUT"
 
 # unassigner is a source checkout carrying an uncommitted local fix. vsearch emits aligned rows that
 # are untrustworthy on indel-carrying hits, one consumer crashed on it and was patched, and the
@@ -244,6 +241,10 @@ else
   # one-shot prefix on `mkdir` would affect nothing while reading as though PATH had been set for
   # the rest of the block.
   mkdir -p "$OUTDIR/batches"
+  # The batch files are cut afresh on every run, so an earlier run's batch files are removed first:
+  # a run with fewer batches would otherwise classify a leftover batch of other queries. The batch
+  # summaries and their input records are kept, for the reuse test below.
+  rm -f "${OUTDIR:?}"/batches/b*.fasta
   # Split by record, not by line: a fasta record spans several lines and a line-based split would cut
   # sequences in half.
   # Batches are cut from the ORIENTED file, so unassigner never sees a minus-strand query. N_IN above
@@ -265,25 +266,34 @@ print(f"  stage2: {n} features -> {idx} batch(es) of up to {size}")
 PYSPLIT
 
   first=1; : > "$OUTDIR/stage2_summary.tsv.tmp"
+  REF_SHA=$(sha256sum "$REFERENCE" | cut -d' ' -f1)
   for bf in "$OUTDIR/batches"/b*.fasta; do
     bn=$(basename "$bf" .fasta)
     bq=$(grep -c '^>' "$bf" || true)
-    # RESUME: reuse a batch only if its row count reconciles against its input.
+    # RESUME: reuse a batch only where its query file and the reference are byte-identical to those
+    # of the run that wrote its summary (the sha256 pair in $bn.inputs), and its row count
+    # reconciles against its input.
+    key="$(sha256sum "$bf" | cut -d' ' -f1) $REF_SHA"
     if [ -s "$OUTDIR/batches/$bn.summary.tsv" ]; then
-      have=$(( $(wc -l < "$OUTDIR/batches/$bn.summary.tsv") - 1 ))
-      if [ "$have" -eq "${bq:-0}" ]; then
-        echo "  stage2: batch $bn already complete ($have rows) -- reusing"
-        if [ "$first" -eq 1 ]; then cat "$OUTDIR/batches/$bn.summary.tsv" >> "$OUTDIR/stage2_summary.tsv.tmp"; first=0
-        else tail -n +2 "$OUTDIR/batches/$bn.summary.tsv" >> "$OUTDIR/stage2_summary.tsv.tmp"; fi
-        continue
+      if [ "$(cat "$OUTDIR/batches/$bn.inputs" 2>/dev/null)" != "$key" ]; then
+        echo "  stage2: batch $bn was classified from other queries or another reference -- re-running"
+      else
+        have=$(( $(wc -l < "$OUTDIR/batches/$bn.summary.tsv") - 1 ))
+        if [ "$have" -eq "${bq:-0}" ]; then
+          echo "  stage2: batch $bn already complete ($have rows, same queries and reference) -- reusing"
+          if [ "$first" -eq 1 ]; then cat "$OUTDIR/batches/$bn.summary.tsv" >> "$OUTDIR/stage2_summary.tsv.tmp"; first=0
+          else tail -n +2 "$OUTDIR/batches/$bn.summary.tsv" >> "$OUTDIR/stage2_summary.tsv.tmp"; fi
+          continue
+        fi
+        echo "  stage2: batch $bn INCOMPLETE ($have of ${bq:-0}) -- re-running"
       fi
-      echo "  stage2: batch $bn INCOMPLETE ($have of ${bq:-0}) -- re-running"
     fi
     echo "  stage2: batch $bn ($bq queries, jobs=$JOBS) $(date +%H:%M:%S)"
     PATH="$ENVBIN:$PATH" "$ENVBIN/python" "$REPO/workflow/classify.py" \
         "$bf" --reference "$REFERENCE" --output_dir "$OUTDIR/un_$bn" \
         --jobs "$JOBS" --summary "$OUTDIR/batches/$bn.summary.tsv.part"
     mv "$OUTDIR/batches/$bn.summary.tsv.part" "$OUTDIR/batches/$bn.summary.tsv"
+    printf '%s\n' "$key" > "$OUTDIR/batches/$bn.inputs"
     rm -rf "$OUTDIR/un_$bn"
     if [ "$first" -eq 1 ]; then cat "$OUTDIR/batches/$bn.summary.tsv" >> "$OUTDIR/stage2_summary.tsv.tmp"; first=0
     else tail -n +2 "$OUTDIR/batches/$bn.summary.tsv" >> "$OUTDIR/stage2_summary.tsv.tmp"; fi

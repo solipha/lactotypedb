@@ -19,11 +19,12 @@ Compatibility rule: probability_incompatible < 0.5. Tanes 2024 p.5 states it, an
 there by the bimodal distribution of the probabilities (Tanes 2024 Fig. S4). The value is cited,
 not derived here and not tuned.
 
-Ground truth is the species in the conspecific FASTA header, for example
-    >lcl|NZ_JVOU01000017.1_rrna_ADC74_RS02480_17 Lactobacillus gasseri
-Measured on this set: 10,329 records carrying 215 distinct labels, every one of which resolves into
-the 434 canonical species through canonical_label_map.tsv. The map is read as a lookup. Restating
-its normalisation rules here would give a second implementation that drifts from the first.
+Ground truth is the non-type conspecific benchmark as unified_score.py reads it: each query that
+validation/conspecific_benchmark.tsv marks benchmark=yes, expected to be the species of the type
+genome closest to its assembly by ANI, through canonical_label_map.tsv. A query from a
+type-material or quarantined assembly carries no expected species and leaves the denominator.
+Reading the table through unified_score.py keeps one definition of the benchmark, and of its
+label normalisation, for every scorer.
 
 Name reconciliation follows score_matrix.py, for the same reason. LTP 08_2023 carries names three
 years old, and scoring a genus transfer as a miss would derive an error rate from nomenclature.
@@ -40,6 +41,7 @@ import re
 import sys
 
 import paths
+import unified_score as us
 
 CUTOFF = 0.5
 _SUBSP = re.compile(r"\s+subsp\..*$")
@@ -48,9 +50,7 @@ _SUBSP = re.compile(r"\s+subsp\..*$")
 # instead would count one level too far from workflow/, resolving every root to the directory above
 # the repository.
 _CLS = pathlib.Path(paths.CLASSIFIER_OUT)
-LABEL_MAP = _CLS / "canonical_label_map.tsv"
 CANONICAL = _CLS / "canonical_species.tsv"
-CONSPEC_FASTA = _CLS / "validation" / "family_conspecifics.fasta"
 
 
 def collapse(n):
@@ -60,19 +60,6 @@ def collapse(n):
 def epithet(n):
     p = collapse(n).split()
     return p[1] if len(p) > 1 else ""
-
-
-def load_label_map():
-    m = {}
-    with open(LABEL_MAP) as f:
-        r = csv.reader(f, delimiter="\t")
-        next(r, None)
-        for row in r:
-            if len(row) >= 2:
-                m[row[0]] = row[1]
-    if not m:
-        sys.exit(f"FAIL: {LABEL_MAP} yielded no rows")
-    return m
 
 
 def load_canonical_species():
@@ -86,25 +73,9 @@ def load_canonical_species():
     return s
 
 
-def load_truth(label_map):
-    """query_id -> canonical binomial, straight from the conspecific FASTA headers."""
-    truth, unresolved = {}, collections.Counter()
-    with open(CONSPEC_FASTA) as f:
-        for line in f:
-            if not line.startswith(">"):
-                continue
-            parts = line[1:].rstrip("\n").split(None, 1)
-            qid = parts[0]
-            label = parts[1] if len(parts) > 1 else ""
-            b = label_map.get(label) or collapse(label)
-            if not b:
-                unresolved[label] += 1
-                continue
-            truth[qid] = b
-    if unresolved:
-        sys.exit(f"FAIL: {sum(unresolved.values())} conspecific labels did not resolve: "
-                 f"{list(unresolved)[:5]}")
-    return truth
+def load_truth():
+    """query_id -> canonical binomial of the closest type genome, for the benchmark's queries only."""
+    return dict(us.BENCHMARK)
 
 
 def read_cell(path):
@@ -134,8 +105,7 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    label_map = load_label_map()
-    truth = load_truth(label_map)
+    truth = load_truth()
     ours = load_canonical_species()
     print(f"ground truth: {len(truth):,} conspecifics -> {len(set(truth.values()))} species")
 
@@ -167,8 +137,8 @@ def main():
         calls, no_cand = read_cell(out_tsv)
 
         # Score only the queries this region actually has: trimragged fails to extract V3 and V6
-        # from one sequence each (10,328 not 10,329), and scoring a missing query as false-novel
-        # would invent a false-novelty event out of a region-extraction gap.
+        # from one benchmark sequence each (9,951 not 9,952), and scoring a missing query as
+        # false-novel would invent a false-novelty event out of a region-extraction gap.
         universe = sorted(q for q in truth if q in calls)
         missing = len(truth) - len(universe)
         n = len(universe)

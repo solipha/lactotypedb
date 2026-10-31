@@ -14,7 +14,7 @@ congener at high identity; a sequence whose best neighbour in the family falls b
 FAMILY-rank boundary (Yarza 2014, 86.5%) is not coherent with the family and is flagged for
 review. Two orthogonal checks:
 
-  (A) best-neighbour identity within the reference < FLOOR  -> FLAG.
+  (A) best-neighbour identity within the reference < the family boundary  -> FLAG.
   (B) [with --type16s <acc,fasta>] the genome-extracted 16S disagreeing with the deposited
       type 16S by more than a few percent -> FLAG (the strongest signal; the tujiorum genome
       16S is ~75% to NR_181134.1).
@@ -30,7 +30,7 @@ import subprocess
 import sys
 import tempfile
 
-YARZA_FAMILY_FLOOR = 86.5  # Yarza 2014 Table 1
+import version
 
 
 def parse_ref(fp):
@@ -66,7 +66,9 @@ def main():
     p.add_argument("reference_fasta", help="per-species 16S FASTA (accession as first token)")
     p.add_argument("--external", help="broad trusted in-family 16S FASTA to compare against "
                                       "(recommended; default: the reference itself)")
-    p.add_argument("--floor", type=float, default=YARZA_FAMILY_FLOOR)
+    p.add_argument("--family-boundary", dest="family_boundary", type=float,
+                   default=version.FAMILY_BOUNDARY,
+                   help="identity below which a sequence is flagged (default %(default)s, Yarza 2014)")
     p.add_argument("--expect_flag", nargs="*", default=[],
                    help="accessions that must flag (self-test for non-vacuity)")
     p.add_argument("--out")
@@ -79,12 +81,12 @@ def main():
     flagged = []
     for acc in sorted(hdr):
         v, t = best.get(acc, (0.0, "none"))
-        if v < args.floor:
+        if v < args.family_boundary:
             flagged.append((acc, v, t, hdr[acc]))
 
     print(f"reference sequences: {len(hdr)}  compared against: "
           f"{'external ' + args.external if args.external else 'the reference itself'}")
-    print(f"FLAGGED (best in-family neighbour < {args.floor}% = not family-coherent): {len(flagged)}")
+    print(f"FLAGGED (best in-family neighbour < {args.family_boundary}% = not family-coherent): {len(flagged)}")
     for acc, v, t, h in flagged:
         print(f"  {acc}  best_neighbour={v:.1f}%  ({h.split(chr(9))[-1][:45]})")
     if args.out:

@@ -28,7 +28,7 @@ sys.path.insert(
     0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import paths  # noqa: E402
 
-from classify_features_by_rank import OUTCOMES, outcome_label  # noqa: E402
+from classify_features_by_rank import OUTCOMES, UNDESCRIBED, outcome_label  # noqa: E402
 
 NO_GENUS = "(no SILVA genus call)"
 
@@ -99,9 +99,14 @@ def main():
         counts = collections.Counter(ranks[f]["outcome"] for f in feats)
         named = collections.Counter(ranks[f]["species"] for f in feats
                                     if ranks[f]["outcome"] == "species" and ranks[f]["species"])
-        # The compatible set returned for the modal ambiguous feature of this genus.
-        sets = collections.Counter(stage2[f]["compatible_species"] for f in feats
-                                   if f in stage2 and stage2[f]["call"] == "ambiguous")
+        # The compatible set returned for the modal ambiguous feature of this genus. Stage 2 lists a
+        # set's members in no fixed order, so each set is keyed on its sorted members, and the
+        # count is of features holding that set in any order.
+        sets = collections.Counter(
+            "|".join(sorted(m.strip() for m in stage2[f]["compatible_species"].split("|") if m.strip()))
+            for f in feats
+            if f in stage2 and stage2[f]["call"] == "ambiguous"
+            and ranks[f]["outcome"] in ("genus", "family"))
         occs = sum(int(occ[f]["n_occurrences"]) for f in feats)
         row = {"silva_genus": g, "n_features": n, "n_occurrences": occs,
                "n_species_named": counts["species"],
@@ -145,8 +150,7 @@ def main():
     print(f"wrote {p1}  ({len(rows1)} genus rows)")
 
     # ---------------------------------------------------------------- table 2, undescribed only
-    UND = {"novel_species", "novel_genus"}
-    und = [f for f, r in ranks.items() if r["outcome"] in UND]
+    und = [f for f, r in ranks.items() if r["outcome"] in UNDESCRIBED]
     print(f"undescribed candidates: {len(und)}")
     no_near = [f for f in und if f not in nearest]
     if no_near:

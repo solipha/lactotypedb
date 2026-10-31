@@ -28,9 +28,12 @@ authors:
     given-names: "Krista M."
     orcid: "https://orcid.org/0000-0002-1833-2025"
     affiliation: "School of Agriculture, Food and Wine, Adelaide University, Waite Campus, Urrbrae, South Australia, Australia"
-version: v1.0.0
-doi: "10.5281/zenodo.20673517"   # the version DOI of v1.0.0, not the all-versions DOI
-date-released: 2026-07-11   # the frozen snapshot v1.0.0 is built from, per RELEASES in src/version.py
+# The repository release. It carries database release v1.1.0, built from the 2026-07-11 snapshot
+# (RELEASES in src/version.py). src/package_zenodo.sh and src/package_genomes.sh name the
+# archives from this field.
+version: v1.1.0
+doi: "10.5281/zenodo.23830750"   # the v1.1.0 version DOI; all versions: 10.5281/zenodo.20673516
+date-released: 2026-10-31   # the date this repository release is published
 license: [MIT, CC-BY-4.0]  # code MIT, data CC-BY-4.0, LPSN nomenclature CC-BY-SA-4.0 (LICENSE-DATA)
 repository-code: "https://github.com/solipha/lactotypedb"
 type: software

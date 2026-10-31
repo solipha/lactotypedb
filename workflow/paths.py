@@ -3,14 +3,13 @@
 
 Every root is derived from this file's own location rather than hardcoded, so the classifier
 can move with the repository and a directory rename is a one-line change here instead of a
-scattered literal in a dozen scripts (the outputs/v1.1 -> outputs/v1.0.0 rename was exactly
-that scattered-literal failure). The release version comes from the database's own single
+literal in a dozen scripts. The release version comes from the database's own single
 definition, src/version.py, imported by file path, so the classifier cannot silently
 disagree with the deposited release it reads.
 
 Roots exposed:
   REPO            .../lactotypedb            (the repository root)
-  VERSION         the deposited release tag  (from src/version.py, its one definition)
+  VERSION         the deposited database release tag  (from src/version.py, its one definition)
   DB_OUTPUT_ROOT  .../lactotypedb/outputs/<VERSION>   (the deposited database outputs)
   CLASSIFIER_OUT  .../lactotypedb/outputs/classifier  (the classifier's own outputs)
   REFSEQ_CACHE    the external RefSeq 16S cache the stackebrandtcurves campaign built
@@ -48,9 +47,37 @@ _spec = _ilu.spec_from_file_location("_ltdb_version", _vpath)
 _ver = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_ver)
 
-VERSION = _ver.VERSION                              # e.g. "v1.0.0"
-DB_OUTPUT_ROOT = os.path.join(REPO, _ver.OUTPUT_ROOT)   # .../lactotypedb/outputs/v1.0.0
+VERSION = _ver.VERSION                              # the database release tag
+DB_OUTPUT_ROOT = os.path.join(REPO, _ver.OUTPUT_ROOT)   # .../lactotypedb/outputs/<VERSION>
 CLASSIFIER_OUT = os.path.join(REPO, "outputs", "classifier")
+VSEARCH_VERSION = _ver.VSEARCH_VERSION              # the one vsearch the workflow runs
+FAMILY_BOUNDARY = _ver.FAMILY_BOUNDARY              # the 16S family boundary, with its source
+
+
+def vsearch_problem(binary):
+    """(the version line `binary --version` prints, None) where it names exactly the vsearch version
+    src/version.py pins, else (that line, what is wrong). vsearch writes its banner to stderr on some
+    builds and to stdout on others, so both are read. The shell steps apply the same rule through
+    ltdb_check_vsearch in pipeline/repo_root.sh."""
+    import re
+    import subprocess
+    try:
+        p = subprocess.run([binary, "--version"], capture_output=True, text=True)
+    except FileNotFoundError:
+        return "", f"no vsearch at {binary}"
+    line = next((ln for ln in (p.stderr + p.stdout).splitlines() if ln.startswith("vsearch v")), "")
+    m = re.match(r"vsearch v(\d+\.\d+\.\d+)", line)
+    if not m or m.group(1) != VSEARCH_VERSION:
+        return line, f"vsearch {VSEARCH_VERSION} is required (src/version.py), found: {line or 'no version line'}"
+    return line, None
+
+
+def check_vsearch(binary):
+    """The version line of `binary`, or exit where it is not the pinned vsearch (vsearch_problem)."""
+    line, problem = vsearch_problem(binary)
+    if problem:
+        raise SystemExit(f"FATAL: {problem}")
+    return line
 
 # The companion study's code. The two case studies import its figure style rather than
 # re-implementing it. It is a separate project outside this repository, and the case studies are the
@@ -72,6 +99,15 @@ def require_companion(what):
 # because they are a third-party release rather than a product of this build. Set $LTDB_LTP_DATA to
 # where they are unpacked.
 LTP_DATA = os.environ.get("LTDB_LTP_DATA", "")
+
+
+def require_inputs(required):
+    """Exit, naming every absent input of `required`, before the caller reads any of them. Each entry
+    is (path, the environment variable that relocates it or None, what it is)."""
+    missing = [(p, v, w) for p, v, w in required if not os.path.exists(p)]
+    if missing:
+        raise SystemExit("FATAL: inputs this script reads are absent:\n" + "\n".join(
+            f"  {w}: {p}" + (f" (set {v} to its location)" if v else "") for p, v, w in missing))
 
 
 def require_ltp(what):

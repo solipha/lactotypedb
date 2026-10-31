@@ -120,7 +120,7 @@ def counts_rows(recs: list) -> list:
     n_taxa = len({r["species_binomial"] for r in recs})
     c = lambda s: sum(r["infraspecific_status"] == s for r in rep)
     return [
-        ("species_level_taxa_total", n_taxa, "TOTAL species-level taxa in scope = species with usable 16S + abstained"),
+        ("species_level_taxa_total", n_taxa, "total species-level taxa in scope = species with usable 16S + abstained"),
         ("species_with_usable_16S", n_species, "distinct species represented in the reference"),
         ("abstained_taxa", len(ab), "species with no usable type-strain 16S; each with a reason in database_ledger.csv"),
         ("reference_16S_sequences", len(rep), "16S sequences in the reference = plain-species + autonyms + heterotypic subspecies"),
@@ -129,9 +129,9 @@ def counts_rows(recs: list) -> list:
         # tables/database_universe_counts.csv, whose sha256 is recorded in RUN.json. Editing one
         # changes a deposited byte and breaks reproduction against the deposit, so the wording is
         # frozen at the release and any change waits for a rebuild.
-        ("autonym_sequences", c("autonym"), "nominotypical autonyms; each IS its species; already inside the species count"),
-        ("heterotypic_subspecies_sequences", c("heterotypic_subspecies"), "extra infraspecific taxa; fold into their species; NOT separate species"),
-        ("subspecies_labelled_entries", c("autonym") + c("heterotypic_subspecies"), "autonyms + heterotypic; NOT droppable subspecies"),
+        ("autonym_sequences", c("autonym"), "nominotypical autonyms; each is its species; already inside the species count"),
+        ("heterotypic_subspecies_sequences", c("heterotypic_subspecies"), "extra infraspecific taxa; fold into their species; not separate species"),
+        ("subspecies_labelled_entries", c("autonym") + c("heterotypic_subspecies"), "autonyms + heterotypic; not droppable subspecies"),
         ("stale_genus_synonyms", sum(r["stale_genus_name"] == "TRUE" for r in rep), "old-genus names folding to the current species; a naive subsp-strip double-counts these"),
         ("ledger_rows_total", len(recs), "represented sequences + abstained taxa"),
     ]

@@ -7,8 +7,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10667,Levilactobacillus tongjiangensis,GCF_003946345.1,GCF_042659505.1,99.992,99.984,99.984,ok
 10668,Levilactobacillus fuyuanensis,GCF_003946395.1,GCF_042680445.1,99.993,99.982,99.982,ok
 10669,Levilactobacillus tangyuanensis,GCF_003946545.1,GCF_042659365.1,99.998,99.999,99.998,ok
-10672,Loigolactobacillus zhaoyuanensis,GCF_003946385.1,GCF_042679905.1,99.979,99.981,99.979,ok
-10673,Loigolactobacillus jiayinensis,GCF_003946445.1,GCF_042659565.1,99.995,99.952,99.952,ok
 10674,Lacticaseibacillus baoqingensis,GCF_003946165.1,GCF_042680485.1,99.990,99.976,99.976,ok
 10675,Lacticaseibacillus jixianensis,GCF_003946485.1,GCF_042679425.1,99.987,99.986,99.986,ok
 10675,Lacticaseibacillus jixianensis,GCF_003946485.1,GCF_042680545.1,99.991,99.987,99.987,ok
@@ -22,7 +20,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10687,Lacticaseibacillus yichunensis,GCF_003946405.1,GCF_042680385.1,99.987,99.989,99.987,ok
 10691,Lactiplantibacillus songbeiensis,GCF_005405125.1,GCF_042680305.1,99.995,99.991,99.991,ok
 10692,Lactiplantibacillus dongliensis,GCF_005405105.1,GCF_042659475.1,99.997,99.990,99.990,ok
-10693,Lactiplantibacillus daowaiensis,GCF_005405085.1,GCF_042659405.1,99.996,99.993,99.993,ok
 10694,Lactiplantibacillus nangangensis,GCF_005405065.1,GCF_042658865.1,99.992,99.971,99.971,ok
 10695,Lactiplantibacillus daoliensis,GCF_005405005.1,GCF_042659385.1,99.972,99.966,99.966,ok
 10698,Companilactobacillus mishanensis,GCF_003946505.1,GCF_042680505.1,99.999,99.998,99.998,ok
@@ -31,15 +28,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10705,Agrilactobacillus yilanensis,GCF_003946725.1,GCF_042680425.1,99.993,99.976,99.976,ok
 10706,Apilactobacillus kunkeei,GCF_001281265.1,GCF_001433825.1,99.984,99.999,99.984,ok
 10707,Bombilactobacillus mellifer,GCF_000970795.1,GCF_042663165.1,99.990,99.985,99.985,ok
-10708,Lactiplantibacillus plantarum,GCA_000615325.1,GCA_900452585.1,,,,genome_not_staged:GCA_000615325.1
-10708,Lactiplantibacillus plantarum,GCA_000615325.1,GCF_000143745.1,,,,genome_not_staged:GCA_000615325.1
-10708,Lactiplantibacillus plantarum,GCA_000615325.1,GCF_001434175.1,,,,genome_not_staged:GCA_000615325.1
-10708,Lactiplantibacillus plantarum,GCA_000615325.1,GCF_007989145.1,,,,genome_not_staged:GCA_000615325.1
-10708,Lactiplantibacillus plantarum,GCA_000615325.1,GCF_014131735.1,,,,genome_not_staged:GCA_000615325.1
-10708,Lactiplantibacillus plantarum,GCA_900452585.1,GCF_000143745.1,99.922,99.942,99.922,ok
-10708,Lactiplantibacillus plantarum,GCA_900452585.1,GCF_001434175.1,99.896,99.956,99.896,ok
-10708,Lactiplantibacillus plantarum,GCA_900452585.1,GCF_007989145.1,99.910,99.961,99.910,ok
-10708,Lactiplantibacillus plantarum,GCA_900452585.1,GCF_014131735.1,99.971,99.961,99.961,ok
 10708,Lactiplantibacillus plantarum,GCF_000143745.1,GCF_001434175.1,99.968,99.983,99.968,ok
 10708,Lactiplantibacillus plantarum,GCF_000143745.1,GCF_007989145.1,99.967,99.992,99.967,ok
 10708,Lactiplantibacillus plantarum,GCF_000143745.1,GCF_014131735.1,99.979,99.959,99.959,ok
@@ -49,10 +37,7 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10709,Fructilactobacillus fructivorans,GCF_000185465.1,GCF_001434095.1,99.983,99.990,99.983,ok
 10709,Fructilactobacillus fructivorans,GCF_000185465.1,GCF_003368395.1,99.993,99.992,99.992,ok
 10709,Fructilactobacillus fructivorans,GCF_001434095.1,GCF_003368395.1,99.989,99.982,99.982,ok
-10711,Lacticaseibacillus casei,GCA_000615205.1,GCF_000829055.1,,,,genome_not_staged:GCA_000615205.1
-10713,Liquorilactobacillus mali,GCF_000260415.1,GCF_000276905.1,99.874,99.977,99.874,ok
 10713,Liquorilactobacillus mali,GCF_000260415.1,GCF_001436535.1,99.947,99.965,99.947,ok
-10713,Liquorilactobacillus mali,GCF_000276905.1,GCF_001436535.1,99.958,99.903,99.903,ok
 10714,Ligilactobacillus salivarius,GCF_001435955.1,GCF_029823545.1,99.983,99.974,99.974,ok
 10714,Ligilactobacillus salivarius,GCF_001435955.1,GCF_053470905.1,99.983,99.974,99.974,ok
 10714,Ligilactobacillus salivarius,GCF_001435955.1,GCF_965136025.1,99.979,99.955,99.955,ok
@@ -70,22 +55,13 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10726,Companilactobacillus alimentarius,GCF_001434745.1,GCF_002849895.1,99.992,99.966,99.966,ok
 10726,Companilactobacillus alimentarius,GCF_001434745.1,GCF_007991795.1,99.992,99.998,99.992,ok
 10726,Companilactobacillus alimentarius,GCF_002849895.1,GCF_007991795.1,99.968,99.999,99.968,ok
-10727,Amylolactobacillus amylophilus,GCF_001311665.1,GCF_001436185.1,99.845,99.829,99.829,ok
-10727,Amylolactobacillus amylophilus,GCF_001311665.1,GCF_001936335.1,99.847,99.821,99.821,ok
-10727,Amylolactobacillus amylophilus,GCF_001311665.1,GCF_006540265.1,99.839,99.836,99.836,ok
-10727,Amylolactobacillus amylophilus,GCF_001436185.1,GCF_001936335.1,99.998,99.988,99.988,ok
 10727,Amylolactobacillus amylophilus,GCF_001436185.1,GCF_006540265.1,99.987,99.998,99.987,ok
-10727,Amylolactobacillus amylophilus,GCF_001936335.1,GCF_006540265.1,99.965,99.999,99.965,ok
 10729,Ligilactobacillus animalis,GCF_000183825.1,GCF_001434535.1,99.958,99.970,99.958,ok
 10730,Limosilactobacillus antri,GCF_000160835.1,GCF_001435475.1,99.914,99.981,99.914,ok
-10731,Ligilactobacillus apodemi,GCF_000615885.1,GCF_001434405.1,99.971,99.936,99.936,ok
 10733,Ligilactobacillus aviarius,GCF_001436315.1,GCF_007989665.1,99.918,99.990,99.918,ok
 10733,Ligilactobacillus aviarius,GCF_001436315.1,GCF_039521485.1,99.993,99.993,99.993,ok
 10733,Ligilactobacillus aviarius,GCF_007989665.1,GCF_039521485.1,99.989,99.917,99.917,ok
 10736,Companilactobacillus bobalius,GCF_001434855.1,GCF_002179915.1,99.991,99.989,99.989,ok
-10736,Companilactobacillus bobalius,GCF_001434855.1,GCF_009764355.1,99.915,99.925,99.915,ok
-10736,Companilactobacillus bobalius,GCF_002179915.1,GCF_009764355.1,99.926,99.922,99.922,ok
-10738,Lacticaseibacillus camelliae,GCF_001311195.1,GCF_001436615.1,99.895,99.826,99.826,ok
 10741,Limosilactobacillus fermentum,GCF_000159215.1,GCF_005341425.1,99.803,99.766,99.766,ok
 10741,Limosilactobacillus fermentum,GCF_000159215.1,GCF_013394085.1,99.817,99.824,99.817,ok
 10741,Limosilactobacillus fermentum,GCF_000159215.1,GCF_029823225.1,99.890,99.949,99.890,ok
@@ -97,7 +73,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10741,Limosilactobacillus fermentum,GCF_013394085.1,GCF_053471145.1,99.897,99.989,99.897,ok
 10741,Limosilactobacillus fermentum,GCF_029823225.1,GCF_053471145.1,100.000,100.000,100.000,ok
 10742,Ligilactobacillus ceti,GCF_000423245.1,GCF_001438785.1,99.991,99.994,99.991,ok
-10744,Secundilactobacillus collinoides,GCF_001312845.1,GCF_001435975.1,99.863,99.827,99.827,ok
 10745,Lapidilactobacillus concavus,GCF_001435835.1,GCF_007989025.1,99.939,99.999,99.939,ok
 10747,Companilactobacillus crustorum,GCF_001434585.1,GCF_001438825.1,99.974,99.943,99.943,ok
 10747,Companilactobacillus crustorum,GCF_001434585.1,GCF_007992035.1,99.934,99.993,99.934,ok
@@ -105,16 +80,10 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10747,Companilactobacillus crustorum,GCF_001438825.1,GCF_007992035.1,99.910,99.995,99.910,ok
 10747,Companilactobacillus crustorum,GCF_001438825.1,GCF_965211585.1,99.860,99.840,99.840,ok
 10747,Companilactobacillus crustorum,GCF_007992035.1,GCF_965211585.1,99.992,99.830,99.830,ok
-10748,Latilactobacillus curvatus,GCA_001311645.1,GCF_001435495.1,,,,genome_not_staged:GCA_001311645.1
-10748,Latilactobacillus curvatus,GCA_001311645.1,GCF_004101845.1,,,,genome_not_staged:GCA_001311645.1
-10748,Latilactobacillus curvatus,GCA_001311645.1,GCF_006540285.1,,,,genome_not_staged:GCA_001311645.1
 10748,Latilactobacillus curvatus,GCF_001435495.1,GCF_004101845.1,99.965,99.695,99.695,ok
 10748,Latilactobacillus curvatus,GCF_001435495.1,GCF_006540285.1,99.957,99.799,99.799,ok
 10748,Latilactobacillus curvatus,GCF_004101845.1,GCF_006540285.1,99.878,99.999,99.878,ok
 10750,Lentilactobacillus diolivorans,GCF_001434255.1,GCF_007992335.1,99.934,99.999,99.934,ok
-10751,Ligilactobacillus equi,GCF_000615765.1,GCF_001435735.1,99.964,99.891,99.891,ok
-10752,Limosilactobacillus equigenerosi,GCF_001311375.1,GCF_001435245.1,99.894,99.892,99.892,ok
-10752,Limosilactobacillus equigenerosi,GCF_001311375.1,GCF_001570685.1,99.849,99.902,99.849,ok
 10752,Limosilactobacillus equigenerosi,GCF_001435245.1,GCF_001570685.1,99.947,99.992,99.947,ok
 10754,Companilactobacillus farciminis,GCF_000184535.1,GCF_001434775.1,99.952,99.975,99.952,ok
 10754,Companilactobacillus farciminis,GCF_000184535.1,GCF_002706745.1,99.935,99.928,99.928,ok
@@ -122,39 +91,19 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10754,Companilactobacillus farciminis,GCF_001434775.1,GCF_002706745.1,99.996,99.929,99.929,ok
 10754,Companilactobacillus farciminis,GCF_001434775.1,GCF_004354695.1,99.991,99.947,99.947,ok
 10754,Companilactobacillus farciminis,GCF_002706745.1,GCF_004354695.1,99.990,100.000,99.990,ok
-10755,Lentilactobacillus farraginis,GCF_000583655.1,GCF_001435875.1,99.967,99.957,99.957,ok
 10756,Lentilactobacillus parabuchneri,GCF_001435315.1,GCF_001591885.1,99.953,99.998,99.953,ok
 10756,Lentilactobacillus parabuchneri,GCF_001435315.1,GCF_029823065.1,99.996,99.962,99.962,ok
 10756,Lentilactobacillus parabuchneri,GCF_001591885.1,GCF_029823065.1,99.999,99.924,99.924,ok
-10758,Fructilactobacillus florum,GCF_001311215.1,GCF_001436645.1,99.824,99.857,99.824,ok
-10760,Latilactobacillus fuchuensis,GCA_000615805.1,GCF_001435065.1,,,,genome_not_staged:GCA_000615805.1
 10765,Schleiferilactobacillus harbinensis,GCF_000425885.1,GCF_001436325.1,99.973,99.993,99.973,ok
-10766,Ligilactobacillus hayakitensis,GCF_000615845.1,GCF_001434455.1,99.968,99.946,99.946,ok
 10767,Lentilactobacillus hilgardii,GCF_000159315.1,GCF_001434655.1,99.904,99.962,99.904,ok
 10767,Lentilactobacillus hilgardii,GCF_000159315.1,GCF_004354795.1,99.858,99.808,99.808,ok
 10767,Lentilactobacillus hilgardii,GCF_001434655.1,GCF_004354795.1,99.996,99.913,99.913,ok
 10768,Liquorilactobacillus hordei,GCF_001434845.1,GCF_019443985.1,99.997,99.875,99.875,ok
-10770,Lentilactobacillus kefiri,GCA_001311745.1,GCF_001436175.1,,,,genome_not_staged:GCA_001311745.1
-10770,Lentilactobacillus kefiri,GCA_001311745.1,GCF_007989105.1,,,,genome_not_staged:GCA_001311745.1
-10770,Lentilactobacillus kefiri,GCA_001311745.1,GCF_039535765.1,,,,genome_not_staged:GCA_001311745.1
-10770,Lentilactobacillus kefiri,GCF_001436175.1,GCF_007989105.1,99.934,99.993,99.934,ok
-10770,Lentilactobacillus kefiri,GCF_001436175.1,GCF_039535765.1,99.995,99.968,99.968,ok
 10770,Lentilactobacillus kefiri,GCF_007989105.1,GCF_039535765.1,99.998,99.967,99.967,ok
-10771,Secundilactobacillus kimchicus,GCF_001313205.1,GCF_001433995.1,99.821,99.824,99.821,ok
-10772,Companilactobacillus kimchii,GCF_001311095.1,GCF_001435445.1,99.969,99.965,99.965,ok
-10772,Companilactobacillus kimchii,GCF_001311095.1,GCF_002191155.1,99.965,99.964,99.964,ok
-10772,Companilactobacillus kimchii,GCF_001311095.1,GCF_009764365.1,99.963,99.948,99.948,ok
 10772,Companilactobacillus kimchii,GCF_001435445.1,GCF_002191155.1,99.998,99.994,99.994,ok
-10772,Companilactobacillus kimchii,GCF_001435445.1,GCF_009764365.1,99.996,99.986,99.986,ok
-10772,Companilactobacillus kimchii,GCF_002191155.1,GCF_009764365.1,99.990,99.983,99.983,ok
-10773,Lentilactobacillus kisonensis,GCF_001311425.1,GCF_001434135.1,99.882,99.871,99.871,ok
-10775,Fructilactobacillus lindneri,GCA_001311115.1,GCF_001438685.1,,,,genome_not_staged:GCA_001311115.1
-10775,Fructilactobacillus lindneri,GCA_001311115.1,GCF_002907375.1,,,,genome_not_staged:GCA_001311115.1
-10775,Fructilactobacillus lindneri,GCA_001311115.1,GCF_900167245.1,,,,genome_not_staged:GCA_001311115.1
 10775,Fructilactobacillus lindneri,GCF_001438685.1,GCF_002907375.1,99.992,99.965,99.965,ok
 10775,Fructilactobacillus lindneri,GCF_001438685.1,GCF_900167245.1,99.946,99.976,99.946,ok
 10775,Fructilactobacillus lindneri,GCF_002907375.1,GCF_900167245.1,99.961,99.942,99.942,ok
-10776,Lacticaseibacillus manihotivorans,GCF_001311155.1,GCF_001435035.1,99.830,99.812,99.812,ok
 10777,Companilactobacillus mindensis,GCF_001434275.1,GCF_007992055.1,99.898,99.996,99.898,ok
 10778,Limosilactobacillus mucosae,GCF_001436025.1,GCF_043386705.1,99.990,99.939,99.939,ok
 10778,Limosilactobacillus mucosae,GCF_001436025.1,GCF_965136895.1,99.975,99.927,99.927,ok
@@ -170,25 +119,15 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10783,Companilactobacillus nodensis,GCF_000615905.1,GCF_001435555.1,99.981,99.962,99.962,ok
 10783,Companilactobacillus nodensis,GCF_000615905.1,GCF_001592065.1,99.976,99.948,99.948,ok
 10783,Companilactobacillus nodensis,GCF_001435555.1,GCF_001592065.1,99.998,99.999,99.998,ok
-10784,Secundilactobacillus odoratitofui,GCF_001313185.1,GCF_001434895.1,99.872,99.865,99.865,ok
-10788,Lentilactobacillus otakiensis,GCA_001311395.1,GCF_000415925.1,,,,genome_not_staged:GCA_001311395.1
-10788,Lentilactobacillus otakiensis,GCA_001311395.1,GCF_001434145.1,,,,genome_not_staged:GCA_001311395.1
 10788,Lentilactobacillus otakiensis,GCF_000415925.1,GCF_001434145.1,99.998,99.997,99.997,ok
-10789,Apilactobacillus ozensis,GCF_001311485.1,GCF_001435995.1,99.830,99.799,99.799,ok
 10790,Limosilactobacillus panis,GCF_001027985.1,GCF_001435935.1,99.926,99.948,99.926,ok
-10791,Lacticaseibacillus pantheris,GCF_001311175.1,GCF_001435155.1,99.885,99.850,99.850,ok
-10791,Lacticaseibacillus pantheris,GCF_001311175.1,GCF_001591865.1,99.749,99.892,99.749,ok
 10791,Lacticaseibacillus pantheris,GCF_001435155.1,GCF_001591865.1,99.764,99.993,99.764,ok
 10792,Levilactobacillus parabrevis,GCF_000383435.1,GCF_001434055.1,99.975,99.986,99.975,ok
 10792,Levilactobacillus parabrevis,GCF_000383435.1,GCF_001437515.1,99.958,99.968,99.958,ok
 10792,Levilactobacillus parabrevis,GCF_001434055.1,GCF_001437515.1,99.985,99.947,99.947,ok
-10794,Secundilactobacillus paracollinoides,GCF_001311135.1,GCF_001435115.1,99.888,99.881,99.881,ok
-10795,Lentilactobacillus parafarraginis,GCF_001311355.1,GCF_001435895.1,99.936,99.934,99.934,ok
 10796,Lentilactobacillus parakefiri,GCF_002157585.1,GCF_004354625.1,99.957,99.934,99.934,ok
 10796,Lentilactobacillus parakefiri,GCF_002157585.1,GCF_039535645.1,99.945,99.989,99.945,ok
 10796,Lentilactobacillus parakefiri,GCF_004354625.1,GCF_039535645.1,99.946,99.991,99.946,ok
-10797,Companilactobacillus paralimentarius,GCF_000615725.1,GCF_001434985.1,99.966,99.905,99.905,ok
-10797,Companilactobacillus paralimentarius,GCF_000615725.1,GCF_009764345.1,99.976,99.876,99.876,ok
 10797,Companilactobacillus paralimentarius,GCF_001434985.1,GCF_009764345.1,99.992,99.965,99.965,ok
 10798,Lactiplantibacillus paraplantarum,GCF_001435655.1,GCF_003641145.1,99.936,99.842,99.842,ok
 10798,Lactiplantibacillus paraplantarum,GCF_001435655.1,GCF_007991915.1,99.970,99.994,99.970,ok
@@ -219,34 +158,19 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10809,Fructilactobacillus sanfranciscensis,GCF_002907365.1,GCF_003369815.1,99.953,99.989,99.953,ok
 10809,Fructilactobacillus sanfranciscensis,GCF_002907365.1,GCF_039535745.1,99.942,99.983,99.942,ok
 10809,Fructilactobacillus sanfranciscensis,GCF_003369815.1,GCF_039535745.1,99.976,99.972,99.972,ok
-10810,Liquorilactobacillus satsumensis,GCA_001312045.1,GCF_001435195.1,,,,genome_not_staged:GCA_001312045.1
 10812,Levilactobacillus senmaizukei,GCF_001436675.1,GCF_001592085.1,99.983,99.999,99.983,ok
-10813,Lacticaseibacillus sharpeae,GCF_001311055.1,GCF_001436225.1,99.946,99.938,99.938,ok
 10814,Furfurilactobacillus siliginis,GCF_001437435.1,GCF_007989765.1,99.918,99.988,99.918,ok
-10815,Secundilactobacillus similis,GCF_001311075.1,GCF_001436595.1,99.925,99.888,99.888,ok
-10815,Secundilactobacillus similis,GCF_001311075.1,GCF_039538585.1,99.939,99.865,99.865,ok
 10815,Secundilactobacillus similis,GCF_001436595.1,GCF_039538585.1,99.976,99.956,99.956,ok
 10816,Levilactobacillus spicheri,GCF_001435095.1,GCF_007991955.1,99.928,99.998,99.928,ok
-10817,Liquorilactobacillus sucicola,GCF_000612445.1,GCF_001436705.1,99.974,99.980,99.974,ok
 10818,Paucilactobacillus suebicus,GCF_000260395.1,GCF_001434475.1,99.959,99.981,99.959,ok
-10820,Lacticaseibacillus thailandensis,GCF_001312865.1,GCF_001436135.1,99.893,99.891,99.891,ok
 10825,Companilactobacillus versmoldensis,GCF_000260455.1,GCF_001434295.1,99.991,99.988,99.988,ok
 10826,Liquorilactobacillus vini,GCF_000255495.1,GCF_001435395.1,99.782,99.811,99.782,ok
 10827,Levilactobacillus zymae,GCF_001434115.1,GCF_007991995.1,99.990,99.997,99.990,ok
 10827,Levilactobacillus zymae,GCF_001434115.1,GCF_963243745.1,99.996,99.940,99.940,ok
 10827,Levilactobacillus zymae,GCF_007991995.1,GCF_963243745.1,99.998,99.927,99.927,ok
-10829,Lacticaseibacillus saniviri,GCF_001311785.1,GCF_001437465.1,99.878,99.858,99.858,ok
-10830,Lentilactobacillus senioris,GCF_001312065.1,GCF_001436555.1,99.767,99.749,99.749,ok
-10831,Lacticaseibacillus nasuensis,GCF_001311255.1,GCF_001434705.1,99.876,99.737,99.737,ok
-10838,Paucilactobacillus hokkaidonensis,GCF_000829395.1,GCF_001311505.1,99.790,99.868,99.790,ok
 10838,Paucilactobacillus hokkaidonensis,GCF_000829395.1,GCF_001437505.1,99.910,99.998,99.910,ok
-10838,Paucilactobacillus hokkaidonensis,GCF_001311505.1,GCF_001437505.1,99.856,99.860,99.856,ok
-10840,Secundilactobacillus oryzae,GCF_000740055.1,GCF_001311525.1,99.855,99.880,99.855,ok
 10840,Secundilactobacillus oryzae,GCF_000740055.1,GCF_055396815.1,99.989,99.897,99.897,ok
-10840,Secundilactobacillus oryzae,GCF_001311525.1,GCF_055396815.1,99.891,99.716,99.716,ok
 10843,Companilactobacillus heilongjiangensis,GCF_000831645.3,GCF_005405325.1,99.962,99.996,99.962,ok
-10845,Secundilactobacillus silagei,GCF_001313225.1,GCF_002217945.1,99.851,99.855,99.851,ok
-10845,Secundilactobacillus silagei,GCF_001313225.1,GCF_004354595.1,99.875,99.849,99.849,ok
 10845,Secundilactobacillus silagei,GCF_002217945.1,GCF_004354595.1,99.990,99.965,99.965,ok
 10849,Bombilactobacillus bombi,GCF_042432605.1,GCF_964340835.1,99.998,99.966,99.966,ok
 10853,Bombilactobacillus mellis,GCF_000967245.1,GCF_042676405.1,99.996,99.988,99.988,ok
@@ -257,18 +181,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 10872,Secundilactobacillus malefermentans,GCF_000260775.1,GCF_001436395.1,99.986,99.990,99.986,ok
 10872,Secundilactobacillus malefermentans,GCF_000260775.1,GCF_004354735.1,99.996,99.828,99.828,ok
 10872,Secundilactobacillus malefermentans,GCF_001436395.1,GCF_004354735.1,99.996,99.858,99.858,ok
-10873,Agrilactobacillus composti,GCF_000583695.1,GCF_001436375.1,99.952,99.933,99.933,ok
-10875,Levilactobacillus brevis,GCF_000469365.1,GCF_001433855.1,99.976,99.911,99.911,ok
-10875,Levilactobacillus brevis,GCF_000469365.1,GCF_900475625.1,99.974,99.919,99.919,ok
-10875,Levilactobacillus brevis,GCF_000469365.1,GCF_965136155.1,99.978,99.927,99.927,ok
-10875,Levilactobacillus brevis,GCF_001433855.1,GCF_900475625.1,99.996,99.986,99.986,ok
-10875,Levilactobacillus brevis,GCF_001433855.1,GCF_965136155.1,99.994,99.991,99.991,ok
-10875,Levilactobacillus brevis,GCF_900475625.1,GCF_965136155.1,99.993,99.998,99.993,ok
-10877,Latilactobacillus sakei subsp. sakei,GCA_000615365.1,GCF_001434065.1,,,,genome_not_staged:GCA_000615365.1
-10877,Latilactobacillus sakei subsp. sakei,GCA_000615365.1,GCF_002370355.1,,,,genome_not_staged:GCA_000615365.1
-10877,Latilactobacillus sakei subsp. sakei,GCA_000615365.1,GCF_004354475.1,,,,genome_not_staged:GCA_000615365.1
-10877,Latilactobacillus sakei subsp. sakei,GCA_000615365.1,GCF_007989165.1,,,,genome_not_staged:GCA_000615365.1
-10877,Latilactobacillus sakei subsp. sakei,GCA_000615365.1,GCF_029823535.1,,,,genome_not_staged:GCA_000615365.1
 10877,Latilactobacillus sakei subsp. sakei,GCF_001434065.1,GCF_002370355.1,99.992,99.938,99.938,ok
 10877,Latilactobacillus sakei subsp. sakei,GCF_001434065.1,GCF_004354475.1,99.999,99.975,99.975,ok
 10877,Latilactobacillus sakei subsp. sakei,GCF_001434065.1,GCF_007989165.1,99.959,99.989,99.959,ok
@@ -321,23 +233,10 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 28168,Periweissella fabalis,GCF_012396505.1,GCF_053758645.1,99.999,99.990,99.990,ok
 28168,Periweissella fabalis,GCF_023657345.1,GCF_053758645.1,99.988,99.980,99.980,ok
 28169,Periweissella fabaria,GCF_023657385.1,GCF_918814575.1,99.996,99.988,99.988,ok
-29889,Lentilactobacillus rapi subsp. rapi,GCF_001311445.1,GCF_001436255.1,99.891,99.869,99.869,ok
-29889,Lentilactobacillus rapi subsp. rapi,GCF_001311445.1,GCF_007992555.1,99.840,99.882,99.840,ok
 29889,Lentilactobacillus rapi subsp. rapi,GCF_001436255.1,GCF_007992555.1,99.903,99.999,99.903,ok
-36028,Holzapfeliella floricola,GCF_001311465.1,GCF_001436605.1,99.839,99.810,99.810,ok
 46842,Lactobacillus delbrueckii subsp. allosunkii,GCF_001190005.1,GCF_001888965.1,99.995,99.957,99.957,ok
-53168,Lactobacillus amylovorus subsp. amylovorus,GCF_001433985.1,GCF_002706375.1,99.951,99.855,99.855,ok
-5393,Leuconostoc litchii,GCF_008107645.1,GCF_030161775.1,99.974,99.966,99.966,ok
 7329,Weissella sagaensis,GCF_005405285.1,GCF_042659285.1,99.982,99.992,99.982,ok
-777242,Lactobacillus acetotolerans,GCA_001311725.1,GCF_001436775.1,,,,genome_not_staged:GCA_001311725.1
-777242,Lactobacillus acetotolerans,GCA_001311725.1,GCF_014648715.1,,,,genome_not_staged:GCA_001311725.1
 777242,Lactobacillus acetotolerans,GCF_001436775.1,GCF_014648715.1,99.996,99.967,99.967,ok
-777244,Lactobacillus acidophilus,GCA_000615165.1,GCF_000469705.1,,,,genome_not_staged:GCA_000615165.1
-777244,Lactobacillus acidophilus,GCA_000615165.1,GCF_000786395.1,,,,genome_not_staged:GCA_000615165.1
-777244,Lactobacillus acidophilus,GCA_000615165.1,GCF_001433895.1,,,,genome_not_staged:GCA_000615165.1
-777244,Lactobacillus acidophilus,GCA_000615165.1,GCF_001591845.1,,,,genome_not_staged:GCA_000615165.1
-777244,Lactobacillus acidophilus,GCA_000615165.1,GCF_003047065.1,,,,genome_not_staged:GCA_000615165.1
-777244,Lactobacillus acidophilus,GCA_000615165.1,GCF_034298135.1,,,,genome_not_staged:GCA_000615165.1
 777244,Lactobacillus acidophilus,GCF_000469705.1,GCF_000786395.1,99.986,99.980,99.980,ok
 777244,Lactobacillus acidophilus,GCF_000469705.1,GCF_001433895.1,99.985,99.975,99.975,ok
 777244,Lactobacillus acidophilus,GCF_000469705.1,GCF_001591845.1,99.989,99.981,99.981,ok
@@ -356,21 +255,12 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 777248,Lactobacillus amylolyticus,GCF_000178475.1,GCF_001435665.1,99.956,99.985,99.956,ok
 777248,Lactobacillus amylolyticus,GCF_000178475.1,GCF_004354545.1,99.997,99.922,99.922,ok
 777248,Lactobacillus amylolyticus,GCF_001435665.1,GCF_004354545.1,99.994,99.902,99.902,ok
-777285,Lactobacillus crispatus,GCA_001311685.1,GCF_001434005.1,,,,genome_not_staged:GCA_001311685.1
-777285,Lactobacillus crispatus,GCA_001311685.1,GCF_002088015.1,,,,genome_not_staged:GCA_001311685.1
-777285,Lactobacillus crispatus,GCA_001311685.1,GCF_008694755.1,,,,genome_not_staged:GCA_001311685.1
-777285,Lactobacillus crispatus,GCA_001311685.1,GCF_018987235.1,,,,genome_not_staged:GCA_001311685.1
 777285,Lactobacillus crispatus,GCF_001434005.1,GCF_002088015.1,99.996,99.959,99.959,ok
 777285,Lactobacillus crispatus,GCF_001434005.1,GCF_008694755.1,99.984,99.994,99.984,ok
 777285,Lactobacillus crispatus,GCF_001434005.1,GCF_018987235.1,99.990,99.789,99.789,ok
 777285,Lactobacillus crispatus,GCF_002088015.1,GCF_008694755.1,99.973,99.999,99.973,ok
 777285,Lactobacillus crispatus,GCF_002088015.1,GCF_018987235.1,99.991,99.796,99.796,ok
 777285,Lactobacillus crispatus,GCF_008694755.1,GCF_018987235.1,99.993,99.771,99.771,ok
-777292,Lactobacillus delbrueckii subsp. bulgaricus,GCA_001311275.1,GCF_000056065.1,,,,genome_not_staged:GCA_001311275.1
-777292,Lactobacillus delbrueckii subsp. bulgaricus,GCA_001311275.1,GCF_001437195.1,,,,genome_not_staged:GCA_001311275.1
-777292,Lactobacillus delbrueckii subsp. bulgaricus,GCA_001311275.1,GCF_006539405.1,,,,genome_not_staged:GCA_001311275.1
-777292,Lactobacillus delbrueckii subsp. bulgaricus,GCA_001311275.1,GCF_029823585.1,,,,genome_not_staged:GCA_001311275.1
-777292,Lactobacillus delbrueckii subsp. bulgaricus,GCA_001311275.1,GCF_053471205.1,,,,genome_not_staged:GCA_001311275.1
 777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_000056065.1,GCF_001437195.1,99.827,99.947,99.827,ok
 777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_000056065.1,GCF_006539405.1,99.846,99.996,99.846,ok
 777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_000056065.1,GCF_029823585.1,99.927,99.987,99.927,ok
@@ -381,17 +271,11 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_006539405.1,GCF_029823585.1,99.982,99.905,99.905,ok
 777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_006539405.1,GCF_053471205.1,99.982,99.905,99.905,ok
 777292,Lactobacillus delbrueckii subsp. bulgaricus,GCF_029823585.1,GCF_053471205.1,100.000,100.000,100.000,ok
-777293,Lactobacillus delbrueckii subsp. delbrueckii,GCA_000615095.1,GCF_001433875.1,,,,genome_not_staged:GCA_000615095.1
-777293,Lactobacillus delbrueckii subsp. delbrueckii,GCA_000615095.1,GCF_001908495.1,,,,genome_not_staged:GCA_000615095.1
-777293,Lactobacillus delbrueckii subsp. delbrueckii,GCA_000615095.1,GCF_006740305.1,,,,genome_not_staged:GCA_000615095.1
-777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_001433875.1,GCF_001908495.1,99.953,99.756,99.756,ok
-777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_001433875.1,GCF_006740305.1,97.672,97.649,97.649,ok
 777293,Lactobacillus delbrueckii subsp. delbrueckii,GCF_001908495.1,GCF_006740305.1,97.552,97.513,97.513,ok
 777294,Lactobacillus delbrueckii subsp. indicus,GCF_001435795.1,GCF_001908415.1,99.988,99.855,99.855,ok
 777295,Lactobacillus delbrueckii subsp. lactis,GCF_000192165.1,GCF_001434635.1,99.813,99.985,99.813,ok
 777295,Lactobacillus delbrueckii subsp. lactis,GCF_000192165.1,GCF_002278095.1,99.480,99.432,99.432,ok
 777295,Lactobacillus delbrueckii subsp. lactis,GCF_001434635.1,GCF_002278095.1,99.982,99.703,99.703,ok
-777310,Lactobacillus gallinarum,GCA_000614735.1,GCF_001434975.1,,,,genome_not_staged:GCA_000614735.1
 777311,Lactobacillus gasseri,GCA_000615125.1,GCF_000014425.1,99.989,99.965,99.965,ok
 777311,Lactobacillus gasseri,GCA_000615125.1,GCF_008868295.1,99.965,99.978,99.965,ok
 777311,Lactobacillus gasseri,GCA_000615125.1,GCF_029823575.1,99.985,99.989,99.985,ok
@@ -430,24 +314,14 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 777327,Lactobacillus jensenii,GCF_001436455.1,GCF_053471185.1,99.985,99.924,99.924,ok
 777327,Lactobacillus jensenii,GCF_018094625.1,GCF_053471185.1,99.996,99.993,99.993,ok
 777328,Lactobacillus johnsonii,GCF_000159355.1,GCF_001433975.1,99.976,99.990,99.976,ok
-777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCA_000615685.1,GCF_001435275.1,,,,genome_not_staged:GCA_000615685.1
-777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCA_000615685.1,GCF_039521585.1,,,,genome_not_staged:GCA_000615685.1
-777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCA_000615685.1,GCF_900103655.1,,,,genome_not_staged:GCA_000615685.1
 777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_001435275.1,GCF_039521585.1,99.985,99.969,99.969,ok
 777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_001435275.1,GCF_900103655.1,99.984,99.947,99.947,ok
 777332,Lactobacillus kefiranofaciens subsp. kefiranofaciens,GCF_039521585.1,GCF_900103655.1,99.989,99.977,99.977,ok
-777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCA_001311335.1,GCF_001434195.1,,,,genome_not_staged:GCA_001311335.1
-777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCA_001311335.1,GCF_039535625.1,,,,genome_not_staged:GCA_001311335.1
 777333,Lactobacillus kefiranofaciens subsp. kefirgranum,GCF_001434195.1,GCF_039535625.1,99.992,99.929,99.929,ok
-777337,Lactobacillus kitasatonis,GCF_000615285.1,GCF_001434435.1,99.985,99.971,99.971,ok
 777371,Lactobacillus pasteurii,GCF_000297025.1,GCF_001433915.1,99.964,99.978,99.964,ok
 777371,Lactobacillus pasteurii,GCF_000297025.1,GCF_004354755.1,99.997,99.987,99.987,ok
 777371,Lactobacillus pasteurii,GCF_001433915.1,GCF_004354755.1,99.983,99.950,99.950,ok
 777380,Lactobacillus psittaci,GCF_000425905.1,GCF_001435695.1,99.954,99.954,99.954,ok
-777383,Lactobacillus rhamnosus,GCA_000615245.1,GCF_001435405.1,,,,genome_not_staged:GCA_000615245.1
-777383,Lactobacillus rhamnosus,GCA_000615245.1,GCF_002849515.1,,,,genome_not_staged:GCA_000615245.1
-777383,Lactobacillus rhamnosus,GCA_000615245.1,GCF_007990855.1,,,,genome_not_staged:GCA_000615245.1
-777383,Lactobacillus rhamnosus,GCA_000615245.1,GCF_900636965.1,,,,genome_not_staged:GCA_000615245.1
 777383,Lactobacillus rhamnosus,GCF_001435405.1,GCF_002849515.1,99.983,99.980,99.980,ok
 777383,Lactobacillus rhamnosus,GCF_001435405.1,GCF_007990855.1,99.857,99.977,99.857,ok
 777383,Lactobacillus rhamnosus,GCF_001435405.1,GCF_900636965.1,99.986,99.945,99.945,ok
@@ -459,8 +333,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 777536,Leuconostoc carnosum,GCF_014207505.1,GCF_053758825.1,99.942,99.993,99.942,ok
 777536,Leuconostoc carnosum,GCF_019655915.1,GCF_053758825.1,99.996,99.986,99.986,ok
 777537,Leuconostoc citreum,GCF_004354555.1,GCF_008326545.1,99.993,99.999,99.993,ok
-777541,Leuconostoc fallax,GCF_000165675.1,GCF_004354645.1,99.949,99.899,99.899,ok
-777541,Leuconostoc fallax,GCF_000165675.1,GCF_053758865.1,99.949,99.918,99.918,ok
 777541,Leuconostoc fallax,GCF_004354645.1,GCF_053758865.1,99.997,99.993,99.993,ok
 777545,Leuconostoc gasicomitatum,GCF_000196855.1,GCF_019655955.1,99.989,99.999,99.989,ok
 777545,Leuconostoc gasicomitatum,GCF_000196855.1,GCF_030161455.1,99.992,99.999,99.992,ok
@@ -515,15 +387,7 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 779204,Pediococcus acidilactici,GCF_016726765.1,GCF_029823335.1,99.988,99.999,99.988,ok
 779204,Pediococcus acidilactici,GCF_016726765.1,GCF_053758745.1,99.988,99.999,99.988,ok
 779204,Pediococcus acidilactici,GCF_029823335.1,GCF_053758745.1,99.999,99.997,99.997,ok
-779205,Pediococcus cellicola,GCF_001438655.1,GCF_007989045.1,99.993,99.998,99.993,ok
-779205,Pediococcus cellicola,GCF_001438655.1,GCF_042657445.1,99.992,99.984,99.984,ok
-779205,Pediococcus cellicola,GCF_007989045.1,GCF_042657445.1,100.000,99.995,99.995,ok
 779207,Pediococcus claussenii,GCF_000237995.1,GCF_001436905.1,99.921,99.987,99.921,ok
-779208,Pediococcus damnosus,GCF_001437255.1,GCF_039535515.1,99.972,99.892,99.892,ok
-779212,Pediococcus inopinatus,GCF_001438725.1,GCF_002982135.1,99.998,99.835,99.835,ok
-779213,Pediococcus parvulus,GCF_007990205.1,GCF_014651215.1,99.998,99.934,99.934,ok
-779213,Pediococcus parvulus,GCF_007990205.1,GCF_053758685.1,99.997,99.916,99.916,ok
-779213,Pediococcus parvulus,GCF_014651215.1,GCF_053758685.1,99.989,99.992,99.989,ok
 779214,Pediococcus pentosaceus,GCF_001437285.1,GCF_004354495.1,99.990,99.962,99.962,ok
 779214,Pediococcus pentosaceus,GCF_001437285.1,GCF_007992275.1,99.997,99.999,99.997,ok
 779214,Pediococcus pentosaceus,GCF_001437285.1,GCF_016127775.1,99.989,99.972,99.972,ok
@@ -572,15 +436,9 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 783099,Weissella thailandensis,GCF_012396385.1,GCF_042431685.1,99.993,99.988,99.988,ok
 783099,Weissella thailandensis,GCF_012396385.1,GCF_053758525.1,99.996,99.999,99.996,ok
 783099,Weissella thailandensis,GCF_042431685.1,GCF_053758525.1,99.991,99.996,99.991,ok
-783100,Weissella viridescens,GCA_900460455.1,GCF_001437355.1,,,,genome_not_staged:GCA_900460455.1
-783100,Weissella viridescens,GCA_900460455.1,GCF_001460875.1,,,,genome_not_staged:GCA_900460455.1
-783100,Weissella viridescens,GCA_900460455.1,GCF_053758495.1,,,,genome_not_staged:GCA_900460455.1
 783100,Weissella viridescens,GCF_001437355.1,GCF_001460875.1,99.286,99.572,99.286,ok
 783100,Weissella viridescens,GCF_001437355.1,GCF_053758495.1,99.979,99.970,99.970,ok
 783100,Weissella viridescens,GCF_001460875.1,GCF_053758495.1,99.537,99.252,99.252,ok
-785578,Pediococcus ethanolidurans,GCF_001437405.1,GCF_007991575.1,99.970,99.993,99.970,ok
-785578,Pediococcus ethanolidurans,GCF_001437405.1,GCF_900111205.1,99.995,99.968,99.968,ok
-785578,Pediococcus ethanolidurans,GCF_007991575.1,GCF_900111205.1,99.998,99.966,99.966,ok
 787000,Leuconostoc holzapfelii,GCF_012396485.1,GCF_019655995.1,99.993,99.999,99.993,ok
 787000,Leuconostoc holzapfelii,GCF_012396485.1,GCF_053758845.1,99.993,99.998,99.993,ok
 787000,Leuconostoc holzapfelii,GCF_019655995.1,GCF_053758845.1,99.999,99.996,99.996,ok
@@ -596,8 +454,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 787651,Pediococcus argentinicus,GCF_007992295.1,GCF_053758425.1,99.999,99.959,99.959,ok
 787651,Pediococcus argentinicus,GCF_012396535.1,GCF_053758425.1,99.996,99.993,99.993,ok
 787854,Leuconostoc palmae,GCF_019656075.1,GCF_053759585.1,99.997,99.974,99.974,ok
-788332,Lactobacillus equicursoris,GCA_001311765.1,GCF_000312645.1,,,,genome_not_staged:GCA_001311765.1
-788332,Lactobacillus equicursoris,GCA_001311765.1,GCF_001434815.1,,,,genome_not_staged:GCA_001311765.1
 788332,Lactobacillus equicursoris,GCF_000312645.1,GCF_001434815.1,99.838,99.848,99.838,ok
 789697,Lactobacillus gigeriorum,GCF_000296855.1,GCF_001436575.1,99.915,99.959,99.915,ok
 790436,Lactobacillus hominis,GCF_000296835.1,GCF_001436125.1,99.973,99.991,99.973,ok
@@ -605,9 +461,6 @@ lpsn_id,name,accession_a,accession_b,ani_a_to_b,ani_b_to_a,ani_min,status
 791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_000387565.1,GCF_004354615.1,99.984,99.953,99.953,ok
 791167,Lactobacillus delbrueckii subsp. jakobsenii,GCF_001888925.1,GCF_004354615.1,99.927,99.995,99.927,ok
 791484,Lactobacillus apis,GCF_002837055.1,GCF_014635365.1,99.990,99.951,99.951,ok
-791680,Leuconostoc gelidum subsp. aenigmaticum,GCF_019655935.1,GCF_020089505.1,99.992,99.990,99.990,ok
-791680,Leuconostoc gelidum subsp. aenigmaticum,GCF_019655935.1,GCF_054053925.1,99.987,99.984,99.984,ok
-791680,Leuconostoc gelidum subsp. aenigmaticum,GCF_020089505.1,GCF_054053925.1,99.990,99.984,99.984,ok
 791838,Lactobacillus rodentium,GCF_003423665.1,GCF_024622425.1,99.960,99.973,99.960,ok
 791838,Lactobacillus rodentium,GCF_003423665.1,GCF_042432715.1,99.972,99.977,99.972,ok
 791838,Lactobacillus rodentium,GCF_024622425.1,GCF_042432715.1,99.994,99.990,99.990,ok

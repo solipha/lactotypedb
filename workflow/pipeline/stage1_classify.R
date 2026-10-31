@@ -8,10 +8,10 @@
 #   Rscript stage1_classify.R --input <fasta> --outdir <dir> [--chunk <id>] [--threads 8]
 #                             [--reference <fa.gz>]
 #
-# Chunking is safe: features are classified independently of one another, and splitting the input
-# across processes was verified not to change any family verdict or genus call. Bootstrap values
-# themselves are a Monte Carlo estimate and vary by a few points between runs, machines and thread
-# counts; the verdict is the reproducible unit, not the bootstrap byte pattern.
+# Features are classified independently, but dada2's bootstrap draws depend on which features share
+# a chunk, so the chunking changes bootstrap values and, at the minBoot thresholds, some family
+# verdicts and genus calls (workflow/case_food/README.md gives the measured effect). Repeat runs of
+# one chunking differ in the bootstrap values of a few features by one point and changed no verdict.
 
 suppressMessages({library(dada2); library(Biostrings)})
 
@@ -23,7 +23,7 @@ REF_DEFAULT <- file.path(Sys.getenv("HOME"), "databases", "SILVA",
 REF_MD5     <- "1764e2a36b4500ccb1c7d5261948a414"   # refuse to run against any other reference
 REF_RECORDS <- 452055L
 SEED        <- 100L
-MIN_BOOT    <- 50L      # reporting floor; does not alter $boot, so per-rank cutoffs remain legitimate
+MIN_BOOT    <- 50L      # reporting threshold. It leaves $boot unchanged, so per-rank thresholds still apply
 FAMILY_CUT  <- 50L
 GENUS_CUT   <- 80L
 RANKS       <- c("Kingdom","Phylum","Class","Order","Family","Genus")
@@ -139,7 +139,7 @@ verdict <- ifelse(
     ifelse(cls == LINEAGE[["Class"]], "ambiguous_higher_rank", "out_of_family"),
     "unplaced")))
 
-# The genus cutoff assigns described genera. It is not a novel-genus detector. When a genus is absent from
+# The genus threshold assigns described genera. It is not a novel-genus detector. When a genus is absent from
 # the reference the classifier frequently assigns a sibling at high confidence, so a genus-level
 # novelty claim requires phylogenetic placement and cannot be made here.
 genus_call <- ifelse(boot[,"Genus"] >= GENUS_CUT, tax[,"Genus"], NA_character_)

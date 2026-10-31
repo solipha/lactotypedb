@@ -10,14 +10,17 @@ The contract of this module is that a wrong number cannot leave it quietly.
 
 from __future__ import annotations
 
+import atexit
 import collections
 import gzip
 import hashlib
 import io
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
@@ -99,6 +102,19 @@ def forbid_wallclock_columns(columns: Iterable[str]) -> None:
 def stable_sorted(xs: Iterable[Any]) -> list:
     """Every set iteration that can reach an output goes through here."""
     return sorted(xs)
+
+
+SCRATCH = os.environ.get("LTDB_SCRATCH", "/tmp/ltdb_operons")
+
+
+def run_scratch(prefix: str) -> str:
+    """A new folder under SCRATCH ($LTDB_SCRATCH, default /tmp/ltdb_operons), removed when the
+    process exits, so two builds on one computer never write into the same folder and a build leaves
+    none behind."""
+    os.makedirs(SCRATCH, exist_ok=True)
+    d = tempfile.mkdtemp(prefix=prefix, dir=SCRATCH)
+    atexit.register(shutil.rmtree, d, True)
+    return d
 
 
 # --------------------------------------------------------------------------------------
@@ -253,13 +269,9 @@ GENOME_DIR = "data/genomes"
 def staged_genome_path(acc: str, genome_dir: str = GENOME_DIR) -> str | None:
     """The staged assembly for `acc`, gzipped or not, or None if it is not staged.
 
-    One definition, replacing four. stage.py downloads `<acc>.fna.gz` and keeps it
-    gzipped; operons.py, emit.py and ani_coherence.py each wrote their own `.fna.gz` then `.fna`
-    fallback, and fallback.py wrote `f"data/genomes/{acc}.fna"` alone. That last one is a reader
-    narrower than the data it reads. It raised "absent: ... Run stage before
-    fallback" for a genome that was staged and present, naming the wrong cause, and it ended
-    every live build at the fallback step. Reproduction from the deposited genome archive did not
-    catch it, because the abstaining strains' assemblies happen to be stored uncompressed there.
+    Every reader of a staged genome calls this function. stage.py keeps a download as
+    `<acc>.fna.gz`, and the genome archive holds some assemblies uncompressed as `<acc>.fna`, so a
+    reader that accepts one form alone reports a staged genome as absent.
     """
     for ext in (".fna.gz", ".fna"):
         p = f"{genome_dir}/{acc}{ext}"
@@ -521,12 +533,11 @@ def require(cond: bool, msg: str) -> None:
 
 
 def require_nonempty(s: Iterable, msg: str) -> None:
-    """Assert that a filter removed a non-empty, named set. Never that it removed exactly two."""
+    """Assert that `s` holds at least one item, where an empty result means the step that made it
+    examined or produced nothing. `msg` names that step. Never assert an exact count here."""
     xs = list(s)
     if not xs:
-        raise CheckFailed(
-            f"{msg}. The set is empty, so either the filter removed every member or it was "
-            f"applied over the wrong key space.")
+        raise CheckFailed(f"{msg}. The set is empty.")
 
 
 # --------------------------------------------------------------------------------------

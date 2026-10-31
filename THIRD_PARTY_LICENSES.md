@@ -4,24 +4,27 @@ How LactoTypeDB relates to the third-party software and data it depends on, and 
 relationship is licence-compliant. Academic citations for the same tools are in
 [`CITATIONS.md`](CITATIONS.md).
 
-This document describes the **v1.0.0 build in this repository**. Every tool listed below is one
+This document describes the **v1.1.0 build in this repository**. Every tool listed below is one
 this build actually invokes.
 
 ## 1. This repository
 
 - **Code** is licensed **MIT** (see [`LICENSE`](LICENSE)).
-- **Data** shipped in `outputs/v1.0.0/` and `data/inputs/frozen/` is licensed **CC BY 4.0**
-  (see [`LICENSE-DATA`](LICENSE-DATA)), **except**:
+- **Data** shipped in `outputs/v1.1.0/`, `outputs/classifier/` and `data/inputs/frozen/` is
+  licensed **CC BY 4.0** (see [`LICENSE-DATA`](LICENSE-DATA)), **except**:
   - **LPSN-derived nomenclature** is redistributed under **CC BY-SA 4.0** with attribution to
     the DSMZ, as LPSN requires. This covers the frozen LPSN snapshot
     (`data/inputs/frozen/*/lpsn/lpsn_raw.json`, 848 records), LPSN's selection of type-strain 16S
-    accessions (`data/inputs/frozen/*/lpsn_16s/lpsn_16s.fasta`), and the nomenclature columns
-    carried into `outputs/v1.0.0/tables/codes.csv` and `synonyms.csv`.
+    accessions (`data/inputs/frozen/*/lpsn_16s/lpsn_16s.fasta`), the nomenclature columns
+    carried into `outputs/v1.1.0/tables/codes.csv` and `synonyms.csv`, and the species names of
+    `outputs/classifier/canonical_species.tsv`.
   - **NCBI records** (assembly metadata, and genome- and Nucleotide-derived 16S) are works of
     the U.S. Government and are in the **public domain**. This covers
-    `outputs/v1.0.0/lactotypedb.fasta`, `tables/assemblies.csv`, `tables/type_genomes.csv`, the 16S
+    `outputs/v1.1.0/lactotypedb.fasta`, `tables/assemblies.csv`, `tables/type_genomes.csv`, the 16S
     sequence bytes in `lpsn_16s.fasta` (LPSN selected the accessions, NCBI owns the sequences),
-    and the frozen NCBI snapshots.
+    the 16S sequences of `outputs/classifier/db/unassigner_species.fasta`,
+    `outputs/classifier/regions/*.fasta` and `outputs/classifier/validation/*.fasta`, and the frozen
+    NCBI snapshots.
 
 ## 2. External tools are called, not vendored
 
@@ -40,16 +43,16 @@ here, and the subsection below states their licence position.
 | barrnap | 1.10.5** | external executable, operon 16S extraction | GPL-3.0 |
 | Infernal | 1.1.5 | external executable, barrnap's cmscan backend | BSD-3-Clause |
 | Ribovore (`ribotyper`) | 1.0.5 | external executable, 16S structural QC | public domain (US Gov / NCBI) |
-| FastANI | 1.34 | external executable, within-species ANI coherence | Apache-2.0 |
+| FastANI | 1.34 | external executable, ANI coherence of the type genomes of each type strain, and the ANI of the unsearched-seed sensitivity analysis | Apache-2.0 |
 | NCBI Datasets CLI | >=18.31.0 | external executable, live pull only | NCBI public domain |
 | R | 4.5.3 | interpreter, the workflow's R steps | GPL-2.0 / GPL-3.0 |
 | DADA2 | 1.38.0 | imported R library, workflow step 1 family and genus call | LGPL-2 |
 | Biostrings | 2.78.0 | imported R library, sequence I/O in workflow step 1 | Artistic-2.0 |
 | DECIPHER | 3.6.0 | imported R library, IDTAXA in the method comparison | GPL-3.0 |
 | Unassigner | 1.1.1, **patched** | external executable, workflow step 2 species rule-out | GPL-2.0-or-later\*\*\* |
-| stackebrandtcurves | commit `7f34e19`, **patched** | external executable and imported library, the genome-to-genome campaign the non-type conspecific set is selected from | GPL-2.0-or-later\*\*\* |
+| stackebrandtcurves | commit `7f34e19`, **patched** | external executable and imported library, the genome-to-genome campaign the conspecific set is selected from | GPL-2.0-or-later\*\*\* |
 | parasail | 1.3.4 | imported library, the realignment inside the patched `unassigner/align.py` | BSD-3-Clause style (Battelle Memorial Institute) |
-| SILVA SSU Ref NR99 | 138.2 | reference data, workflow step 1 training set | free for academic use, see upstream terms |
+| SILVA SSU Ref NR99 | 138.2 | reference data, workflow step 1 training set and the chimera cross-check of the food-study worked example | free for academic use, see upstream terms |
 | Biopython | 1.87 | imported library | Biopython License (BSD-like) |
 | pandas | 3.0 | imported library | BSD-3-Clause |
 | openpyxl | 3.1 | imported library, renders the .xlsx workbook | MIT |
@@ -81,7 +84,7 @@ notice in the file it modifies, so the installed tool itself shows which lines a
 upstream's. `workflow/README.md` names the files each patch touches, and
 `workflow/env/tool_bytes.tsv` records the sha256 a correctly patched build has.
 
-The patches ship here; neither tool's source tree does. A unified diff carries the context and
+The patches ship here, and neither tool's source tree does. A unified diff carries the context and
 removed lines of the file it modifies, so `workflow/patches/unassigner_1.1.1_installed.patch` and
 `workflow/patches/stackebrandtcurves_installed.patch` each hold lines of GPL-2.0-or-later source
 alongside the added code. Both patches are modifications of GPL-2.0-or-later works and are
@@ -108,18 +111,20 @@ header convention `unassign` requires. It carries no Unassigner data.
   frozen the same way. Public domain.
 - **SILVA is not redistributed.** No SILVA sequences or trained classifier artefacts ship here.
   Where a comparison against SILVA is reported, the release is named and the user supplies it.
-- **Genome assemblies are not redistributed in this repository.** The build re-fetches them from
-  NCBI by accession (md5-verified). Because a fresh GenBank fetch is not guaranteed byte-identical,
-  the genome archive is additionally deposited on Zenodo for exact, offline reproduction.
+- **Genome assemblies are not redistributed in this repository.** The build downloads from NCBI,
+  by accession, each assembly it stages that is not already on disk, and checks it against NCBI's
+  md5 checksum. The genome archive, deposited on Zenodo, holds every assembly the build stages, for
+  exact, offline reproduction.
 
 ## 4. What is deliberately excluded from this repository
 
-- The 16S classifier's working tree — a separate project, gitignored and not shipped. Four
-  reference sets from its output directory do ship, thirty files in all, because the amplicon
-  workflow and its tests cannot run without them, and `ZENODO_MANIFEST.md` names them. The pins for the two tools that workflow calls are in
+- The 16S classifier's working tree, a separate project, gitignored and not shipped. Four
+  reference sets from its output directory do ship, because the amplicon workflow and its tests
+  cannot run without them, and so do the five files of one sensitivity analysis, thirty-seven files
+  in all. `ZENODO_MANIFEST.md` names them. The pins for the two tools that workflow calls are in
   `workflow/README.md`.
-- `data/genomes/` — 1.7 GB of NCBI assemblies, re-fetchable by accession, so hosting them here
-  would duplicate NCBI for no reproducibility gain.
+- `data/genomes/`, 1.5 GB of NCBI assemblies. The genome archive on Zenodo holds them (section 3),
+  so hosting them here would duplicate that archive.
 
 Release archives are built by `src/package_zenodo.sh`, which takes its inclusion set from
 `git ls-files`, so local-only trees stay out.

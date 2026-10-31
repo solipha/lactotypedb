@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Build the Unassigner-format reference (unassigner_species.fasta) from
-outputs/v1.0.0/lactotypedb.fasta: one full-length type-strain 16S per species, 460
-species. Unassigner (Tanes 2024, s0003) requires each header to carry the species
+outputs/<version>/lactotypedb.fasta: one full-length type-strain 16S per type strain, 460
+records across 434 species. Unassigner (Tanes 2024, s0003) requires each header to carry the species
 name following the accession, whitespace-separated; process_ltp_seqs writes
 '>ACCESSION\\tSpecies name'. We match that exactly.
 

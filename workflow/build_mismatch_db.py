@@ -12,7 +12,7 @@ Provenance:
     -> so the type-strain FASTA fed here is the same file unassign uses as its reference
        (outputs/classifier/db/unassigner_species.fasta); positions live in the type-strain frame
        and are looked up by unassign via region.in_subject() (same frame). Verified byte-identity.
-  [OURS] Tanes trains on Green Genes "closely related sequences" (the 97% floor). We instead use
+  [OURS] Tanes trains on Green Genes "closely related sequences" (the 97% clustering threshold). We instead use
     the ANI>=95 in-family conspecific collection (family_conspecifics.fasta, genome-truth
     conspecificity, Kim 2014) and RESTRICT to same-species (type strain, conspecific) pairs by
     exact species membership -- because in Lactobacillaceae 16S >=97% spans many species (the

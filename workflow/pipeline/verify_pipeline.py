@@ -3,7 +3,9 @@
 
 Re-hashes every input the run claims to have used, re-counts every stage table, and re-derives the
 feature accounting between stages. A run passes only if what is on disk now still produces the numbers
-the run recorded when it ran.
+the run recorded when it ran. A run from an adopted stage 1 table (--from-stage1) is checked against
+the sha256 it recorded for that table, and its stage 1 reference checks are reported as not
+applicable.
 
 This exists because a provenance file records what a run believed at the time it ran. A reference can
 be rebuilt underneath a finished analysis, and a stage table can be truncated by a failed rerun. Either
@@ -76,11 +78,12 @@ def rows(path):
 
 
 def verify(outdir):
-    """Return (checks, failures). Each check is (name, ok, detail)."""
+    """Return (checks, failures). Each check is (name, ok, detail), ok being None where the check does
+    not apply to the run."""
     checks = []
 
     def add(name, ok, detail=""):
-        checks.append((name, bool(ok), detail))
+        checks.append((name, None if ok is None else bool(ok), detail))
 
     prov_fp = os.path.join(outdir, "pipeline.provenance.tsv")
     if not os.path.exists(prov_fp):
@@ -102,9 +105,18 @@ def verify(outdir):
         add("input readable", False, f"input missing: {inp}")
 
     # Stage 1 writes one block per chunk; every one must name the same reference at the same md5, or
-    # the chunks were not classified against a single taxonomy.
+    # the chunks were not classified against a single taxonomy. A run from an adopted stage 1 table
+    # ran no stage 1 and records that table's sha256 in place of those blocks.
     s1_blocks = blocks_for(blocks, "stage1_named_taxonomy")
-    if not s1_blocks:
+    adopted = pipe.get("stage1_adopted_sha256")
+    if adopted:
+        s1_copy = os.path.join(outdir, "stage1_all.tsv")
+        live = sha256(s1_copy) if os.path.exists(s1_copy) else "absent"
+        add("stage1 table is the adopted table", live == adopted, f"recorded {adopted}, live {live}")
+        for name in ("stage1 provenance block present", "all stage1 chunks used one reference",
+                     "SILVA reference md5"):
+            add(name, None, f"stage 1 adopted from {pipe.get('stage1_adopted')}")
+    elif not s1_blocks:
         add("stage1 provenance block present", False, "no stage1 block in the roll-up")
     else:
         refs = {b.get("reference") for b in s1_blocks}
@@ -127,8 +139,8 @@ def verify(outdir):
             live = md5(r2)
             add("type-strain reference md5", live == m2, f"recorded {m2}, live {live}")
             add("type-strain reference is not the SILVA file",
-                s1_blocks and r2 != s1_blocks[0].get("reference"),
-                os.path.basename(r2))
+                None if adopted else s1_blocks and r2 != s1_blocks[0].get("reference"),
+                os.path.basename(r2) + (", stage 1 adopted" if adopted else ""))
             n_rec = s2_blocks[0].get("reference_records")
             if n_rec:
                 with open(r2) as fh:
@@ -146,7 +158,7 @@ def verify(outdir):
     s1 = rows(s1_fp) if os.path.exists(s1_fp) else None
     if s1 is None:
         add("stage1 table present", False, s1_fp)
-        return checks, sum(1 for _, ok, _ in checks if not ok)
+        return checks, sum(1 for _, ok, _ in checks if ok is False)
     add("stage1 table present", True, f"{len(s1)} rows")
 
     add("stage1 rows == input features", str(len(s1)) == str(recorded_in),
@@ -190,14 +202,17 @@ def verify(outdir):
             add(f"{label} status declared", True,
                 "NOT APPLIED" if v == "NOT_APPLIED" else v)
 
-    return checks, sum(1 for _, ok, _ in checks if not ok)
+    return checks, sum(1 for _, ok, _ in checks if ok is False)
 
 
 def report(outdir, checks, failures):
     print(f"verify_pipeline: {outdir}")
     for name, ok, detail in checks:
-        print(f"  [{'PASS' if ok else 'FAIL'}] {name}" + (f"  -- {detail}" if detail else ""))
-    print(f"  {len(checks) - failures}/{len(checks)} checks passed")
+        tag = "N/A" if ok is None else "PASS" if ok else "FAIL"
+        print(f"  [{tag}] {name}" + (f"  -- {detail}" if detail else ""))
+    n_na = sum(1 for _, ok, _ in checks if ok is None)
+    print(f"  {len(checks) - n_na - failures}/{len(checks) - n_na} checks passed"
+          + (f", {n_na} not applicable" if n_na else ""))
     return failures
 
 

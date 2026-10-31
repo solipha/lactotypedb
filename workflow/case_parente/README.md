@@ -14,7 +14,7 @@ below states its own arguments in its header.
 | citation | Parente E, Zotta T, Giavalisco M, Ricciardi A. 2023. Metataxonomic insights in the distribution of Lactobacillaceae in foods and food environments. Int J Food Microbiol 391-393:110124. https://doi.org/10.1016/j.ijfoodmicro.2023.110124 |
 | variant source | FoodMicrobionet mindata release (https://doi.org/10.5281/zenodo.18590893), described by Parente E, Zotta T, Ricciardi A. 2022. FoodMicrobionet v4: a large, integrated, open and transparent database for food bacterial communities. Int J Food Microbiol 372:109696. https://doi.org/10.1016/j.ijfoodmicro.2022.109696 |
 | regions | V1-V3 and V3-V4, the two their variant-level and ecological analyses used |
-| the flagged case | their candidate novel lineage in V3-V4, reported under the genus name Holzapfelia |
+| the flagged case | the V3-V4 variants they flagged as a possibly unknown species, under SILVA v138.1's genus label *Holzapfelia* (correct name *Holzapfeliella*) |
 
 ## Inputs you supply
 
@@ -31,13 +31,13 @@ re-assigns them against v138.2.
 
 ## Order
 
-    Rscript extract_asvs.R <mindata_dir> <out_tsv>            # their selection, applied as theirs
+    Rscript extract_asvs.R <mindata_dir> <out_tsv> rare_genera  # their selection, applied as theirs
     python  select_queries.py <asvs_tsv> <studies_xlsx> <out_dir>
     Rscript step1_family_genus.R <queries.fasta> <silva_trainset.fa.gz> <out.tsv>
     python  prepare_step2.py <step1_tsv> <occurrences_tsv> <queries_fasta> <out_dir>
-    bash    run_step2.sh                                      # species rule-out, rare genera
+    bash    run_step2.sh                                        # species rule-out, rare genera
     python  extract_rrn_copies.py <operons_csv> <genomes_dir> <out_fasta>
-    bash    run_cascade.sh <empty_set_fasta> <out_dir>         # the artefact cascade
+    bash    run_cascade.sh <empty_set_fasta> <out_dir>          # the artefact cascade
     python  summarise.py <step1_joined_tsv> <step2_compatible_sets_tsv> <out_dir>
 
 `run_step2_family.sh` and `run_step2_family_oriented.sh` are the same rule-out over every
@@ -49,9 +49,10 @@ to read the alignment rows the patched `HitExtender` accepts.
 
 ## What it reports
 
-`summarise.py` writes the case in four mutually exclusive outcomes, resolved, ambiguous, no call,
-and the family-scope totals beside them. "Misassigned" is unscorable here, because these are
-environmental variants with no known true species, which is the point of the example.
+`summarise.py` writes the case in three of the four mutually exclusive outcomes, resolved,
+ambiguous and no call, with the family-scope totals beside them. The fourth, misassigned, is
+unscorable here, because these are environmental variants with no known true species, which is the
+point of the example.
 
 ## Where this differs from `case_food/`
 

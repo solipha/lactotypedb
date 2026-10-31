@@ -30,7 +30,7 @@ Two rules, each defined once here.
      and *Lactobacillus rhamnosus* is the correct name. That is the 2025 LoRN clinical-stability
      override, and it points the opposite way from every comparable case (LPSN: 'Lactobacillus
      casei' -> 'Lacticaseibacillus casei'; 'Lactobacillus futsaii' -> 'Companilactobacillus
-     futsaii'). Verified in outputs/v1.0.0/tables/synonyms.csv, which is what accounting.py's
+     futsaii'). Verified in the release's tables/synonyms.csv, which is what accounting.py's
      genus_fix_map reads.
 
      Consequences:
@@ -62,16 +62,19 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-REF = os.path.join(ROOT, "outputs", "classifier", "db", "unassigner_species.fasta")
-ACC = os.path.join(ROOT, "outputs", "v1.0.0", "tables", "database_universe_accounting.csv")
-CONSPEC = os.path.join(ROOT, "outputs", "classifier", "validation", "family_conspecifics.fasta")
-OUT = os.path.join(ROOT, "outputs", "classifier", "canonical_species.tsv")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import paths  # noqa: E402
+
+ROOT = paths.REPO
+REF = os.path.join(paths.CLASSIFIER_OUT, "db", "unassigner_species.fasta")
+ACC = os.path.join(paths.DB_OUTPUT_ROOT, "tables", "database_universe_accounting.csv")
+CONSPEC = os.path.join(paths.CLASSIFIER_OUT, "validation", "family_conspecifics.fasta")
+OUT = os.path.join(paths.CLASSIFIER_OUT, "canonical_species.tsv")
 # Emitted so non-Python consumers (the R scorers) LOOK UP the rules instead of reimplementing them.
 # The R side needed the same subsp.-collapse and rename to score the conspecifics; writing those
 # rules again in R would be a second definition in a second language, the exact thing
 # this module exists to prevent. R reads this table and applies no rules of its own.
-OUT_LABELS = os.path.join(ROOT, "outputs", "classifier", "canonical_label_map.tsv")
+OUT_LABELS = os.path.join(paths.CLASSIFIER_OUT, "canonical_label_map.tsv")
 
 _SUBSP = re.compile(r"\s+subsp\..*$")
 

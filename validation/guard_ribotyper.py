@@ -14,7 +14,9 @@ demonstrates the filter going to FAIL.
 
 from __future__ import annotations
 
+import atexit
 import os
+import shutil
 import sys
 import tempfile
 
@@ -44,6 +46,7 @@ def main() -> int:
     lib.assert_deterministic_env()
     acc, good = _a_real_16s()
     work = tempfile.mkdtemp(prefix="ltdb_guard_rt_")
+    atexit.register(shutil.rmtree, work, True)
     seqs = {lib.sha256_seq(good): good, lib.sha256_seq(DECOY): DECOY}
     verdicts = operons.ribotyper(seqs, work)
 

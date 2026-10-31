@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 # The only entry point. Nothing in src/ is run any other way.
 #
-#   bash src/run.sh test      primitives, each shown going to FAIL   (no network, no creds)
-#   bash src/run.sh acquire   network + credentials; writes frozen snapshots, nothing else
-#   bash src/run.sh build     no network, no credentials; regenerates every table and the FASTA
-#   bash src/run.sh checks    every registered check against the input it fires on
+#   bash src/run.sh test                      the test suites, each check shown going to FAIL
+#   bash src/run.sh checks [--fail]           every registered check against the input it fires on
+#   bash src/run.sh pipeline                  live fetch (LPSN + NCBI), then the whole database build
+#   bash src/run.sh pipeline frozen [DATE]    the whole build from a frozen snapshot
+#   bash src/run.sh acquire SOURCE            network + credentials; writes frozen snapshots, nothing else
+#   bash src/run.sh build                     no network, no credentials; the five name and assembly tables
+#   bash src/run.sh STEP                      one later step of the build, where STEP is stage, operons,
+#                                             emit, fallback, ani_coherence, accounting, summary,
+#                                             supplement or finalize, run in that order
 set -euo pipefail
 
 # Set iteration and byte collation must not reach a deposited artefact (reproducibility).
@@ -24,7 +29,9 @@ case "$CMD" in
     # documentation, and a suite whose exit code is discarded is worse.
     python3 src/test_lib.py "$@" || exit 1
     python3 src/test_fallback.py || exit 1
-    exec python3 -m pytest -q src/test_quarantine.py
+    python3 workflow/pipeline/test_chimera_screen.py || exit 1
+    bash workflow/test_classify_stops.sh || exit 1
+    exec python3 -m pytest -q src/test_quarantine.py src/test_sources.py src/test_stage.py
     ;;
   checks)  exec python3 src/checks.py "$@" ;;
   build)   exec python3 src/build.py "$@" ;;
@@ -40,8 +47,9 @@ case "$CMD" in
   pipeline)
     # End-to-end: the single "run the database" command.
     #   run.sh pipeline               live fetch (LPSN + NCBI), then build the database
-    #   run.sh pipeline frozen        build from the snapshot already named in CURRENT.json (no network)
-    #   run.sh pipeline frozen DATE   reproduce a specific locked snapshot (no network)
+    #   run.sh pipeline frozen        build from the snapshot already named in CURRENT.json
+    #   run.sh pipeline frozen DATE   reproduce a specific locked snapshot
+    #   The frozen forms use the network only to download a staged genome absent from data/genomes/.
     MODE="${1:-live}"
     if [[ "$MODE" == "live" ]]; then
       if [[ -f "$HOME/.lactotypedb.env" ]]; then
@@ -106,6 +114,6 @@ case "$CMD" in
     exec python3 src/acquire.py "$@"
     ;;
   *)
-    sed -n '2,8p' "${BASH_SOURCE[0]}" >&2
+    awk 'NR == 1 { next } /^#/ { sub(/^# ?/, ""); print; next } { exit }' "${BASH_SOURCE[0]}" >&2
     exit 2 ;;
 esac

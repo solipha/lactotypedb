@@ -5,9 +5,9 @@ regenerated on every build and its sha256 is recorded in `RUN.json`.
 
 ## What is here
 
-- `fallback_pool.fasta` the candidate sequences: LPSN type-strain 16S rejected at the
-  full-length gate, and sub-full-length barrnap 16S loci from the type genomes. Every
-  one passed the family-coherence screen the reference itself uses.
+- `fallback_pool.fasta` the candidate sequences that passed the family-coherence screen
+  the reference itself uses: LPSN type-strain 16S the reference rejected for length or
+  ambiguous bases, and sub-full-length barrnap 16S loci from the type genomes.
 - `reference/<REGION>.fasta` the deposited reference cut by the rule below. This is the
   comparison set, and the source of each region's admission window.
 - `fallback/<REGION>.fasta` the abstaining species' inserts for that region.
@@ -27,11 +27,16 @@ matches many references at high identity, so the window excludes it.
 
 ## How to use it
 
-This is a second-pass screen and is not part of the reference. Screen a read against the
-reference first. Where that returns novel, screen the read against the matching
-`fallback/<REGION>.fasta` before reporting the call. Do not concatenate these files
-into the reference. Their members failed the reference's admission gates, and a region
-insert is not a full-length type-strain sequence.
+These files are not part of the reference. The amplicon workflow
+(`workflow/classify_amplicons.sh`) applies them at its step 3: every query it files in
+the family is searched against the `fallback/<REGION>.fasta` of its region, before the
+other artefact filters and at the identity of the step 2 rule-out. A matched name joins
+the query's compatible set, and the workflow's reporting rule then applies to that set
+as to any other. An abstaining type strain with no insert at a
+region is searched there through the rrn copies of its type genome that the workflow's
+multicopy set holds. Do not concatenate these files into the reference. Their members
+failed the reference's admission gates, and a region insert is not a full-length
+type-strain sequence.
 
 In every FASTA here the species name is the first `|`-delimited field of the header, so
 `header.split('|')[0]` yields it in both directories. The remaining fields differ between

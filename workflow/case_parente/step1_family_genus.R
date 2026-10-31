@@ -13,8 +13,8 @@
 # addSpecies is not run. Step 1 decides family and genus alone, species being step 2's
 # question and is answered by rule-out, not by exact match.
 #
-# minBoot = 50 is the reporting floor step 1 runs, which leaves the per-rank bootstrap
-# values intact so a stricter cutoff can be applied post hoc without re-running. The bootstraps
+# minBoot = 50 is the reporting threshold step 1 runs, which leaves the per-rank bootstrap
+# values intact so a stricter threshold can be applied post hoc without re-running. The bootstraps
 # are written out for exactly that reason.
 
 suppressMessages(library(dada2))
