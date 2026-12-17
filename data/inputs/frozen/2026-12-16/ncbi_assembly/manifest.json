@@ -1,0 +1,22 @@
+{
+  "acquisition_method": "api",
+  "contig_n50_resolved": 874,
+  "files": [
+    {
+      "path": "assembly_raw.json",
+      "sha256": "6e3901c2a3a3a15b402c4207c6f9c6b6005d83af2f13ac030caeaca0a80e0686",
+      "size_bytes": 11565129
+    },
+    {
+      "path": "assembly_summary_scoped.tsv",
+      "sha256": "cd5fd09d163877a03ac3e8f56052d871ac55ae7ed800399299276b3de1b08390",
+      "size_bytes": 9957956
+    }
+  ],
+  "n_assemblies": 22610,
+  "retrieved_at_utc": "2026-12-16T00:31:47Z",
+  "snapshot_date": "2026-12-16",
+  "source": "ncbi_assembly",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS",
+  "taxid_subtree": 33958
+}

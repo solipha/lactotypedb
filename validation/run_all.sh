@@ -37,14 +37,7 @@ python3 validation/guard_manifest.py --self-test
 echo
 python3 validation/guard_reproduce.py --self-test
 echo
-python3 validation/guard_conspecific_benchmark.py
-echo
-# guard_unassigner_patch_inert.py is deliberately not run here. It imports and executes the
-# amplicon classifier's tools, which live in the ltdb_classifier environment rather than this one,
-# and it needs a checkout of the pinned unassigner commit. Run it there:
-#   conda activate ltdb_classifier
-#   python validation/guard_unassigner_patch_inert.py
-echo "note: guard_unassigner_patch_inert.py runs under ltdb_classifier; see validation/README.md"
+python3 validation/guard_package_modes.py
 echo
 echo "=================== shipped harnesses (src/) ========================="
 # Each harness's exit status is read directly. Under set -e, `cmd && echo` does not stop the script

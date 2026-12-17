@@ -43,6 +43,7 @@ import concurrent.futures
 import csv
 import hashlib
 import os
+import re
 import subprocess
 import sys
 
@@ -63,7 +64,7 @@ CONTROL_ABUNDANCE_DIVISOR = 50
 
 
 def call(votes):
-    """The vote rule, the one definition that the screen and two scripts of case_food/bin use,
+    """The vote rule, the one definition that the screen and two scripts of the article's food study use,
     candidates_by_chimera_test.py and chimera_crosscheck_silva.py. `votes` counts a variant's
     per-sample verdicts, Y, N and ? (borderline). The variant is chimeric where more than half of the
     samples it occurs in call it Y. A borderline verdict counts towards the samples the variant
@@ -142,10 +143,9 @@ def uchime(vs, items, fasta, tsv):
 
 
 def screen_sample(args):
-    vs, work, smp, variants = args
+    vs, stem, smp, variants = args
     items = [(vid(s), s, n) for s, n in variants.items()]
-    return smp, uchime(vs, items, os.path.join(work, f"{smp}.fasta"),
-                       os.path.join(work, f"{smp}.uchime.tsv"))
+    return smp, uchime(vs, items, f"{stem}.fasta", f"{stem}.uchime.tsv")
 
 
 def planted_controls(per):
@@ -258,7 +258,9 @@ def main():
                  "no verdict is written.")
 
     verdicts = collections.defaultdict(collections.Counter)
-    jobs = [(a.vsearch, work, smp, per[smp]) for smp in sorted(per)]
+    # A sample's files carry its number and as much of its name as a file name can hold.
+    stem = lambda i, smp: os.path.join(work, f"{i:05d}_{re.sub('[^A-Za-z0-9._-]', '_', smp)[:80]}")      # noqa: E731
+    jobs = [(a.vsearch, stem(i, smp), smp, per[smp]) for i, smp in enumerate(sorted(per), 1)]
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, a.jobs)) as ex:
         for smp, calls in ex.map(screen_sample, jobs):
             for s in per[smp]:

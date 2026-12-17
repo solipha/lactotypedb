@@ -40,7 +40,6 @@ def main() -> int:
     print("  FAIL  85% complete, and 8% contam, each rejected -> code falls back down the ladder")
 
     # FAIL: a present value that confirms failure rejects even when the other value is absent.
-    # (Real data: assemblies carry completeness 80.6% with contamination missing.)
     if sources.passes_mimag("80.64", "") != "false":
         raise AssertionError("80.6% complete with contamination absent was not rejected; a "
                              "missing value must not rescue a confirmed-failing gate")

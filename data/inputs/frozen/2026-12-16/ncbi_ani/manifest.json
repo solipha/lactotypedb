@@ -1,0 +1,17 @@
+{
+  "acquisition_method": "api",
+  "files": [
+    {
+      "path": "ani_report_scoped.tsv",
+      "sha256": "5eb4c0d090e82c8ef547dabcd09a4707528442412f93a46c8afa836f864f5481",
+      "size_bytes": 6715584
+    }
+  ],
+  "retrieved_at_utc": "2026-12-16T04:05:30Z",
+  "snapshot_date": "2026-12-16",
+  "source": "ncbi_ani",
+  "source_last_modified": "Tue, 15 Dec 2026 13:12:38 GMT",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS/ANI_report_prokaryotes.txt",
+  "targets": 22610,
+  "verified": 22610
+}

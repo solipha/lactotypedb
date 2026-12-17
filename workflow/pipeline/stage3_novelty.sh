@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
 # Stage 3 -- novelty as a filter cascade, then de novo clustering of the survivors.
 #
-# Novelty here means ruled out of every known species and surviving every artefact filter, rather than "matched
-# nothing". The earlier definition conflated threshold artefacts with genuine novelty and called three
-# quarters of the dataset novel.
+# Novelty here means ruled out of every known species and surviving every artefact filter. A feature that merely
+# matches nothing can be an artefact of the threshold.
 #
-# Input is the stage 2 not_assigned set: features that could not be attributed to any of the 460 family
+# Input is the stage 2 not_assigned set: features that could not be attributed to any of the family's
 # type strains. Each is then tested against the artefact classes that also produce an empty attribution,
 # and every feature carries out the label of the filter it failed at, so a discarded feature is auditable
 # rather than silently absent.
@@ -42,19 +41,12 @@ CHIMERA_CALLS=""; ABSTAINING=""
 # family boundary that step 4 applies.
 LOW_ID_FLAG=92.0
 # Yarza et al. 2014, Nat Rev Microbiol 12:635-645, doi:10.1038/nrmicro3330, which gives 98.7% as the
-# species clustering threshold. The source is not Kim et al. 2014, which gives 98.65%, a different value, and this constant is not
-# it. The two were named together here while classify_features_by_rank.py attributed 98.65 to Kim
-# alone, so one number carried two origins and neither file could be checked against the other
+# species clustering threshold. The species boundary of step 4, 98.65%, is another value, from Kim et al. 2014
+# (classify_features_by_rank.py).
 CLUSTER_ID=0.987
 # Filters c and d use unassigner's own documented hard min_id, because that is the threshold the feature
 # was ruled out at in stage 2: the question these filters ask is whether an rrn copy or a conspecific
-# would have crossed the same bar the type strain failed. It is not a free parameter, and a higher value
-# silently disables both filters (at 0.995 the rescue is zero).
-#
-# The recorded rescue rate that calibrated this value was measured while the filters ran at vsearch's
-# truncating search defaults, so it counted only the matches that search happened to reach. It is
-# re-derived under the exhaustive search now applied below, and no rescue figure is quoted until it is
-# (the rule defines the artefact and the artefact defines the number).
+# would have crossed the same bar the type strain failed. It is not a free parameter.
 ARTEFACT_ID=0.975
 
 while [ $# -gt 0 ]; do
@@ -80,10 +72,8 @@ ENVNAME=${ENVNAME:-ltdb_classifier}
 [ -n "$STAGE2" ] && [ -n "$FASTA" ] && [ -n "$OUTDIR" ] || { echo "--stage2, --fasta and --outdir are required" >&2; exit 2; }
 [ -s "$STAGE2" ] || { echo "FATAL: stage2 summary missing or empty: $STAGE2" >&2; exit 1; }
 
-# Resolve the environment EXPLICITLY and fail loudly if the named env is absent. The previous form fell
-# back to $HOME/miniconda3 whenever the miniforge copy was missing, which on another host silently points
-# at another installation that may hold a different build. A wrong-but-present interpreter is worse
-# than a missing one: it runs, and the run is unattributable.
+# The run stops where the named environment is absent. A fallback to another installation could run a
+# different build without a message.
 ENVBIN=""
 mapfile -t CONDA_ROOTS < <(ltdb_conda_roots)
 for root in "${CONDA_ROOTS[@]}"; do
@@ -120,6 +110,24 @@ count_fasta () {
   [ -s "$1" ] || { echo 0; return; }
   n=$(grep -c '^>' "$1" 2>/dev/null || true)
   echo "${n:-0}"
+}
+
+# search_copies <queries> <copies> <output>: every match at ARTEFACT_ID or more, one row each: query, target, identity between
+# the ends the two share, identity over the whole query. In the second a base of the query beyond the end of the copy counts as
+# a difference, as in step 2, so a copy that is cut off inside the region does not match by the part it holds.
+#
+# A base the copy leaves ambiguous counts as a difference in both. vsearch reads R, Y and the other codes as a match to every
+# base they stand for, and --n_mismatch speaks of N alone, so each code is written as N before the search.
+#
+# --maxaccepts 0 --maxrejects 0 makes the search exhaustive. The filters are exclusion tests: only a variant that matches no copy
+# is called novel, and under vsearch's defaults, 1 accept or 32 rejects, a copy that was never examined reads as no match.
+search_copies () {
+  sed '/^>/!s/[^ACGTUacgtu]/N/g' "$2" > "$3.copies"
+  "$ENVBIN/vsearch" --usearch_global "$1" --db "$3.copies" --id "$ARTEFACT_ID" --maxaccepts 0 --maxrejects 0 --n_mismatch \
+      --userout "$3.rows" --userfields 'query+target+id+ids+alnlen+qilo+qihi+ql' \
+      --threads "$THREADS" --quiet 2>>"$OUTDIR/vsearch.log"
+  awk -F'\t' -v OFS='\t' '{ print $1, $2, $3, sprintf("%.4f", 100 * $4 / ($5 + $6 - 1 + $8 - $7)) }' "$3.rows" > "$3"
+  rm -f "$3.copies" "$3.rows"
 }
 
 ## ------------------------------------------------------------------ candidates = stage 2 not_assigned
@@ -165,15 +173,10 @@ echo "  stage3: $N_CAND novel candidates entering the cascade"
 ## ------------------------------------------------------- orientation control
 # Every search below reads the plus strand only, so a minus-strand candidate cannot match its own type
 # strain and emerges as false novelty. Stage 2 normalises orientation and hands this stage the oriented
-# file; this guard exists to catch a CALLER that does not, and it sits upstream of all four searches
-# rather than downstream of them, because a control placed after the step it protects passes vacuously
+# file. This control stops a run whose caller does not, before any of the searches.
 #
-# Proven fail-capable on real data: on the deposited un-oriented candidate set it reports 54.2% reverse,
-# and on the oriented file it reports zero. It is not a check that can only pass.
-# A path that was SUPPLIED but does not resolve is a confirmed failure, not an absent input, and the
-# two must not share a branch. Checking -n alone sent a missing file into vsearch,
-# whose failure was then reported as "orientation control could not run on candidates.fasta" -- a
-# message that blames the query set for a broken reference path.
+# A path that was supplied but does not resolve stops the run with a message of its own. vsearch would
+# otherwise fail on it, and the message would name the query set instead of the reference path.
 if [ -n "$TYPESTRAINS" ] && [ ! -s "$TYPESTRAINS" ]; then
   echo "FATAL: --typestrains was supplied but is missing or empty: $TYPESTRAINS" >&2
   exit 1
@@ -193,7 +196,7 @@ else
   echo "  stage3: orientation control NOT APPLIED (no --typestrains reference supplied)"
 fi
 ## ------------------------------------------------------------------ filter g: described, unrepresented
-# Seven described type strains have no full-length type-strain 16S in the reference. A read from one
+# Some described type strains have no full-length type-strain 16S in the reference. A read from one
 # of them is either ruled out of every reference species, and arrives here as an empty set, or is
 # compatible with siblings of its own genus, and reaches step 4 as a set the true species is absent
 # from. Both are reference incompleteness. LactoTypeDB emits per-region inserts for those names, and
@@ -216,8 +219,7 @@ fi
 # rule that cut the inserts (src/fallback.py cut_region) and written into the region's search file in
 # the inserts' header form with multicopy_rrn as the source. A copy that yields no insert is left
 # out, so a strain with no such copy stays untested at that region. Filter c would otherwise withdraw
-# that strain's variants as further rrn copies, since it searches the same copies with no coverage
-# requirement.
+# that strain's variants as further rrn copies, since it searches the same copies.
 #
 # Identity is ARTEFACT_ID, the bar the feature was ruled out at in stage 2, for the same reason
 # filters c and d use it. The question is whether this sequence would have crossed the bar the type
@@ -327,11 +329,10 @@ PY
     local reg; reg=$(basename "$rf" .fasta)
     local ref="$pref.byregion/$reg.db.fa"
     [ -s "$ref" ] || continue
-    "$ENVBIN/vsearch" --usearch_global "$rf" --db "$ref" --id "$ARTEFACT_ID" \
-        --maxaccepts 0 --maxrejects 0 \
-        --userout "$pref.$reg.matched.tsv" --userfields 'query+target+id' \
-        --threads "$THREADS" --quiet 2>>"$OUTDIR/vsearch.log"
-    cat "$pref.$reg.matched.tsv" >> "$pref.matched.tsv"
+    # An insert holds the whole region, so a variant that reaches beyond it was cut with other primers, and the part they
+    # share decides.
+    search_copies "$rf" "$ref" "$pref.$reg.matched.tsv"
+    cut -f1-3 "$pref.$reg.matched.tsv" >> "$pref.matched.tsv"
   done
 
   "$ENVBIN/python" - "$infa" "$pref" <<'PY'
@@ -388,8 +389,8 @@ if ab_fp:
         ledger = list(csv.DictReader(fh))
     abstaining = sorted(r["name"] for r in ledger if r["status"] == "abstained")
     represented = {r["source_accession"]: r["name"] for r in ledger if r["status"] == "represented"}
-    if not abstaining:
-        sys.exit(f"FATAL: {ab_fp} lists no abstained name; the ledger and the release disagree")
+    if not represented:
+        sys.exit(f"FATAL: {ab_fp} lists no type strain with a sequence, so it is no ledger of a release")
 testable = {}
 if fb_dir and os.path.isdir(fb_dir):
     for fn in sorted(os.listdir(fb_dir)):
@@ -562,27 +563,18 @@ run_artefact_filter () {   # $1 label  $2 reference  $3 input fasta  $4 output p
     cp "$infa" "$pref.survivors.fasta"; : > "$pref.matched.tsv"; return
   fi
   if [ ! -s "$ref" ]; then echo "FATAL: filter $label reference missing: $ref" >&2; exit 1; fi
-  # --maxaccepts 0 --maxrejects 0 forces an exhaustive search. These filters are EXCLUSION tests:
-  # the verdict is --notmatched, and only a feature that reaches it can be called novel. Under
-  # vsearch's defaults the search stops after 1 accept or 32 rejects, so a reference the search never
-  # examined is indistinguishable from a reference that holds no match, and absence of a hit is then
-  # published as evidence that the feature is not an artefact. The defaults are
-  # calibrated for finding a good hit quickly, which is a different rule from proving none exists, so
-  # they do not carry to this one. The type-strain identity search below already
-  # runs exhaustively for the same reason.
-  "$ENVBIN/vsearch" --usearch_global "$infa" --db "$ref" --id "$ARTEFACT_ID" \
-      --maxaccepts 0 --maxrejects 0 \
-      --userout "$pref.matched.tsv" --userfields 'query+target+id' \
-      --notmatched "$pref.survivors.fasta" --threads "$THREADS" --quiet 2>>"$OUTDIR/vsearch.log"
+  search_copies "$infa" "$ref" "$pref.matched.all.tsv"
+  awk -F'\t' -v OFS='\t' -v min="$ARTEFACT_ID" '$4 >= 100 * min { print $1, $2, sprintf("%.1f", $4) }' "$pref.matched.all.tsv" > "$pref.matched.tsv"
+  rm -f "$pref.matched.all.tsv"
+  awk -F'\t' 'FILENAME == ARGV[1] { hit[$1]; next } /^>/ { split(substr($0, 2), name, /[ \t]/); keep = !(name[1] in hit) } keep' \
+      "$pref.matched.tsv" "$infa" > "$pref.survivors.fasta"
   # The count is over distinct queries rather than over output rows. Under the exhaustive search
   # above, --userout writes one row per accepted target, so a query matching forty rrn copies
   # contributes forty rows and a line count reports a removal figure several times the number of
-  # features withdrawn. The type-strain identity block below reduces per feature for the same reason. The
-  # survivor set comes from --notmatched and is already per query, so the reported count was the
-  # only figure at risk.
+  # features withdrawn. The type-strain identity block below reduces per feature for the same reason.
   local m; m=$(cut -f1 "$pref.matched.tsv" | sort -u | wc -l)
   local rows; rows=$(wc -l < "$pref.matched.tsv")
-  echo "  filter $label: removed $m feature(s) at >= ${ARTEFACT_ID} identity (from $rows match rows)"
+  echo "  filter $label: removed $m feature(s) at >= ${ARTEFACT_ID} identity over the whole variant (from $rows match rows)"
 }
 
 
@@ -642,7 +634,7 @@ if [ -n "$TYPESTRAINS" ]; then
   # --id 0 so every candidate gets its best identity reported, including the distant ones the flag exists
   # to surface. Filtering here would hide exactly the features being looked for.
   "$ENVBIN/vsearch" --usearch_global "$OUTDIR/candidates.fasta" --db "$TYPESTRAINS" \
-      --id 0.0 --maxaccepts 0 --maxrejects 0 --top_hits_only \
+      --id 0.0 --maxaccepts 0 --maxrejects 0 --n_mismatch --top_hits_only \
       --userout "$OUTDIR/type_strain_identity.tsv" --userfields 'query+id' \
       --threads "$THREADS" --quiet 2>>"$OUTDIR/vsearch.log" || true
   # Reduce to the best identity per FEATURE first: --top_hits_only emits one row per tied top hit, so
@@ -658,12 +650,8 @@ if [ -n "$TYPESTRAINS" ]; then
   # outcome, so an unmeasured feature is published as "not this family". That is an absent measurement
   # being reported as a finding, and it must stop the run.
   #
-  # This also closes the swallowed-failure hole above: the search carries "|| true", so a dead vsearch
-  # would otherwise leave an empty table and be read as "nothing aligned".
-  #
-  # Proven fail-capable on the deposited production data, which is the input the defect lives in: 36,824
-  # of 122,576 candidates have no row here, so this FATALs on the pre-fix artefact. On oriented input the
-  # same check returns zero, so it reaches both verdicts.
+  # The search above carries "|| true", so a vsearch that stops early leaves an empty table. The count of
+  # missing candidates catches that case too.
   n_missing=$(awk -F'\t' '
       NR==FNR {if($0 ~ /^>/){k=substr($0,2); sub(/[ \t].*/,"",k); sub(/;.*/,"",k); cand[k]=1} next}
       {k=$1; sub(/;.*/,"",k); seen[k]=1}

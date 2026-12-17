@@ -1,23 +1,20 @@
 name: ltdb_classifier
-# Channels: conda-forge and bioconda only. The Anaconda "defaults" channel was listed here but
-# supplied zero of this environment's packages (verified: 53 conda-forge, 3 pypi, 2 bioconda), so
-# it is dropped. Listing it gained nothing and required accepting Anaconda's Terms of Service,
-# which carries commercial-use conditions.
+# The environment of steps 2 to 4 of the amplicon workflow:
+#
+#     conda env create -f workflow/env/environment.yml
+#
+# Every version is pinned, so two builds of this file run the same tools. Unassigner 1.1.0 reads its own version
+# through pkg_resources, which setuptools 81 and later no longer holds.
 channels:
   - conda-forge
   - bioconda
-# Every dependency is pinned. An unpinned entry makes two builds of this file two different
-# environments, and the version that produced a deposited result is then unrecoverable.
+  - nodefaults
 dependencies:
-  - numpy=2.4.6
-  - pytest=9.1.1
-  - pandas=3.0.3
-  - biopython=1.87
-  - scikit-learn=1.9.0
-  - fastani=1.34
-  - scipy=1.17.1
-  - vsearch=2.31.0
   - python=3.11
-  - pip
-  - pip:
-      - parasail==1.3.4
+  - vsearch=2.31.0
+  - unassigner=1.1.0
+  - biopython=1.87
+  - numpy=2.4.6
+  - pandas=3.0.3             # step 3 cuts regions with the code of the database build
+  - scipy=1.17.1
+  - setuptools=80

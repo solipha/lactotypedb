@@ -1,195 +1,161 @@
 # Changelog
 
-A repository release is a tagged state of the code, the documentation and the database release the
-repository holds. A database release is the content of `outputs/<version>/`, built from one dated
-snapshot of LPSN and NCBI, and `src/version.py` names the one this repository carries.
+## v1.2.0
 
-## v1.1.0
+LPSN, NCBI and INSDC data accessed on **16 December 2026**. The version in the published article is v1.1.0,
+with data accessed on **11 July 2026**. It stays available, unchanged, at its tag and its Zenodo record, and
+in [`article_v1.1.0/`](article_v1.1.0/README.md).
 
-Database release v1.1.0, built from the 2026-07-11 snapshot, supersedes v1.0.0, which was built from
-the same snapshot. Its 460 sequences are byte-identical to those of v1.0.0, and so are 36 of its 44
-files, counting `changelog_v1.1.0.csv`, which differs from `changelog_v1.0.0.csv` only in its name.
-The other eight are the two type-genome ANI tables, `tables/fallback_pool.csv`,
-`tables/database_universe_counts.csv`, `deliverables_summary.csv`, `regions/README.md`, the workbook
-and `RUN.json`, and "Bug fixes" gives each change. With the deposited genome archive, in the locked
-environment, `bash src/run.sh pipeline frozen 2026-07-11` rebuilds every file of `outputs/v1.1.0/`
-byte for byte. Release v1.0.0 is rebuilt from its own tag.
+**Two things changed between these versions, and this page keeps them apart: the data at LPSN and NCBI, and the code.** To
+separate them, the code of both versions was run on the data of both dates, and the source records of July and December were
+compared.
 
-### Changes
+| | v1.1.0 | v1.2.0 | from newer data | from fixes |
+|---|---|---|---|---|
+| Type strains / species | 467 / 441 | 471 / 445 | +4 / +4 | none |
+| With a 16S sequence | 460 / 434 | 465 / 439 | +5 / +5 | none |
+| 16S sequences that changed | | 13 | 8 | 4 |
+| Type strains with a type genome | 433 | 434 | +2 | -1 |
+| Type strains with another type genome | | 7 | 5 | 2 |
+| Genome assemblies listed | 19,916 | 22,610 | +2,694 | none |
 
-- The amplicon workflow screens each sample of a study for chimeras, over every variant observed in
-  that sample at its read count, with `vsearch --uchime_denovo` at its default parameters
-  (`workflow/pipeline/chimera_screen.py`). A variant is withdrawn as chimeric where more than half
-  of the samples it occurs in call it so, and a borderline verdict counts as not chimeric. The new
-  option `--seqtab` of `workflow/classify_amplicons.sh` supplies the per-sample read counts. Without
-  it the screen is skipped, and every output row records the skip. `--chimera-jobs` sets how many
-  samples the screen tests at once.
-- Every in-family variant is searched against the per-region fallback set, which holds inserts for
-  five of the seven abstaining type strains, before the other artefact filters. A matched name joins
-  the variant's compatible set, and the reporting rule then applies as to any other set. An
-  abstaining type strain with no insert at a region is searched there through the region inserts the
-  fallback set's primer rule cuts from its type genome's rrn copies in the multicopy set, and a name
-  matched that way carries the `evidence` value `region_rrn_copy_insert`.
-- `feature_rank_calls.tsv` gains six columns: `artefact_class`, `chimera_samples_present`,
-  `chimera_samples_called`, `chimera_samples_borderline`, `fallback_screen` and
-  `abstaining_untested_at_region`. `stage3_fate.tsv` gains `fallback_screen` and
-  `abstaining_untested_at_region`, which names the type strains for which the release holds no
-  sequence that yields the variant's region insert: the abstaining type strains with no fallback
-  insert there and no rrn copy that yields one, and the type strains whose record begins or ends
-  inside the region's insert, by where trimragged placed its primer sites when it cut the
-  classifier's region files.
-- Output values renamed: `novel_species` and `novel_genus` to `undescribed_species` and
-  `undescribed_genus` (label "candidate undescribed"), `not_novel_overshoot` to
-  `excluded_overshoot`, `novel_candidate_*` to `candidate_*`, `removed_nontype_conspecific` to
-  `removed_conspecific`, and the multicopy record names to `<method>:<locus>|<accession>`. The step
-  3 flag for a candidate below 92% identity to the nearest type strain is renamed from
-  `flag_below_family_floor` to `flag_low_identity`. Step 3 no longer writes the fate
-  `removed_borderline_chimera`, because a borderline verdict counts as not chimeric.
-  `workflow/README.md` lists every name that differs from v1.0.0. The v1.0.0 code reads only the old
-  names.
-- Options renamed: `--floor` of `src/qc_16s_coherence.py` to `--family-boundary`, and
-  `--floor-flag` of `workflow/pipeline/stage3_novelty.sh` to `--low-identity-flag`. Step 3 writes
-  `type_strain_identity.tsv` in place of `floor_identity.tsv`.
-- The multicopy rrn set leaves out the seven quarantined genomes and writes each locus once.
-- `workflow/classify_amplicons.sh` stops on `--chimera-calls` and `--featregion`, which it sets from
-  `--seqtab` and `--region`, so steps 3 and 4 read the same files.
-  `workflow/pipeline/run_pipeline.sh` takes `--silva-trainset` for the training set of step 1.
-- The steps find their conda environments under the installation of the conda the shell runs, a
-  micromamba root and `~/.conda`, as well as `~/miniforge3` and `~/miniconda3`, through one lookup.
-- The conspecific benchmark (`outputs/classifier/validation/conspecific_benchmark.tsv`) labels each
-  non-type conspecific sequence with the species of the type genome closest to its assembly by ANI,
-  over every seed genome of the assembly's genus (the type genomes whose 16S copies the search
-  campaign used as queries), and marks the sequences of type-material and quarantined assemblies as
-  outside the benchmark. `outputs/classifier/validation/benchmark_ani_pairs.tsv` holds the 1,734
-  pairs at ANI >= 95% that the search campaign never computed. The scorers read the benchmark and
-  read every called name as the correct name the release's synonyms table gives it. A call of
-  exactly one species counts as resolved where it names any species whose type genome lies within
-  95% ANI of the sequence's assembly, and `workflow/sensitivity_ani_bound.py` also scores the
-  closest species alone.
-- `workflow/sensitivity_unsearched_seeds.py` measures the effect of the 107 seed genomes whose 16S
-  search never ran. It searches the campaign's 16S database at 97% identity from each such seed's
-  LactoTypeDB record, or from an abstaining type strain's longest genome copy, admits the assemblies
-  within 95% ANI of the seed that the conspecific set lacks, labels each with the closest type
-  genome of its genus, and scores their 16S sequences with Unassigner at its default settings (the
-  hard 0.975 threshold at the constant rate) against LactoTypeDB alone and substituted into the
-  Living Tree Project release LTP 08_2023, at full length and every region, and against the stock
-  LTP 08_2023 at full length, under both scoring rules (any species within 95% ANI, and the closest
-  type genome's species alone). A control repeats the search from the 321 seeds the campaign
-  searched. The script writes five files under `outputs/classifier/validation/` and runs only when
-  started by hand.
-- `workflow/case_food/` holds the scripts of the article's supplementary analyses, and
-  `workflow/case_food/bin/export_seqtab.R` writes the study's count and taxonomy tables.
-- `setup_external_tools.sh` runs one setup at a time and keeps an install that reports the pinned
-  version. The database build works in a scratch folder of its own for each run, so two builds
-  can run on one computer.
-- `README.md` section 2 gives the commands that check a rebuild against a copy of the deposited
-  release, and `validation/guard_reproduce.py` compares a rebuilt release with that copy record by
-  record.
+One sequence changed for neither reason. In *Limosilactobacillus reuteri* subsp. *suis* the ends of the gene moved by 8
+and 6 nt, and no base differs. v1.1.0 held RefSeq's annotation of this genome. The build now reads the file that lies beside
+the genome at NCBI, which is the submitter's annotation.
 
-### Bug fixes
+`outputs/v1.2.0/changelog_v1.2.0.csv` lists every type strain with what changed in its 16S sequence. A name that LPSN
+changed reads `renamed` there.
 
-- The v1.0.0 workflow, run as documented, tested for chimeras only among the variants step 2 left
-  with no compatible species, without read counts, so each carried an abundance of 1. The test
-  needs a parent at least twice as abundant as the variant it tests, and the abundant parents were
-  outside its input, so it called no variant chimeric, and chimeras reached the candidate
-  undescribed units and the named variants. Re-run a v1.0.0 result with v1.1.0 and `--seqtab`.
-- The v1.0.0 fallback screen ran last and on empty sets only. A variant compatible with a sibling
-  species never reached it, and filter c, which ran before it, withdrew as a further rrn copy a
-  variant matching an insert cut from an abstaining type strain's own type genome, which the v1.0.0
-  multicopy set held for *Weissella uvarum* and *Ligilactobacillus hohenheimensis*.
-- The two type-genome ANI tables pair only the admitted, non-quarantined type genomes the build
-  stages. In v1.0.0 they paired the CheckM-rejected genomes too, so they depended on the genome
-  archive and a rebuild that downloaded its genomes could not reproduce them.
-- `tables/fallback_pool.csv` gives each LPSN-sourced candidate whose sequence the build holds the
-  reason `tables/database_ledger.csv` records. v1.0.0 gave *Lactobacillus rogosae*, rejected on
-  family coherence, a full-length reason. `regions/README.md` states the rule the workflow applies.
-  The workbook's quarantine note, and the definitions in `tables/database_universe_counts.csv` that
-  the workbook's Counts sheet shows, no longer use capitals for emphasis or the word "floor".
-  `deliverables_summary.csv` gives the abstention reason as "no eligible 16S in any tier".
-- `sources.classify` tests an autonym fold onto a synonym of the correct name as homotypic or
-  heterotypic, as it does an exact name. v1.0.0 kept such type material as a type genome. The
-  heterotypic-synonym-name checks cover the autonym forms. No assembly of the 2026-07-11 snapshot
-  takes that path.
-- The build's invariant on the heterotypic-synonym-name rule required the rule to remove an
-  assembly, so a live build stopped once NCBI re-filed the two assemblies it removes. Eight
-  single-condition checks and probe records replace it, and a further check requires every
-  non-type ledger row to carry its LPSN record.
-- The staging step keeps a genome download only after it passes NCBI's md5 checksum, now required,
-  and a full decompression, so a later run never reuses a download that failed either check.
-- Step 3 writes its record on every exit and removes an earlier run's files before it starts, and
-  step 4 stops where the record is absent. Step 2 reuses a batch only where its queries and the
-  reference are unchanged. A run with `--from-stage1` records the path and sha256 of the step 1
-  table it adopts, in place of a chunk count and thread count it did not use, and leaves out of
-  `pipeline.provenance.tsv` any step 1 record an earlier run left in its folder.
-  `workflow/pipeline/verify_pipeline.py` checks such a run's step 1 table against the recorded
-  sha256 and reports its step 1 reference checks as not applicable.
-- The workflow requires vsearch 2.31.0 exactly, from the one pin in `src/version.py`, where v1.0.0
-  accepted any 2.31.x. The R version check reads the versions the interpreter prints. No conda
-  lookup searches a root folder when `HOME` is unset.
-- `validation/run_all.sh` exits non-zero when `src/test_lib.py` or `src/checks.py --fail` fails, and
-  `validation/guard_rhamnosus.py` takes the correct name of the two *rhamnosus* names from the
-  snapshot, so it passes on snapshots where LPSN gives either one.
-- `workflow/build_canonical_species.py`, `workflow/b4_score.py` and `workflow/verify_inputs.py` take
-  their roots from `workflow/paths.py` and run from a clone. The tests remove their temporary
-  folders.
-- `src/ani_coherence.py` stops the build where fastANI fails for a type strain, where v1.0.0 wrote
-  that strain's pairs as `fastani_error` and continued.
-- `src/operons.py` removes its scratch folder when it exits, through `run_scratch` in `src/lib.py`,
-  which `src/emit.py` also uses. v1.0.0 left the folder under `/tmp/ltdb_operons` (or
-  `$LTDB_SCRATCH`).
-- The 86.5% family boundary has one definition, in `src/version.py`, which `src/emit.py`,
-  `src/qc_16s_coherence.py` and `workflow/classify_features_by_rank.py` read, and `src/test_lib.py`
-  fails on a second one.
-- `workflow/unified_score.py` names every input it lacks before it reads one, where v1.0.0 stopped
-  with a `FileNotFoundError` at the first.
+### Changed at LPSN and NCBI since July
+
+These are no corrections. v1.1.0 was right for the data of its date.
+
+New species: *Lacticaseibacillus boliensis*, *Latilactobacillus parafuchuensis*, *Ligilactobacillus qiyongi* and
+*Ligilactobacillus zhujuni*. New names: LPSN gives *Lacticaseibacillus rhamnosus* as the correct name in place of *Lactobacillus
+rhamnosus*, and *Companilactobacillus futsaii* as two subspecies.
+
+| Type strain | What changed at the source | What follows here |
+|---|---|---|
+| *Apilactobacillus apinorum* | NCBI now flags the genome GCF_946888465.1 as type material | another type genome, 16S 1,446 to 1,574 nt |
+| *Companilactobacillus futsaii* subsp. *chongqingensis* | NCBI now flags GCF_015566135.1 as type material, under the new name | its first type genome, 16S 1,559 to 1,567 nt |
+| *Lactobacillus helsingborgensis* | NCBI now flags GCF_000970855.1 as type material | its first type genome, 16S 1,438 to 1,566 nt |
+| *Lactobacillus kullabergensis* | NCBI now flags GCF_000967195.1 as type material | another type genome, 16S 1,438 to 1,566 nt |
+| *Lactobacillus kimbladii*, *L. melliventris* | NCBI now flags GCF_000970755.1 and GCF_000970775.1 as type material | another type genome, the same 16S |
+| *Lactiplantibacillus plantarum* | the genome GCF_062070558.1 is new at NCBI | another type genome, the same 16S |
+| *Apilactobacillus nanyangensis*, *Levilactobacillus andaensis*, *Levilactobacillus bambusae*, *Loigolactobacillus binensis* | NCBI annotated their genomes again in August and September 2026 and found a eukaryotic rRNA gene in each | the genome is set aside as a whole. The 16S comes from the record of the type strain and is 48 to 170 nt shorter. The first three have no type genome any more |
+| *Lactobacillus nasalidis* | NCBI's contamination value of its genome rose from 4.62% to 5.56% | above the limit of 5%, so it has no type genome any more |
+| *Lactiplantibacillus carotarum* | LPSN names another 16S record | its first 16S sequence |
+| *Limosilactobacillus reuteri* subsp. *peregrinus* | the RefSeq record NR_203261.1 is new at NCBI | the same 16S sequence, from this record |
+
+### New
+
+- `type_strains.csv`, one row per type strain with everything the database holds on it, and `genomes.csv`, every
+  genome of the family at NCBI with NCBI's ANI and coverage to its closest type genome.
+- `species_by_region.csv`: how many positions separate each species from the closest other one in each of the nine
+  amplicon regions.
+- `tables/ani_between_type_strains.csv`: fastANI between the 434 type genomes, with coverage.
+- A README beside the tables that describes every column of the main ones, and a workbook with the same tables and
+  column names.
+- The 16S sequences in the form that DADA2 `assignSpecies` reads. In `lactotypedb.fasta` and in `regions/` the names are
+  written with `_`, so that BLAST and vsearch show them whole.
+- Amplicon regions for type strains without a full 16S sequence: 38 of 54, in place of 32. Shorter public records of the
+  type strain now serve here, which have been public since 2022 and 2023.
+- One command updates the amplicon workflow to a database you rebuilt, and one command installs its tools. Unassigner comes
+  from bioconda without a patch, because the vsearch in use no longer has the error it worked around. The tables stay the same.
+- A rebuild takes about 9 minutes in place of 37.
+- `article_v1.1.0/`: the database, source data, scripts and scoring table of the article, kept apart from the current ones and
+  not updated.
+
+### Fixed
+
+In the database. These apply to v1.1.0 as well.
+
+- **Four 16S sequences come from another source.**
+
+  | Type strain | v1.1.0 | v1.2.0 | Reason |
+  |---|---|---|---|
+  | *Amylolactobacillus amylotrophicus* | GCF_001434555.1 | NR_042511.1 | the genome is one of *A. amylophilus* (99.99% ANI). The type strain has no type genome now |
+  | *Companilactobacillus nodensis* | GCF_000615905.1 | GCF_001435555.1 | the better assembly |
+  | *Lactobacillus delbrueckii* subsp. *delbrueckii* | GCF_006740305.1 | GCF_001908495.1 | the other three genomes of the type strain agree with each other and not with it |
+  | *Weissella bombi* | GCF_005405505.1 | LK054487.1 | the assembly lacks 74 nt of the gene |
+
+- **The choice of a type genome reads NCBI's ANI report.** A genome that lies closest to another type strain comes last, and one that
+  agrees with a genome of another type strain at 99.9% ANI or more is not used.
+- **A contamination of 0% counts as tested.** NCBI leaves this value out, and 128 type genomes read as untested.
+- **A genome copy that lacks 20 or more consecutive nt** of the type strain's LPSN record is not used.
+- **`identity_to_lpsn_16s`.** A base that an old record leaves open is no difference any more, so *Lactobacillus acidophilus* reads
+  99.81% in place of 97.32%. The LPSN records of 11 type subspecies, such as *Lacticaseibacillus paracasei* subsp. *paracasei*, are found.
+- **An assembly gap in a 16S locus** no longer sets a genome aside. GCF_009495475.1 (*Lentilactobacillus buchneri*) is in use again.
+- **`is_partial` in `tables/operons.csv`** is empty for genes that barrnap found, because barrnap does not report it.
+
+[`BUILDING.md`](BUILDING.md#how-a-16s-sequence-is-chosen) gives the rules.
+
+When you update it (no data of v1.1.0 were affected):
+
+- The fetch could take the 16S record of another species, because it went by a strain code alone and such codes recur between
+  species. It also passed over records that give the strain as `type strain: DSM 1234` or `DSM 1234 strain X1`.
+- A download that was cut off, or answered with an error page, could count as complete. Each one is now compared with what
+  the server announced, and a snapshot that is not whole is not built.
+- Several checks stopped a build where LPSN or NCBI no longer held a certain flaw, such as a name listed twice.
+- A fetch that ran past midnight UTC left its data in two dated folders, and a build could read annotation files left by
+  a build of another date.
+
+In the amplicon workflow:
+
+- **The result names every species a variant fits.** It gave only their number.
+- **It can be updated.** Several scripts stopped unless the database held exactly 460 sequences, and the
+  search index of the old reference stayed in use, so a variant could get a wrong name.
+- **Primers left on, or a wrong `--region`, stop the run.** Both changed the result without a message. Names such as
+  `ASV1;size=100;`, files saved on Windows and small letters are read.
+- **Step 3 compares a variant over its whole length.** A 16S copy that is cut off inside the region, or that holds ambiguous
+  bases (N, R, Y and the others), no longer withdraws a variant it does not match. A run can return more candidates than
+  before. In a survey of 11,612 variants it returned 31 more, and no species, genus or family call changed. A variant that holds an N
+  stops the run.
+- **The 16S sequences of further genomes.** 55 copies from 46 genomes leave the set, because the assembly lost,
+  repeated or joined a stretch of the gene (`outputs/classifier/validation/conspecifics_left_out.tsv`). Each header now
+  names the closest species by NCBI's ANI, so 673 sequences now read *Lactiplantibacillus plantarum* in place of *L. argentoratensis*.
+- Two runs in one folder, another number of `--chunks`, and a data set without *Lactobacillaceae* no longer mix or stop
+  the results.
+
+### Left out
+
+Tables that repeated others: `deliverables_summary.csv`, and in `tables/` `ani_coherence_type_genomes`,
+`database_universe_accounting`, `database_universe_counts` and `operon_concordance`. Their values are in
+`type_strains.csv` and `tables/ani_type_genome_pairs.csv`. The article's benchmark, comparisons and food studies are in
+`article_v1.1.0/`.
 
 ### Known limitations
 
-- A fallback name joins a compatible set on a vsearch identity of 0.975, the identity of the step 2
-  rule-out, not on Unassigner's model. The `evidence` column marks such names.
-- `workflow/sensitivity_ani_bound.py`, `workflow/sensitivity_unsearched_seeds.py`, a rebuild of the
-  conspecific benchmark and `validation/guard_conspecific_benchmark.py`'s recomputation of the
-  closest seeds need the search campaign's output and the Living Tree Project releases, which this
-  repository does not redistribute, and `workflow/unified_score.py` needs the classifiers' per-query
-  outputs and `canonical_label_map.tsv`, which a clone lacks. Each names the inputs it lacks.
-- The benchmark is built from the searches of the 321 seed genomes whose 16S search ran. The search
-  of the other 107 never ran, because none of their 16S copies meets the campaign's rule (annotated
-  complete at both ends, with no run of six or more N), so their species enter the benchmark only
-  through other seeds' searches, which label 646 of its sequences with 7 of those type genomes. With
-  the 1,830 sequences `workflow/sensitivity_unsearched_seeds.py` admits for them added, Unassigner's
-  single-species calls are correct at 90.35 to 90.45% at V1-V2, 98.47% at V1-V3 and 98.94% or more
-  at full length and every other region, with LactoTypeDB alone or substituted into LTP 08_2023.
-  Adding them to the benchmark changes every number it gives.
-- 53 of the 460 records begin inside the V1-V2 and V1-V3 inserts, by where trimragged placed the 8F
-  site, and `abstaining_untested_at_region` lists these type strains at those regions. Every
-  misassignment at V1-V2 and V1-V3 among the sequences of the 107 seed genomes whose 16S search
-  never ran falls on such a species, called as a relative whose record holds the insert. Choosing
-  for each type strain a record that spans every region changes the database.
-- `workflow/sensitivity_unsearched_seeds.py` cuts its region queries by the release's primer rule
-  (`src/fallback.py`), which yields an insert from 1,759 of the 1,830 sequences at V6, from all
-  1,830 at V1-V3 and from all but one to five at the other seven regions, where the benchmark's
-  region queries were cut by trimragged with its partial and alignment stages. With trimragged's cut
-  the V1-V2 shares with the benchmark are 90.32 to 90.42%, and no other share moves.
-- An abstaining type strain's rrn copy is searched at a region only where the release's primer rule
-  finds both primer sites in it within one mismatch, and its insert is not held to the reference's
-  length window that the fallback inserts pass. No copy of this release is affected.
-- The control of `workflow/sensitivity_unsearched_seeds.py` stops with a `KeyError` traceback, not a
-  named message, if the campaign's 16S database holds a record its accession map lacks.
-- 875 benchmark assemblies, carrying 2,030 sequences, lie within 95% ANI of the type genomes of two
-  or more species, 582 of them of *Lactiplantibacillus plantarum* and *Lactiplantibacillus
-  argentoratensis*, and 132 of *Lactobacillus delbrueckii* and *Lactobacillus leichmannii*. The
-  benchmark labels each with the closest, and the scorers count a call of any of them as resolved.
-- `workflow/case_parente/extract_asvs.R` names the genus column of the variant table it writes
-  `fmbn_genus_v138_1` whichever set of FoodMicrobionet objects it reads. The copy of that table used
-  by the food-study worked example (`workflow/case_food/`) records the set in an `fmbn_release`
-  column, which the script does not write.
-- `MIN_16S_LEN` (1,400 nt) is defined twice, in `src/checks.py` and `src/operons.py`, so a change to
-  one alone would let the check and the gate disagree. No output of this release is affected.
-- `changelog_v1.1.0.csv` gives the abstention reason as "no usable 16S in any tier", and
-  `deliverables_summary.csv` as "no eligible 16S in any tier". The changelog keeps the v1.0.0
-  wording, so that it stays byte-identical to v1.0.0's.
+- A genome sequence is tested against the type strain's LPSN record for a lost stretch alone. Other differences are
+  shown as `identity_to_lpsn_16s` and not judged. Four sequences lie below 98.65%: those of *Periweissella cryptocerci*
+  (94.75%, whose genome holds seven copies that differ by up to 172 nt), *Lactobacillus psittaci*, *Lactobacillus
+  gigeriorum* and *Lacticaseibacillus thailandensis*.
+- A genome can hold several different copies of the 16S gene, as in 73 of the 388 type strains represented by a genome.
+  The first on the chromosome is taken, which is not always the most typical one. In 43 of them another copy is more
+  typical, and differs from the one taken by 1 to 6 nt. For *L. delbrueckii* subsp. *delbrueckii* it is 4 nt.
+- 32 type strains are represented by a 16S copy that barrnap found where NCBI's annotation gives no complete one. NCBI marks 31 of
+  these genes as cut off at the end of a contig. They hold 1,401 nt or more, and 24 of the 32 begin inside V1-V2.
+- *Leuconostoc falkenbergense* has two type genomes at 99.5% ANI. The order of choice takes GCF_029823155.1, and the LPSN record of the
+  type strain (HM443956) fits the other one, GCF_014634805.1. Their 16S sequences differ by one base.
+- The LPSN record of *Pediococcus siamensis* (AB258357.1) has 20 or 21 other bases and 13 gaps against the four copies of
+  the type strain's genome GCF_047220215.1. That genome fails the CheckM limits, so the record stays.
+- 12 type strains are represented by a genome NCBI calls `suspected-type` (column `type_genome_category`), because it does not
+  match the others of its strain or could not be checked. Six of them have further genomes, which agree with it at 99.7% ANI
+  or more. The other six have no second genome to compare.
+- 21 type strains have genomes that all fail the CheckM limits (90% complete, 5% contamination) and so no type
+  genome here, *Lacticaseibacillus casei* among them.
+- The test for foreign genes sets aside GCF_001189855.1 (*L. delbrueckii* subsp. *indicus*), where a piece of the strain's
+  own gene is joined to a sequencing adapter. Another genome represents the strain. The test does not find a 16S gene
+  from another genus of the family. Three type genomes in use hold pieces of one: those of *Lactobacillus equicursoris*,
+  *Paralactobacillus selangorensis* and *Secundilactobacillus yichangensis*. Their 16S sequences in the database are their
+  own.
+- The amplicon workflow names *Lacticaseibacillus paracasei* at no region. At V6, about 60 nt, step 1 does not place 48 of
+  461 type strains in the family.
+- *Lacticaseibacillus zeae* is left out, because LPSN marks the name as illegitimate.
+- Five of the 22,610 genomes have no ANI value in NCBI's report.
+- The 16S sequences of further genomes come from a search of July 2026. Genomes released since are in `genomes.csv`
+  and not in that set.
 
-## v1.0.0
+## v1.1.0 and v1.0.0
 
-Database release v1.0.0, built from the 2026-07-11 snapshot. The first release. It is deprecated,
-and v1.1.0 supersedes it.
+[`article_v1.1.0/CHANGELOG.md`](article_v1.1.0/CHANGELOG.md), as it stands in tag v1.1.0.

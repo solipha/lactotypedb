@@ -40,7 +40,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEPOSIT = os.path.join(REPO, version.OUTPUT_ROOT)
 SELF = "RUN.json"
 # The workbook is a rendering of the tables, deliberately not hashed into RUN.json (mirrors
-# supplement.XLSX). Exempt from coverage like RUN.json, but still required to be on disk.
+# workbook.XLSX). Exempt from coverage like RUN.json, but still required to be on disk.
 RENDERINGS = {f"lactotypedb_{version.VERSION}.xlsx"}
 EXEMPT = {SELF} | RENDERINGS
 

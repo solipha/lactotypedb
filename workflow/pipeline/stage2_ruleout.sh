@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # Stage 2 -- species-level rule-out within Lactobacillaceae.
 #
-# Takes the features that stage 1 placed in the family and asks, for each, which of the 460 family type
+# Takes the features that stage 1 placed in the family and asks, for each, which of the family's type
 # strains can be ruled out as its source species. The output is the surviving set rather than a single name:
 # at V4 an ambiguous survivor set is the majority outcome, and collapsing it to one species would invent
 # a resolution the amplicon does not carry.
 #
 # The threshold is unassign's own documented hard default (min_id 0.975); --threshold is deliberately
 # not passed. The soft default (0.991) demands near-identity and calls true family members novel several
-# times more often, which is what produced the earlier inflated novelty count. The mismatch rate is
-# constant: the variable-rate model changed no misassignment call on this family, its only faithful
-# training pool is outdated, and training it on family conspecifics would be circular.
+# times more often. The mismatch rate is constant. The variable-rate model changes no misassignment call on
+# this family, its only faithful training pool is outdated, and training it on family conspecifics would be
+# circular.
 #
 # Usage:
 #   stage2_ruleout.sh --stage1 <stage1.tsv> --fasta <features.fasta> --outdir <dir>
-#                     [--jobs N] [--reference <460.fasta>] [--env <conda-env>]
+#                     [--jobs N] [--reference <type_strains.fasta>] [--env <conda-env>]
 set -euo pipefail
 
 BIN="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,14 +25,14 @@ REPO="$(ltdb_repo_root "$BIN")" || exit 1
 STAGE1=""; FASTA=""; OUTDIR=""; JOBS=8
 # Queries per invocation. unassigner holds its whole query set in memory, measured at ~0.62 MB/query
 # plus ~0.11 GB per job process. Total memory therefore scales with the total query count, independently of
-# --jobs: splitting into more jobs gives each fewer queries but adds processes. At the production scale
-# (~674k in_family features) a single invocation needs ~418 GB, which no machine here has. Batching is
-# the only lever that bounds it; --jobs only buys parallelism within a batch.
+# --jobs: splitting into more jobs gives each fewer queries but adds processes. Batching bounds the memory,
+# and --jobs sets the parallelism within a batch.
 BATCH=100000
 # Resolved from this repository rather than from a literal home directory (see repo_root.sh).
 REFERENCE="$REPO/outputs/classifier/db/unassigner_species.fasta"
 ENVNAME="ltdb_classifier"
-REF_RECORDS_EXPECTED=460
+RELEASE="$(ltdb_release_dir "$REPO")" || exit 1
+REF_RECORDS_EXPECTED="$(grep -c '^>' "$RELEASE/lactotypedb.fasta")"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -51,10 +51,8 @@ done
 [ -s "$FASTA" ]  || { echo "FATAL: feature fasta missing or empty: $FASTA" >&2; exit 1; }
 
 # Resolve the environment without sourcing conda: activation rewrites the shell and hides failures.
-# Resolve the environment EXPLICITLY and fail loudly if the named env is absent. The previous form fell
-# back to $HOME/miniconda3 whenever the miniforge copy was missing, which on another host silently points
-# at another installation that may hold a different build. A wrong-but-present interpreter is worse
-# than a missing one: it runs, and the run is unattributable.
+# The run stops where the named environment is absent. A fallback to another installation could run a
+# different build without a message.
 ENVBIN=""
 mapfile -t CONDA_ROOTS < <(ltdb_conda_roots)
 for root in "${CONDA_ROOTS[@]}"; do
@@ -69,74 +67,19 @@ echo "  env: $ENVNAME -> $ENVBIN"
 mkdir -p "$OUTDIR"
 
 ## ------------------------------------------------------------------ guards, before spending hours
-# unassigner must be the build whose alignment rows are validated; the unpatched build silently emits
-# corrupt rows that inflate mismatch counts and therefore manufacture novelty.
-# Record the tool's BYTES, not a marker string. A marker in align.py is defeated by a patch that
-# gets align.py right and omits mismatch_db.py entirely: it fixes the very defect the marker tests
-# for, so the guard passes on the wrong build. Of four hand-maintained patches examined 2026-07-20,
-# two reproduce align.py byte-identically while diverging elsewhere -- each internally consistent,
-# which is why `patch` accepts all of them and no exit code can tell them apart.
-# The marker check is kept as a fast fail; the shas are what identify the build.
-"$ENVBIN/python" - "$OUTDIR" <<'PYGUARD'
-import hashlib, os, sys, unassigner
-d = os.path.dirname(unassigner.__file__)
-align = os.path.join(d, "align.py")
-if "_rows_are_trustworthy" not in open(align).read():
-    sys.exit("FATAL: unassigner is NOT the row-validation-patched build")
-rows = []
-for f in ("align.py", "mismatch_db.py", "algorithm.py"):
-    p = os.path.join(d, f)
-    if os.path.exists(p):
-        h = hashlib.sha256(open(p, "rb").read()).hexdigest()
-        rows.append((f, h))
-        print(f"  guard: unassigner/{f} sha256 {h[:16]}")
-with open(os.path.join(sys.argv[1], "unassigner_bytes.tsv"), "w") as fh:
-    fh.write("file\tsha256\n")
-    for f, h in rows:
-        fh.write(f"{f}\t{h}\n")
-PYGUARD
+# The versions of both tools. Unassigner 1.1.1, the release on GitHub, holds the same algorithm as the 1.1.0 of bioconda.
+UA_VERSION="$("$ENVBIN/unassign" --version 2>/dev/null || true)"
+case "$UA_VERSION" in
+  1.1.0|1.1.1) echo "  guard: unassigner $UA_VERSION" ;;
+  *) echo "FATAL: unassigner 1.1.0 is required in the environment $ENVNAME, found: ${UA_VERSION:-none}" >&2
+     echo "       workflow/README.md, 'Set up once', has the command." >&2; exit 1 ;;
+esac
 
 # Capture then test, with NO pipe anywhere. Piping --version into head or grep closes the pipe after the
 # first line, vsearch dies on SIGPIPE, and pipefail turns that into a script abort (exit 141) that reads
 # as a missing binary. Take the whole output and slice the first line in the shell instead.
 VS_OUT=$(ltdb_check_vsearch "$ENVBIN/vsearch") || exit 1
 echo "  guard: $VS_OUT"
-
-# unassigner is a source checkout carrying an uncommitted local fix. vsearch emits aligned rows that
-# are untrustworthy on indel-carrying hits, one consumer crashed on it and was patched, and the
-# consumers that stayed quiet were left reading the same rows as sound. The patch is in no package
-# version, so `unassigner 1.1.1` does not identify the build, and a `git checkout` in that tree
-# would change every rule-out call with nothing erroring. It is pinned by content at the point of
-# use. The patch itself is workflow/patches/unassigner_1.1.1_installed.patch, against base commit
-# 8963713.
-#
-# The expected bytes are read from workflow/env/tool_bytes.tsv, the one definition of them. They
-# were literals here as well as in the installer and in the workflow README, and three copies of a
-# value that must agree is how the installer came to build a tool this guard rejects.
-UA_DIR=$("$ENVBIN/python" -c 'import unassigner,os;print(os.path.dirname(unassigner.__file__))' 2>/dev/null || true)
-[ -n "$UA_DIR" ] || { echo "FATAL: unassigner is not importable in env $ENVNAME" >&2; exit 1; }
-UA_MANIFEST="$REPO/workflow/env/tool_bytes.tsv"
-[ -s "$UA_MANIFEST" ] || { echo "FATAL: tool byte manifest missing: $UA_MANIFEST" >&2; exit 1; }
-ua_checked=0
-while IFS=$'\t' read -r ua_tool ua_commit ua_path ua_want ua_state; do
-  case "$ua_tool" in ''|'#'*) continue ;; esac
-  [ "$ua_tool" = "unassigner" ] || continue
-  ua_file="$UA_DIR/$(basename "$ua_path")"
-  [ -f "$ua_file" ] || { echo "FATAL: $ua_file is missing from the installed unassigner" >&2; exit 1; }
-  ua_got=$(sha256sum "$ua_file" | cut -d' ' -f1)
-  if [ "$ua_got" != "$ua_want" ]; then
-    echo "FATAL: unassigner at $UA_DIR is not the row-validation-patched build this pipeline is pinned to." >&2
-    echo "       $(basename "$ua_path") ($ua_state) expected $ua_want got $ua_got" >&2
-    echo "       Rebuild with: bash workflow/env/build_env.sh   (base commit $ua_commit)" >&2
-    exit 1
-  fi
-  # Quiet on success: the recording block above already prints each hash. Only a mismatch, which
-  # is printed on the failure path, needs to name a file here.
-  ua_checked=$((ua_checked + 1))
-done < "$UA_MANIFEST"
-# A manifest with no unassigner rows would pass this guard without checking anything.
-[ "$ua_checked" -gt 0 ] || { echo "FATAL: $UA_MANIFEST holds no unassigner rows" >&2; exit 1; }
-echo "  guard: unassigner row-validation patch verified by content ($ua_checked files) at $UA_DIR"
 
 [ -s "$REFERENCE" ] || { echo "FATAL: reference missing: $REFERENCE" >&2; exit 1; }
 # grep -c prints its count and exits 1 when the count is zero, so `|| echo 0` would append a second zero
@@ -189,19 +132,19 @@ PY
 ## ------------------------------------------------------------- orientation
 # Stage 1 admits a feature in either orientation (assignTaxonomy tryRC=TRUE), and every sequence search
 # below this line reads the plus strand only: vsearch defaults to --strand plus, and unassigner builds its
-# vsearch command with no strand key at all. A minus-strand query therefore fails to align and is recorded
-# as ruled out of every species, which is a search failure wearing the costume of evidence.
+# vsearch command with no strand key at all. A minus-strand query therefore fails to align and would be recorded
+# as ruled out of every species.
 #
-# Orientation is a property of the query rather than of the search, so it is normalised once here
-# patched at each call site. --strand both is not the remedy and is used nowhere here.
+# Orientation is a property of the query rather than of the search, so it is normalised once here and not
+# at each call site. --strand both is not the remedy and is used nowhere here.
 #   * vsearch --uchime_denovo rejects --strand outright, so the chimera filter is unreachable by any flag;
 #   * adding a strand key inside unassigner makes HitExtender reject every row and silently fall through
 #     to a semi-global realignment of the un-reversed query, which lowers identity without raising an error.
 # Reverse-complementing the input itself is also closed: the feature id is the sha256 of the sequence
 # (a downstream consumer), so re-minting would orphan every join keyed on it.
 #
-# --orient's wordlength (12) and its 4x word-count margin are vsearch DEFAULTS, not values chosen here
-#. Do not pass --threads; vsearch warns that this command is single-threaded.
+# --orient's wordlength (12) and its 4x word-count margin are vsearch DEFAULTS, not values chosen here.
+# Do not pass --threads; vsearch warns that this command is single-threaded.
 "$ENVBIN/vsearch" --orient "$OUTDIR/in_family.fasta" --db "$REFERENCE" \
     --fastaout   "$OUTDIR/in_family.oriented.fasta" \
     --notmatched "$OUTDIR/in_family.orient_undetermined.fasta" \
@@ -209,11 +152,9 @@ PY
     --fasta_width 0 --quiet --no_progress 2>"$OUTDIR/orient.log" \
   || { echo "FATAL: vsearch --orient failed; see $OUTDIR/orient.log" >&2; exit 1; }
 
-# Assertion: orientation must preserve the record set and resolve every record. Proven fail-capable on
-# real data, not on a fixture: the same guard over the whole input fasta reports a non-zero reversed
-# count, and on the deposited stage-2 input it reports 78,430 of 341,793 reversed with 0 undetermined.
-# A non-zero undetermined count means a feature the reference cannot orient reached stage 2, which must
-# stop the run rather than be searched in an unknown frame.
+# Assertion: orientation must preserve the record set and resolve every record. A non-zero undetermined
+# count means a feature the reference cannot orient reached stage 2, which stops the run, because it would
+# be searched in an unknown frame.
 N_ORIENT=$(grep -c '^>' "$OUTDIR/in_family.oriented.fasta" || true); N_ORIENT=${N_ORIENT:-0}
 N_UNDET=$(grep -c '^>' "$OUTDIR/in_family.orient_undetermined.fasta" || true); N_UNDET=${N_UNDET:-0}
 N_SEL=$(grep -c '^>' "$OUTDIR/in_family.fasta" || true); N_SEL=${N_SEL:-0}
@@ -321,8 +262,7 @@ echo "  stage2: reconciled $N_OUT rows against $N_IN in_family features"
   printf 'reference_records\t%s\n' "$REF_N"
   printf 'reference_md5\t%s\n' "$(md5sum "$REFERENCE" | cut -d' ' -f1)"
   printf 'tool\tunassigner\n'
-  printf 'unassigner_path\t%s\n' "$("$ENVBIN/python" -c 'import unassigner,os;print(os.path.dirname(unassigner.__file__))')"
-  printf 'unassigner_patched\trow_validation_present\n'
+  printf 'unassigner\t%s\n' "$UA_VERSION"
   printf 'vsearch\t%s\n' "$VS_OUT"
   printf 'threshold_mode\thard\n'
   printf 'min_id\t0.975_tool_default_not_passed\n'

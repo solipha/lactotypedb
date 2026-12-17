@@ -1,0 +1,84 @@
+{
+  "locked_snapshot_date": "2026-12-16",
+  "outputs": {
+    "README.md": "6464f53735e8c4607b1fb7ad8e91b3029b08504a90f15e13c2cc4806fcb76220",
+    "changelog_v1.2.0.csv": "24902ee02198bd086817ee3c357921771b7f5025f85094e40acc2425e27e32f0",
+    "genomes.csv": "4bd3c4216be7c4b671b6b22d5ec1c9ef65572ba0fa898371e9cfb20aecf220c6",
+    "lactotypedb.fasta": "3d939154d7bbed89988e96f719467ac5433de6da954e64385d66c4dbb647f533",
+    "regions/README.md": "20c68febe11be1dec5e600d08a768927f3a4fe1f666c326a9f090e0a37b07815",
+    "regions/fallback/V1-V2.fasta": "302f96483043c59c1cb61541b5e27ba7f0ddc158992ea127f44e98e61d22628c",
+    "regions/fallback/V1-V3.fasta": "4c78344d9c2515348838321fa06990e8b90d8a63d81d5bfd1395dca66ee96052",
+    "regions/fallback/V3-V4.fasta": "87eef5e4ca8a429522b2946a4e90204c39d4f50a6c181361150940d79f0e4478",
+    "regions/fallback/V3-V5.fasta": "a927fb0f9d7dd7bafd1372b72e99811db0a82d19d11bdd545a23af7773ca1213",
+    "regions/fallback/V3.fasta": "4b2d4c01dafeb191479463a9df7397ba9b5ab31fca6ee758a47342aa72df33dc",
+    "regions/fallback/V4-V5.fasta": "c05aa21c90c39cf76a97656397888dd7271c1d3b54337202bee6860b0395b7ea",
+    "regions/fallback/V4.fasta": "ce8996679f295a8468ead8a25f0a6c0d1a02341a757386eb6a8efe79135fcb26",
+    "regions/fallback/V5-V6.fasta": "b74568c38614a143643d408fc29acf1bd04db2883fb284ab95ec0312a9de75a8",
+    "regions/fallback/V6.fasta": "a0913f818607ec048245005b09755a163249a8ba6feef7be7d8fb67d1912f3c7",
+    "regions/fallback_pool.fasta": "c082c1f183196db2f2b78ea0888ca0e5da23f8fa4f6371b5ab9987f66b0b6958",
+    "regions/reference/V1-V2.fasta": "2fc54663530b6b678d8112277d7e7af345293411332b46cff0accc3d17d978b0",
+    "regions/reference/V1-V3.fasta": "2fdd75fb3c18dedace3e6c4ee460c42b6295469ce61a60bb2d14997f46604915",
+    "regions/reference/V3-V4.fasta": "c86d2ce7bf1cadf195aca37ec40c8978954aca4cd65d21a78a2f70ec41e0f7e7",
+    "regions/reference/V3-V5.fasta": "3034b9473ce457c6bf6cbfd9dc9d79a2e62b4ecc40ae1f7f8e5f42477841ee60",
+    "regions/reference/V3.fasta": "a6d5283fde6d4732e7a213d5e5b42394bd48d86f0c58f83178417a752d50eb58",
+    "regions/reference/V4-V5.fasta": "a894159ff2b7922319b693be70d42690a6ce7cfa1765ed1d06671d8076d07649",
+    "regions/reference/V4.fasta": "98844529c605015f705b973d99846a328555581b9e01bfaeebab607cecc4f229",
+    "regions/reference/V5-V6.fasta": "f7bcaf0844b5a770e481c057a0e2a33bbb1d8439ffa864645070d99d760183b1",
+    "regions/reference/V6.fasta": "860d9d778c633fd8d695a330f05adbbaffad81cda68b6c6292da13bfc3c10b1d",
+    "species_by_region.csv": "d2944ab87fd6ff7a569732c96ad33d104e80dd260b12fdfeb7713e6fbc8c0da1",
+    "tables/ani_between_type_strains.csv": "a3dafc10cd620385285bfd45eee6adc08b25f53dc35d8ea19da2aeac5170eb9c",
+    "tables/ani_type_genome_pairs.csv": "a101c6b925b9d06574e13237adba49c028396b0f1f10f78816a624c45403a7f2",
+    "tables/assemblies.csv": "a3f95aaf192eeeff0e25022fff96b8bae2b70de6ffaeb19778fef3d268e8a6ea",
+    "tables/codes.csv": "dc20f9b154a082b9fdbf0e041fca2482ee603fe5c8e6ec49ff7713955d40d07d",
+    "tables/database_ledger.csv": "fc89cf6a5600ea893984c9e10c8de4b859f3df460e456b5cbf08acad678fe501",
+    "tables/fallback_pool.csv": "85343b9b90bfd4c9a77f78f351c61f947cb27a2b4ddff150ef3f3b08161e4bdc",
+    "tables/fallback_regions.csv": "831afe394ec00a07426c79316a309d7287720ce74250d692a369404264be0325",
+    "tables/genome_ledger.csv": "da30932ca5c31c3ef2a49c4bab81a3ff500d4cc7b54e3c04fc82867457e30cdc",
+    "tables/operons.csv": "4122ee6da57fc8c7df467eeb1079594ed1655b8214421c7b45baaa13c38c79bc",
+    "tables/qc_contaminated_genomes.csv": "c220544d7497d71f11f80f5c702339fec45fd8332ed46cedd1253daf3ab487d8",
+    "tables/representative_genome.csv": "0d5d886071787c8b4f10e8e8d37746959db41f25efd4053c42b3a2ac6276a080",
+    "tables/representatives.csv": "d6f094f372238298f416b79348192a03ea4c7d3d9d22bcda83b9af4a86764429",
+    "tables/staging.csv": "a5b9b513e40e927939d1723929efb3ae07d1422e43a6c2c8ad9e5f07c869a4f6",
+    "tables/synonyms.csv": "dd31c4cb8bd19afad0ccc76660b4350332d30f7bf38bcdf755b6a7ddbfe385d1",
+    "tables/type_genome_ranking.csv": "bed44793685d30d986adb11f865cd1528fc9331b7c2649286392f10da33c23f8",
+    "tables/type_genomes.csv": "98b8415185fe12e8dc5c2aa707d5ebdb67e44007cfd597fbff9644fd5e1dcbfa",
+    "type_strains.csv": "57f426c53eadbf59ea1560056e2fb58baefaf844e90cf692082d508b9cdd8ac8"
+  },
+  "sources": {
+    "assembly": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/ncbi_assembly/assembly_raw.json",
+      "sha256": "6e3901c2a3a3a15b402c4207c6f9c6b6005d83af2f13ac030caeaca0a80e0686"
+    },
+    "insdc_16s": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/insdc_16s/insdc_16s.fasta",
+      "sha256": "17e05293925b704339176284517804889c12a522fe5ccb8573c37e5acd446496"
+    },
+    "lpsn": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/lpsn/lpsn_raw.json",
+      "sha256": "a5820f0c7b0bcd205fa2f8d8909f81648f80731c6a9445d646ca33030d580270"
+    },
+    "ncbi_ani": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/ncbi_ani/ani_report_scoped.tsv",
+      "sha256": "5eb4c0d090e82c8ef547dabcd09a4707528442412f93a46c8afa836f864f5481"
+    },
+    "nucleotide": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/lpsn_16s/lpsn_16s.fasta",
+      "sha256": "493e267c4eee574cbb4821b16f1e705762c5e360948a857afbbcd7f1bd9f8f55"
+    },
+    "pgap": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/pgap/pgap.tar",
+      "sha256": "ef1f11f42353a5e50ca77b06d5373331d5a28764a40144c0e8fc45662c17abb9"
+    },
+    "refseq_nr": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/refseq_nr/refseq_nr_16s.fasta",
+      "sha256": "c8294a85f10a2258f6951666ba1c7856c3444f6d3a992fc51eb2c8b0ac06c2a5"
+    }
+  }
+}

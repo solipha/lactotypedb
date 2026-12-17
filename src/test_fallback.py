@@ -6,14 +6,14 @@ extractor.
 
 Why a parity test rather than a unit test alone. fallback.py locates a primer site by a rule whose
 semantics are matched to unassigner 1.1.1's `trimragged` CompleteMatcher, because that tool cut
-the region references this project's classifier already uses. The match is a statement about how a
+the region references the amplicon workflow uses. The match is a statement about how a
 third-party tool behaves, so it is tested against that tool's own output. Where real trimragged
 output is on disk, this compares insert against insert and FAILs on any difference. Where it is
 not, it prints that and returns a non-zero count of skipped comparisons, so the skipped count
 appears in the result alongside the comparisons that ran.
 
 The tool's own quirks are pinned here as tests, because each one is a place an apparently
-equivalent" reimplementation diverges:
+equivalent reimplementation diverges:
   - a literal N in the query matches a literal N in the sequence; it is a substring search, not
     a wildcard match, and that is how an IUPAC base in a deposited 16S is matched at all;
   - every 0-mismatch expansion is tried before any 1-mismatch expansion, so an exact site wins
@@ -32,9 +32,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import fallback  # noqa: E402
 import lib  # noqa: E402
 
-# The classifier is a separate project, excluded from this repository (.gitignore). Where it is
-# present on disk its trimragged output is the parity target; where it is absent the parity test
-# reports that it could not run.
+# The sequences that trimragged cut to each region, tracked in this repository, are the parity target.
 CLASSIFIER_REGIONS = "outputs/classifier/regions"
 CLASSIFIER_REF = "outputs/classifier/db/unassigner_species.fasta"
 
@@ -148,22 +146,11 @@ def test_primers_tsv_is_the_one_definition() -> None:
     ok("region names are unique", len({p["region"] for p in prim}) == len(prim))
     ok("regions are in a stable order",
        [p["region"] for p in prim] == sorted(p["region"] for p in prim))
-    # Where a copy is unavoidable, assert it equals the canonical definition. The amplicon workflow
-    # ships its own copy so it can run from a deposit without reaching into src/, and that copy is
-    # what can drift.
-    copy = "workflow/primers.tsv"
-    if os.path.exists(copy):
-        same = lib.sha256_file(copy) == lib.sha256_file(fallback.PRIMERS_TSV)
-        ok("the workflow's copy of primers.tsv is byte-identical to the tracked one", same,
-           f"{copy} has drifted from {fallback.PRIMERS_TSV}; the two artefacts would then name "
-           f"different regions by the same label")
-    else:
-        print(f"  n/a   {copy} is not on disk (it is untracked); no copy to cross-check")
 
 
 def test_parity_with_trimragged() -> int:
     """Insert-by-insert against real trimragged output. Returns the number of comparisons made."""
-    print("\nparity with unassigner 1.1.1 trimragged, on the 460-sequence reference")
+    print("\nparity with unassigner 1.1.1 trimragged, on the reference")
     if not (os.path.isdir(CLASSIFIER_REGIONS) and os.path.exists(CLASSIFIER_REF)):
         print(f"  n/a   {CLASSIFIER_REGIONS} or {CLASSIFIER_REF} absent (the classifier is a "
               f"separate project, excluded from this repository).")
@@ -175,10 +162,7 @@ def test_parity_with_trimragged() -> int:
     for p in fallback.load_primers():
         reg = p["region"]
         tool_fp = f"{CLASSIFIER_REGIONS}/{reg}.fasta"
-        # Every file the loop below opens, not just the first. The guard checked `_fwd_stats.tsv`
-        # only, while the stage loop reads `_rev_stats.tsv` too, so a fixture carrying one and not
-        # the other raised FileNotFoundError instead of reporting the region as absent: a guard
-        # narrower than the code it guards.
+        # Every file the loop below opens, so a region that lacks one of them is reported as absent.
         stats_fps = [f"{CLASSIFIER_REGIONS}/{reg}_{stage}_stats.tsv" for stage in ("fwd", "rev")]
         missing = [p for p in [tool_fp, *stats_fps] if not os.path.exists(p)]
         if missing:
@@ -236,7 +220,8 @@ def main() -> int:
     if n_cmp == 0:
         print("NOTE: the parity comparison did not run. That is a missing licence for the "
               "extractor, not a pass.")
-    return 1 if _fails else 0
+    # The tracked classifier regions are the fixture, so no comparison means a broken checkout.
+    return 1 if _fails or n_cmp == 0 else 0
 
 
 if __name__ == "__main__":

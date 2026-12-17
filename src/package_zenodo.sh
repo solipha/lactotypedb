@@ -3,13 +3,14 @@
 #
 #     bash src/package_zenodo.sh
 #
-# The inclusion set, the member order, the ownership and the mtime are all fixed here, so the
-# archive is a function of the repository content alone. An archive assembled without them
-# records nothing about what went into it, and embeds its build time in every member mtime and in
-# the gzip header, so a rebuild of identical content produces different bytes.
+# The inclusion set, the member order, the ownership, the permission bits and the mtime are all
+# fixed here, so the archive is a function of the repository content alone. An archive assembled
+# without them records nothing about what went into it, and embeds its build time in every member
+# mtime and in the gzip header, so a rebuild of identical content produces different bytes.
 #
 # Inclusion set. Everything git tracks, plus the two classifier-format reference files. The genome
-# assemblies and the PGAP payload are gitignored and ship as the separate genomes archive.
+# assemblies are gitignored and ship as the separate genomes archive. The PGAP annotations ship here,
+# as the snapshot's pgap.tar. data/pgap/ holds the files the build unpacks from it.
 # ZENODO_MANIFEST.md states why each is where it is.
 #
 # The classifier files are tracked, so naming them here adds nothing to the inclusion set. They
@@ -40,7 +41,7 @@ DOI="$(sed -n 's/^doi: *"\{0,1\}\([^"# ]*\)"\{0,1\}.*/\1/p' CITATION.cff)"
 # carries this DOI whole, and the DOI string occurs nowhere else in the manifest, even inside a
 # longer DOI. The manifest also names the all-versions DOI and the earlier deposit's, so neither of
 # those, nor a truncation of either, can stand in for it.
-grep -q -F "repository release ${VERSION}" README.md \
+grep -q -F "**${VERSION}**" README.md \
   && grep -q -F "## ${VERSION}" CHANGELOG.md \
   && grep -q -F "repository release ${VERSION}" ZENODO_MANIFEST.md \
   && grep -q -F "Version DOI of ${VERSION}: \`${DOI}\`" ZENODO_MANIFEST.md \
@@ -48,11 +49,12 @@ grep -q -F "repository release ${VERSION}" README.md \
   echo "FAIL: README.md, CHANGELOG.md and ZENODO_MANIFEST.md must name ${VERSION}, and the" >&2
   echo "      manifest's version-DOI line must carry ${DOI}, a DOI it names nowhere else." >&2
   exit 1; }
+OPEN="$(git grep -n -E '\[(RELEASE DATE|VERSION DOI|ARTICLE DOI)\]|RESERVE-ON-ZENODO|RELEASE-DATE' -- '*.md' '*.cff' ':!article_v1.1.0/workflow' || true)"
+[ -z "$OPEN" ] || { echo "FAIL: placeholders are still open:" >&2; echo "$OPEN" | cut -c1-140 >&2; exit 1; }
 # One folder per release, so packaging one release cannot overwrite another's deposited archive.
 OUT="${HOME}/lactotypedb_zenodo_deposit_${VERSION}"
-# Fixed, so the archive is byte-reproducible. This is the frozen source snapshot date, which is the
-# date the content is a function of, not the date the tar was run.
-MTIME="2026-07-11 00:00:00Z"
+# The date of the release's source data, so two people who pack one release get the same bytes.
+MTIME="$(python3 -c 'import sys; sys.path.insert(0, "src"); import version; print(version.RELEASES[version.VERSION])') 00:00:00Z"
 
 EXTRA=(
   "outputs/classifier/db/unassigner_species.fasta"
@@ -67,7 +69,7 @@ LIST="$(mktemp)"
 trap 'rm -f "$LIST"; [[ -z "${TAR:-}" ]] || rm -f "$TAR.part"' EXIT
 { git ls-files; printf '%s\n' "${EXTRA[@]}"; } | sort -u > "$LIST"
 
-# No genome or PGAP payload may reach the source archive; they are the separate genomes archive.
+# No genome and no unpacked PGAP file may reach the source archive.
 if grep -qE '^(data/genomes/|data/pgap/)' "$LIST"; then
   echo "FAIL: genome or PGAP payload in the source inclusion set" >&2; exit 1
 fi
@@ -82,12 +84,16 @@ TAR="${OUT}/lactotypedb-${VERSION}-source.tar.gz"
 
 # --sort=name pins member order; --mtime and --owner/--group pin the metadata;
 # gzip -n keeps the build time out of the gzip header.
+# --mode records each member as 644, or as 755 where the file is executable. Without it tar records
+# the permission bits of the working tree, which follow the file-creation mask of the checkout (664
+# under umask 002, 644 under umask 022) and any read-only flag set on a file.
 tar --create \
     --files-from="$LIST" \
     --transform="s,^,${PREFIX}/," \
     --sort=name \
     --mtime="$MTIME" \
     --owner=0 --group=0 --numeric-owner \
+    --mode='u+rw,go+rX,go-w' \
     --format=gnu \
     --file=- \
 | gzip -9 -n > "$TAR.part"

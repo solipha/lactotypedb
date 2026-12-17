@@ -1,0 +1,17 @@
+{
+  "acquisition_method": "api",
+  "files": [
+    {
+      "path": "refseq_nr_16s.fasta",
+      "sha256": "c8294a85f10a2258f6951666ba1c7856c3444f6d3a992fc51eb2c8b0ac06c2a5",
+      "size_bytes": 877606
+    }
+  ],
+  "retrieved_at_utc": "2026-12-16T00:51:06Z",
+  "rrna_uids": 606,
+  "search_term": "txid33958[Organism:exp] AND biomol_rRNA[PROP] AND srcdb_refseq[PROP]",
+  "sixteen_s_written": 545,
+  "snapshot_date": "2026-12-16",
+  "source": "refseq_nr",
+  "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore"
+}

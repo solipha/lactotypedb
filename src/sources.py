@@ -10,13 +10,13 @@ No strain string is ever parsed. No culture-collection number is ever matched ag
 NCBI. Homotypic versus heterotypic is decided by intersecting `type_strain_names` between
 two LPSN records, and by nothing else.
 
-Everything here reads raw records. `assembly_metadata.csv` is never read: its `FromType`
-is a boolean cast of a four-valued string and its subspecies column is empty.
+Everything here reads raw records.
 """
 
 from __future__ import annotations
 
 import collections
+import csv
 import json
 import re
 from dataclasses import dataclass
@@ -53,7 +53,7 @@ def passes_mimag(completeness, contamination) -> str:
     """The admission verdict as 'true' | 'false' | 'unknown'.
 
     A genome is 'false' if a *present* CheckM value confirms it below the standard on either
-    gate — a completeness of 80 % fails the >= 90 % gate whatever the contamination is, so a
+    gate. A completeness of 80 % fails the >= 90 % gate whatever the contamination is, so a
     missing contamination cannot rescue it. It is 'true' only if both present values pass. Any
     other case (a value missing, and no present value failing) is 'unknown': no present value
     confirms the genome as high-quality, and none fails it. It is neither confirmed nor condemned.
@@ -127,8 +127,7 @@ def type_strain_names(rec: dict) -> set[str]:
 def lpsn_16s(rec: dict) -> str:
     """The 16S accession LPSN publishes, from `molecules`.
 
-    Genus and family records have no `molecules`. Never conclude the field is absent from
-    one sample of a heterogeneous collection.
+    Genus and family records have no `molecules`.
     """
     mols = rec.get("molecules") or []
     hits = [m["identifier"] for m in mols if m.get("kind") == "16S rRNA gene"]
@@ -180,6 +179,12 @@ class LpsnIndex:
             and status_kind(r) in schemas.IN_SCOPE_STATUS_KIND
             and r["id"] not in self.alias_parent_to_autonym
         }
+
+    def lpsn_16s(self, cid: int) -> str:
+        """The 16S accession LPSN names for a type strain. For a type subspecies it can stand on the page of the
+        species alone, whose type strain is the same."""
+        rec = self.recs[cid]
+        return lpsn_16s(rec) or (lpsn_16s(self.recs[rec["lpsn_parent_id"]]) if is_autonym(rec) else "")
 
     # -- resolution ---------------------------------------------------------------------
 
@@ -311,6 +316,9 @@ def load_assemblies(path: str) -> list[dict]:
     recs = json.load(open(path))
     for r in recs:
         lib.norm_accession(r["AssemblyAccession"])
+        # NCBI Datasets leaves a contamination of 0 out of its answer. A genome with a completeness was tested.
+        if r.get("CheckmCompleteness") and not r.get("CheckmContamination"):
+            r["CheckmContamination"] = "0"
     cores = collections.Counter(lib.accession_core(r["AssemblyAccession"]) for r in recs)
     dupes = lib.stable_sorted(c for c, n in cores.items() if n > 1)
     if dupes:
@@ -319,27 +327,6 @@ def load_assemblies(path: str) -> list[dict]:
             f"GCA and GCF of one assembly must be deduplicated on the core."
         )
     return recs
-
-
-def assembly_keys(rec: dict) -> list[str]:
-    """Every accession under which this assembly's files may be filed on disk.
-
-    A membership test against filenames must normalise both sides: the genome cache is
-    keyed by GCA for some assemblies and GCF for others. A zero here means the key is
-    wrong, not that coverage is absent.
-    """
-    syn = rec.get("Synonym") or {}
-    out = [rec["AssemblyAccession"]]
-    for k in ("Genbank", "RefSeq"):
-        v = syn.get(k)
-        if v and v not in out:
-            out.append(lib.norm_accession(v))
-    return out
-
-
-# --------------------------------------------------------------------------------------
-# The rule
-# --------------------------------------------------------------------------------------
 
 
 @dataclass(frozen=True)
@@ -400,15 +387,58 @@ def classify(rec: dict, idx: LpsnIndex) -> Verdict:
     )
 
 
-def rank_type_genome(rec: dict) -> tuple:
+def read_ani_report(path: str) -> dict[str, dict]:
+    """assembly accession core -> the row of NCBI's ANI report."""
+    with open(path, encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t", quoting=csv.QUOTE_NONE))
+    out = {lib.accession_core(r["genbank-accession"]): r for r in rows}
+    lib.require(len(out) == len(rows), "the ANI report names one assembly twice")
+    return out
+
+
+def astray_type_genomes(type_genomes, report: dict[str, dict]) -> frozenset[str]:
+    """The accession cores of the type genomes whose closest other type genome, by NCBI's ANI, belongs to another type
+    strain. Where a type strain has further genomes, such a genome is filed under the wrong name. Where it has none,
+    it is the only choice, and the rank changes nothing.
+
+    type_genomes: (accession, lpsn_id) of every genome NCBI flags as type material, also those below the CheckM limits.
+    report: read_ani_report()."""
+    strain = {lib.accession_core(a): i for a, i in type_genomes}
+    closest = {c: report.get(c, {}).get("best-match-type-assembly", "") for c in strain}
+    return frozenset(c for c, b in closest.items()
+                     if lib.is_accession(b) and strain.get(lib.accession_core(b), strain[c]) != strain[c])
+
+
+# Genomes of one type strain agree at this ANI over nearly all of both. The closest two type strains lie at 99.1%.
+SAME_STRAIN_ANI = 99.9
+SAME_STRAIN_COVERAGE = 90.0
+
+
+def genomes_of_another_strain(type_genomes, report: dict[str, dict]) -> dict[str, str]:
+    """The accession cores of the genomes NCBI flags as type material of one name that are genomes of another type strain, each
+    with the one it agrees with: its closest, by the rule of astray_type_genomes, at the ANI of two genomes of one strain.
+    That one must lie closest to a genome of its own strain. With one genome on each side nothing says which is misfiled."""
+    astray = astray_type_genomes(type_genomes, report)
+    out = {}
+    for c in lib.stable_sorted(astray):
+        r = report[c]
+        other = lib.accession_core(r["best-match-type-assembly"])
+        if (other not in astray and float(r["best-match-type-ANI"]) >= SAME_STRAIN_ANI
+                and min(float(r["best-match-type-qcoverage"]), float(r["best-match-type-scoverage"])) >= SAME_STRAIN_COVERAGE):
+            out[c] = other
+    return out
+
+
+def rank_type_genome(rec: dict, astray=frozenset()) -> tuple:
     """The declared order for choosing among several type genomes of one name.
 
-    0. CheckM-confirmed high-quality before CheckM-unknown (a missing value is assumed worst,
+    0. one that lies closer to another type strain last. astray: astray_type_genomes()
+    1. CheckM-confirmed high-quality before CheckM-unknown (a missing value is assumed worst,
        so a genome with confirmed-good CheckM replaces one carrying no value)
-    1. RefSeq before GenBank
-    2. Complete Genome > Chromosome > Scaffold > Contig
-    3. higher ContigN50
-    4. lowest numeric accession core   <- deterministic, total
+    2. RefSeq before GenBank
+    3. Complete Genome > Chromosome > Scaffold > Contig
+    4. higher ContigN50
+    5. lowest numeric accession core   <- deterministic, total
     """
     acc = rec["AssemblyAccession"]
     checkm_confirmed = 0 if passes_mimag(rec.get("CheckmCompleteness", ""),
@@ -416,4 +446,5 @@ def rank_type_genome(rec: dict) -> tuple:
     is_refseq = 0 if acc.startswith("GCF_") else 1
     status = lib.enum_value(rec["AssemblyStatus"], schemas.ASSEMBLY_STATUS_RANK, "AssemblyStatus")
     n50 = -int(rec["ContigN50"] or 0)
-    return (checkm_confirmed, is_refseq, status, n50, lib.accession_core(acc))
+    core = lib.accession_core(acc)
+    return (core in astray, checkm_confirmed, is_refseq, status, n50, core)

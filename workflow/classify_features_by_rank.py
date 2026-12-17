@@ -58,7 +58,7 @@ import paths
 #
 # FAMILY_BOUNDARY does not decide family membership. Step 1 owns it, and a query that leaves
 # the Lactobacillaceae lineage at any assigned rank leaves the workflow there. 16S identity alone
-# cannot decide family membership in this family, because derive_family_bounds.py measures the
+# cannot decide family membership in this family, because derive_family_bounds.py (article_v1.1.0/workflow/) measures the
 # within-family and sister-family distributions overlapping almost completely, which is why the
 # verdict is step 1's and not a threshold's. FAMILY_BOUNDARY is applied only below that verdict, to a
 # query with an empty compatible set, as the boundary between a candidate undescribed genus-level
@@ -82,7 +82,7 @@ SURVIVED_ARTEFACT_CASCADE = "candidate_clustered"
 # from, so a species-level claim can be filtered or footnoted.
 FALLBACK_RESCUED = "removed_unrepresented_species"
 
-# A row's rank call is measured against the deposited 460 full-length type
+# A row's rank call is measured against the deposited full-length type
 # strains. The fallback is a primer-flanked regional insert from a sequence that failed the
 # reference's own admission gates, which is weaker evidence for the same conclusion, so the two stay
 # distinguishable in the deposited table. Stage 3 searches an abstaining type strain with no fallback
@@ -111,30 +111,6 @@ OUTCOMES = ("species", "genus", "family",
             "undescribed_species", "undescribed_genus",
             "excluded_overshoot", "excluded_not_family", "removed_artefact")
 
-# The display name of each outcome. Held here, beside the rule that assigns them, so a table
-# and a figure cannot label one outcome two ways. The two undescribed classes share a label because
-# rank is not decidable from one amplicon region and the two do not partition.
-OUTCOME_LABEL = {
-    "species": "named to species",
-    "genus": "named to genus",
-    "family": "ambiguous: in-family, genus not resolvable",
-    "undescribed_species": "candidate undescribed",
-    "undescribed_genus": "candidate undescribed",
-    "removed_artefact": "removed as an artefact",
-    "excluded_not_family": "excluded: below the family boundary",
-    "excluded_overshoot": "excluded: rule-out overshoot",
-}
-
-
-def outcome_label(code):
-    """The display name for an outcome code, or the code where none is declared."""
-    return OUTCOME_LABEL.get(code, code)
-
-
-# The two candidate undescribed outcomes, read by the worked example's analysis scripts, so the
-# set has one definition.
-UNDESCRIBED = frozenset({"undescribed_species", "undescribed_genus"})
-
 
 def sha256(path):
     h = hashlib.sha256()
@@ -147,9 +123,7 @@ def sha256(path):
 def repo_root(start=__file__):
     """The repository root, found from this file by marker. Mirrors pipeline/repo_root.sh.
 
-    By marker, not by counting parents. This file is read from two locations at different depths,
-    the working tree and the deposited copy, so a fixed number of `..` is right in one and silently
-    wrong in the other.
+    It is the nearest parent folder that holds src/version.py.
     """
     d = os.path.dirname(os.path.abspath(start))
     while not os.path.isfile(os.path.join(d, "src", "version.py")):
@@ -161,14 +135,10 @@ def repo_root(start=__file__):
     return d
 
 
-# The reference's own canonical roster, resolved from this repository. Stage 2 returns the label
-# carried in the reference FASTA header, which is the name the record was deposited under, and three
-# of those names sit in a genus the taxon no longer belongs to. Reading the genus from such a label
-# splits a genus-pure set across two genus tokens, so the feature abstains at family rank on a
-# nomenclatural artefact rather than on its evidence. The reference project already resolves this
-# once, keyed on ACCESSION, and that resolution is imported here rather than re-implemented. A
-# hand-rolled copy diverges from it, and the label-keyed map it also publishes is lossy for exactly
-# the two names that matter, because a name is not a key.
+# The species of each reference record, keyed on its accession. Stage 2 returns the label carried in the
+# reference FASTA header, which can hold a genus the taxon no longer belongs to. Reading the genus from such a
+# label would split a genus-pure set across two genera, and the feature would abstain at family rank for a
+# reason of nomenclature.
 _REPO = repo_root()
 CANON_REF = os.path.join(_REPO, "outputs", "classifier", "db", "unassigner_species.fasta")
 CANON_TSV = os.path.join(_REPO, "outputs", "classifier", "canonical_species.tsv")
@@ -217,8 +187,8 @@ def load_in_family(stage1_path):
             verdicts[row["verdict"]] += 1
             if row["verdict"] == "in_family":
                 in_family.add(row["feature"])
-    if not in_family:
-        sys.exit(f"FAIL: {stage1_path} yielded zero in_family features")
+    if not verdicts:
+        sys.exit(f"FAIL: {stage1_path} holds no row")
     return in_family, verdicts
 
 
@@ -435,7 +405,7 @@ def classify(stage2_path, in_family, fate_of, identity_of, canon, fallback, chim
 
         # The raw record count is carried beside the canonical one so the collapse stays observable
         # and invertible in the deposited table.
-        rows.append((feat, outcome, genus, species, len(compatible), len(genera),
+        rows.append((feat, outcome, genus, species, len(compatible), len(genera), ";".join(compatible),
                      "" if identity is None else f"{identity:.1f}", len(raw), evidence,
                      artefact, present, flagged, border, screen, untested))
 
@@ -487,6 +457,9 @@ def main():
     for old in sorted(renamed):
         print(f"  {old} -> {renamed[old]}")
     in_family, verdicts = load_in_family(a.stage1)
+    if not in_family:
+        print("No sequence was placed in the Lactobacillaceae by step 1, so the result table has no row.")
+    share = lambda n: 100.0 * n / max(1, len(in_family))      # noqa: E731
     fate_of, identity_of, no_hit = load_artefact_fates(a.stage3)
 
     # The filter-g evidence comes from the same stage-3 run as the fates, or a feature would be
@@ -540,7 +513,7 @@ def main():
     with open(os.path.join(a.out, "feature_rank_calls.tsv"), "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["feature", "outcome", "genus", "species", "n_compatible_species",
-                    "n_compatible_genera", "identity_to_type_strains",
+                    "n_compatible_genera", "compatible_species", "identity_to_type_strains",
                     "n_compatible_records_raw", "evidence", "artefact_class",
                     "chimera_samples_present", "chimera_samples_called",
                     "chimera_samples_borderline", "fallback_screen",
@@ -551,7 +524,7 @@ def main():
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(["outcome", "n_features", "pct_of_in_family"])
         for o in OUTCOMES:
-            w.writerow([o, counts[o], f"{100.0 * counts[o] / len(in_family):.2f}"])
+            w.writerow([o, counts[o], f"{share(counts[o]):.2f}"])
 
     region_of = {}
     if a.feat_region:
@@ -567,7 +540,7 @@ def main():
         for row in reader:
             region_of[row[key]] = row["region"]
         overlap = len(region_of.keys() & in_family)
-        if overlap == 0:
+        if in_family and overlap == 0:
             sys.exit(f"FAIL: the region table and the in-family set share zero keys, so the two "
                      f"sides are in different key spaces. Region rows {len(region_of)}, in_family "
                      f"{len(in_family)}, sample region key {sorted(region_of)[:1]}, sample family "
@@ -633,16 +606,16 @@ def main():
                                      "cardinality rule as every other feature, and marked "
                                      f"evidence={EVIDENCE_FALLBACK}, or evidence={EVIDENCE_RRN_COPY} "
                                      "where it matched an insert cut from an rrn copy"])
-        for ev, n in sorted(collections.Counter(r[8] for r in rows).items()):
+        for ev, n in sorted(collections.Counter(r[9] for r in rows).items()):
             w.writerow([f"evidence_{ev}", n])
         if a.chimera_calls:
             w.writerow(["input_chimera_calls", os.path.abspath(a.chimera_calls)])
             w.writerow(["sha256_chimera_calls", sha256(a.chimera_calls)])
         else:
             w.writerow(["input_chimera_calls", "not_applied"])
-        for ac, n in sorted(collections.Counter(r[9] for r in rows if r[9]).items()):
+        for ac, n in sorted(collections.Counter(r[10] for r in rows if r[10]).items()):
             w.writerow([f"artefact_class_{ac}", n])
-        for fs, n in sorted(collections.Counter(r[13] for r in rows).items()):
+        for fs, n in sorted(collections.Counter(r[14] for r in rows).items()):
             w.writerow([f"fallback_screen_{fs}", n])
         role = ("a divergence backstop against a stage-1 false admission, not a rank determination; "
                 "stage 1 owns the family verdict")
@@ -653,7 +626,7 @@ def main():
 
     print(f"in_family {len(in_family)}\n")
     for o in OUTCOMES:
-        print(f"  {o:>22s}  {counts[o]:>8d}  {100.0 * counts[o] / len(in_family):>6.2f} %")
+        print(f"  {o:>22s}  {counts[o]:>8d}  {share(counts[o]):>6.2f} %")
     print(f"\n-> {a.out}")
 
 

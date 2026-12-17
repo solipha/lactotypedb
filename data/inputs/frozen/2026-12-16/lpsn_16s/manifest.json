@@ -1,0 +1,30 @@
+{
+  "acquisition_method": "api",
+  "excluded_not_gene_length": [
+    "AB289027",
+    "AB289043",
+    "AB289046",
+    "AB289060",
+    "AB289186",
+    "AB289288",
+    "CP014611",
+    "CP032626",
+    "CP186861",
+    "HQ022861",
+    "KF688206",
+    "KR185836"
+  ],
+  "files": [
+    {
+      "path": "lpsn_16s.fasta",
+      "sha256": "493e267c4eee574cbb4821b16f1e705762c5e360948a857afbbcd7f1bd9f8f55",
+      "size_bytes": 684983
+    }
+  ],
+  "requested": 458,
+  "retrieved_at_utc": "2026-12-17T01:30:42Z",
+  "snapshot_date": "2026-12-16",
+  "source": "ncbi_nucleotide",
+  "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&rettype=fasta",
+  "written": 446
+}

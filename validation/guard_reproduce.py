@@ -49,7 +49,7 @@ def _fasta_records(path: str) -> list[tuple[str, str]]:
             if line.startswith(">"):
                 if name is not None:
                     out.append((name, "".join(seq).upper()))
-                name, seq = line[1:].split("|")[0].strip(), []
+                name, seq = line[1:].split("|")[0].replace("_", " ").strip(), []
             else:
                 seq.append(line.strip())
     if name is not None:

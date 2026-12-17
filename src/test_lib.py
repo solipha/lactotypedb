@@ -236,10 +236,9 @@ def main() -> int:
 
     # ------------------------------------------------------------------ staged genomes
     #
-    # stage.py writes `<acc>.fna.gz`; every reader of a staged assembly must take both forms.
-    # fallback.py took only `.fna` and ended every live build with "absent" for a genome that
-    # was staged and present. These cases are the shape the pipeline really passes: a real
-    # gzipped assembly beside an identical plain one.
+    # stage.py writes `<acc>.fna.gz`, and every reader of a staged assembly must take both forms. A
+    # reader that takes `.fna` alone reports a staged genome as absent. These cases are the shape the
+    # pipeline passes, a gzipped assembly beside an identical plain one.
     section("staged_genome_path / gzipped assemblies")
     gdir = os.path.join(tmp, "genomes")
     os.makedirs(gdir, exist_ok=True)
@@ -274,26 +273,6 @@ def main() -> int:
     open(os.path.join(gdir, "GCF_000000003.1.fna.gz"), "wb").write(fasta_bytes)
     eq("a mislabelled .gz that holds plain text still parses (magic bytes, not the name)",
        len(lib.read_fasta(os.path.join(gdir, "GCF_000000003.1.fna.gz"))), 2)
-
-    # ------------------------------------------------------------------ merge
-    section("merge")
-    L = pd.DataFrame({"k": ["a", "b"], "lv": ["1", "2"]})
-    R = pd.DataFrame({"k": ["b", "c"], "rv": ["9", "8"]})
-    expect_fail("undeclared left unmatched", lib.MergeContractError, lib.merge, L, R, "k",
-        expect_left_unmatched=0, expect_right_unmatched=0, label="undeclared")
-    # The sharp case is the one where the count is right and the set is wrong.
-    expect_fail("count matches but SET differs", lib.MergeContractError, lib.merge, L, R, "k",
-        expect_left_unmatched={("x",)}, expect_right_unmatched={("c",)}, label="count-not-set")
-    dupL = pd.DataFrame({"k": ["a", "a"], "lv": ["1", "2"]})
-    dupR = pd.DataFrame({"k": ["a"], "rv": ["9"]})
-    expect_fail("validate='1:1' catches key multiplication", lib.MergeContractError, lib.merge, dupL, dupR, "k",
-        expect_left_unmatched=0, expect_right_unmatched=0, validate="1:1", label="1:1")
-    out = expect_pass("declared unmatched sets accepted", lib.merge, L, R, "k",
-                expect_left_unmatched={("a",)}, expect_right_unmatched={("c",)}, label="declared")
-    eq("inner join kept the matching key only", sorted(out["k"]), ["b"])
-    clean = expect_pass("0/0 declaration on a total join", lib.merge, L, L.rename(columns={"lv": "lv2"}), "k",
-                  expect_left_unmatched=0, expect_right_unmatched=0, validate="1:1", label="total")
-    eq("total join keeps every row", len(clean), 2)
 
     # ------------------------------------------------------------------ check registry
     section("check() refuses a vacuous check")
@@ -350,8 +329,8 @@ def main() -> int:
     import version as _ver
     _src = os.path.dirname(os.path.abspath(__file__))
     _repo = os.path.dirname(_src)
-    # Code files of src/, validation/ and workflow/ down to workflow/case_food/bin; the worked
-    # example's outputs folder holds no code.
+    # Code files of src/, validation/ and workflow/. The article's scripts (article_v1.1.0/) are kept as
+    # they were and stand outside the scan.
     _code = ("*.py", "*.sh", "*.R")
     _shipping = sorted(
         [p for e in _code for p in glob.glob(os.path.join(_src, e))]
@@ -368,6 +347,29 @@ def main() -> int:
     _multi = [p for p in _shipping if "import lib" in open(p, encoding="utf-8").read()]
     eq("the scan sees a token present in >1 file, so the guard is not vacuous", len(_multi) > 1, True)
     eq("the scan reads workflow/ code", any("/workflow/pipeline/" in p for p in _shipping), True)
+    section("each build has the right label and changelog baseline")
+    _rel = _ver.RELEASES
+    try:
+        _ver.RELEASES = {"v1": "2026-01-01", "v2": "2026-01-01", "v3": "2026-06-01"}
+        eq("the current release builds under its version", _ver.build_id("2026-06-01"), "v3")
+        eq("the snapshot of an earlier release builds under its date", _ver.build_id("2026-01-01"), "2026-01-01")
+        eq("a release diffs against the release before it, of an earlier snapshot",
+           _ver.baseline_release("2026-06-01"), ("v2", "2026-01-01"))
+        eq("an update diffs against the last release of an earlier snapshot",
+           _ver.baseline_release("2026-03-01"), ("v2", "2026-01-01"))
+        eq("a snapshot older than every release has no baseline", _ver.baseline_release("2025-12-01"), None)
+        _ver.RELEASES = {"v1": "2026-01-01", "v2": "2026-01-01"}
+        eq("a snapshot two releases share builds into the later one", _ver.build_id("2026-01-01"), "v2")
+        eq("a release diffs against the release before it, of the same snapshot",
+           _ver.baseline_release("2026-01-01"), ("v1", "2026-01-01"))
+        _ver.RELEASES = {"v1": "2026-01-01"}
+        eq("the first release has no baseline", _ver.baseline_release("2026-01-01"), None)
+    finally:
+        _ver.RELEASES = _rel
+    eq("the current version is the last release", list(_rel)[-1], _ver.VERSION)
+    eq("every earlier release is kept where version.py says",
+       [v for v, p in _ver.EARLIER_RELEASE_ROOT.items() if not os.path.isfile(os.path.join(_repo, p, "lactotypedb.fasta"))], [])
+
     # .gitignore cannot import version.py, so its re-inclusion of the release folder is a copy, checked here.
     _gi = open(os.path.join(_repo, ".gitignore"), encoding="utf-8").read().splitlines()
     eq(f"the .gitignore re-includes {_ver.OUTPUT_ROOT}/", f"!{_ver.OUTPUT_ROOT}/" in _gi, True)
@@ -381,6 +383,23 @@ def main() -> int:
                  if _bdef.search(open(p, encoding="utf-8").read())]
     eq(f"the family boundary {_ver.FAMILY_BOUNDARY!r} is assigned in exactly one shipping code file",
        _bholders, ["src/version.py"])
+
+    # The front page and the article folder tell a reader which data each release was built from.
+    section("the front page gives each release the access date of its snapshot")
+    import datetime as _dt
+    _page = open(os.path.join(_repo, "README.md"), encoding="utf-8").read()
+    _row = next((x for x in _page.splitlines() if x.startswith("| LPSN, NCBI and INSDC data accessed")), "")
+    _dates = [f"{d.day} {d:%B %Y}" for d in (_dt.date.fromisoformat(x) for x in reversed(_rel.values()))]
+    eq("README's access dates, current release first", re.findall(r"\d+ [A-Z][a-z]+ \d{4}", _row), _dates)
+    _col = next((x for x in _page.splitlines() if x.startswith("| Release |")), "")
+    eq("README's releases, current release first", re.findall(r"v\d+\.\d+\.\d+", _col), list(reversed(_rel)))
+
+    section("the copy policy's two values have exactly one definition")
+    for _n in ("MIN_16S_LEN", "LONGEST_COPY_FRACTION"):
+        _d = re.compile(rf"^\s*{_n}\s*=\s*[\d.]+", re.M)
+        eq(f"{_n} is assigned a number in exactly one file of src/",
+           [os.path.relpath(p, _repo) for p in _shipping if p.startswith(_src + os.sep)
+            and _d.search(open(p, encoding="utf-8").read())], ["src/version.py"])
 
     # ------------------------------------------------------ pinned tools agree everywhere
     # Every external tool whose output reaches a deposited artefact is pinned once in version.py
@@ -429,7 +448,7 @@ def main() -> int:
     # values and comparing them would be wrong.
     _SPEC_EXPECT = {
         "vsearch": (_ver.VSEARCH_VERSION, _YMLS),
-        "fastani": (_ver.FASTANI_VERSION, _YMLS),
+        "fastani": (_ver.FASTANI_VERSION, ("environment.yml",)),
     }
     for _tool, (_want, _specs) in _SPEC_EXPECT.items():
         for _yml in _specs:
@@ -438,11 +457,11 @@ def main() -> int:
     # Point-of-use checks must assert the same constants. These are the values that actually gate
     # a run; a spec agreeing with itself while the code checks something else proves nothing.
     eq("emit checks the pinned vsearch", emit.VSEARCH[3], _ver.VSEARCH_VERSION)
-    import ani_coherence as _ani  # noqa: E402
+    import ani as _ani  # noqa: E402
     import operons as _op  # noqa: E402
     eq("operons checks the pinned barrnap", _op.BARRNAP[3], _ver.BARRNAP_VERSION)
     eq("operons checks the pinned ribotyper", _op.RIBOTYPER[3], _ver.RIBOTYPER_VERSION)
-    eq("ani_coherence checks the pinned fastANI", _ani.FASTANI_VERSION, _ver.FASTANI_VERSION)
+    eq("ani checks the pinned fastANI", _ani.FASTANI_VERSION, _ver.FASTANI_VERSION)
 
     # Every pin carries a date and an upstream, so "has upstream moved since the pin was set?" is
     # answerable at all.
@@ -518,11 +537,11 @@ def main() -> int:
     eq("the lock parser does not match a substring package name", _lock_pin(_fake, "python"), None)
     eq("the lock parser reports a tool the lock does not carry", _lock_pin(_fake, "barrnap"), None)
 
-    # ------------------------------------------------- the README's copy of the pins agrees
-    # README.md states the pinned versions in prose, so a reader knows what to install. That is a
+    # ------------------------------------------------- BUILDING.md's copy of the pins agrees
+    # BUILDING.md states the pinned versions in prose, so a reader knows what to install. That is a
     # third copy of every constant, after version.py and the conda specs, and prose can drift from
-    # the pins as easily as a spec can. The README states that this cross-check exists, so it must.
-    section("the README's stated versions agree with version.py")
+    # the pins as easily as a spec can. BUILDING.md states that this cross-check exists, so it must.
+    section("the versions BUILDING.md states agree with version.py")
 
     def _prose_versions(text, name):
         """Every version string the prose attaches to `name`, as a set.
@@ -539,12 +558,12 @@ def main() -> int:
         """
         return set(re.findall(rf"{re.escape(name)}[\s-]+v?([0-9]+(?:\.[0-9]+)+)", text, re.I))
 
-    _readme = open(os.path.join(_repo, "README.md"), encoding="utf-8").read()
-    # pin key in TOOL_PINS -> the name the README's prose uses for that tool
+    _readme = open(os.path.join(_repo, "BUILDING.md"), encoding="utf-8").read()
+    # pin key in TOOL_PINS -> the name that prose uses for that tool
     _PROSE_NAME = {"vsearch": "vsearch", "barrnap": "barrnap",
                    "ribotyper": "Ribovore", "fastani": "fastANI"}
     for _tool, _prose in _PROSE_NAME.items():
-        eq(f"README states {_prose} at exactly the pinned {_tool} version",
+        eq(f"BUILDING.md states {_prose} at exactly the pinned {_tool} version",
            _prose_versions(_readme, _prose), {_ver.TOOL_PINS[_tool]["version"]})
 
     # not vacuous, because the parser sees a drifted prose version and reports a tool the prose

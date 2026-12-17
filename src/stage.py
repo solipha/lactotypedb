@@ -113,7 +113,8 @@ def _borrow_or_download(acc: str, paired: str, ftp_base: str, kind: str,
         with open(src, "rb") as fi, open(dst, "wb") as fo:
             shutil.copyfileobj(fi, fo, 1 << 20)
         if lib.sha256_file(dst) != h0:
-            os.unlink(dst); raise lib.LactoError(f"copy sha mismatch {src} -> {dst}")
+            os.unlink(dst)
+            raise lib.LactoError(f"copy sha mismatch {src} -> {dst}")
         return {"accession": acc, "kind": kind, "origin": "copied_from_paired",
                 "path": dst, "sha256": h0, "size_bytes": str(os.path.getsize(dst))}
     # 3. PGAP is a frozen input (materialized from the snapshot before this loop), never fetched
@@ -130,8 +131,6 @@ def _borrow_or_download(acc: str, paired: str, ftp_base: str, kind: str,
     try:
         blob = _get(url)
     except lib.LactoError as e:
-        if kind == "pgap":
-            return None  # not every assembly has PGAP rna; barrnap will cover it
         raise lib.LactoError(f"{acc}: genome download failed: {e}") from e
     # The download is written under a temporary name and moved into place only after NCBI's md5 and
     # a full decompression pass, so a file that failed either check never sits where a later run
@@ -202,7 +201,9 @@ def main() -> int:
             # downstream. A download that fails, or fails verification, stops the build instead.
             abstained.append(acc)
             continue
-        rows.append(g); n_dl += g["origin"] == "downloaded"; n_borrow += g["origin"] != "downloaded"
+        rows.append(g)
+        n_dl += g["origin"] == "downloaded"
+        n_borrow += g["origin"] != "downloaded"
         p = _borrow_or_download(acc, paired, ftp, "pgap", pgap, ".rna.fna.gz", "_rna_from_genomic.fna.gz")
         if p is None:
             no_pgap.append(acc)

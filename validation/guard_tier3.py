@@ -100,8 +100,18 @@ def main() -> int:
         raise AssertionError("a '=' multi-designation strain did not match on the LPSN-listed DSM 20054")
     print("  PASS  strain 'ATCC 14869 = DSM 20054' matches via the LPSN-listed DSM 20054 ('=' split)")
 
+    # Headers of NCBI that name the type strain beside another number, without '=' between them.
+    for field, number in (("DSM 11664 strain LA 5", "DSM 11664"), ("KCTC 3537 strain DSM 20189", "DSM 20189"),
+                          ("type strain: TMW 1.1236", "TMW 1.1236"), ("DSM 20054T", "DSM 20054")):
+        rec = {"Lactobacillus exemplaris": [{"acc": "NR_000005.1", "seq": "ACGT" * 400, "strain": field, "complete": True, "len": 1600}]}
+        if not emit._nr_for_code(str(CID), _Row(f"XX 1;{number}"), rec, idx):
+            raise AssertionError(f"strain field {field!r} did not match the type strain {number}")
+        if emit._nr_for_code(str(CID), _Row(f"XX 1;{number}1"), rec, idx):
+            raise AssertionError(f"strain field {field!r} matched {number}1, a longer number")
+    print("  PASS  'DSM 11664 strain LA 5' and 'type strain: TMW 1.1236' match their type strain, and no longer number")
+
     print("guard_tier3: verified strain selected; unverified/too-short/over-IUPAC refused; "
-          "no-'strain' + '=' headers parse.")
+          "the shapes of NCBI's strain fields parse.")
     return 0
 
 

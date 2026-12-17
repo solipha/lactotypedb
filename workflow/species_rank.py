@@ -3,7 +3,7 @@
 16S resolves at species rather than subspecies, so every place that counts a compatible set or matches a
 truth label folds an infraspecific epithet to the species binomial first. A
 nominotypical autonym 'Genus species subsp. species' folds to 'Genus species' by the same structural
-rule. Imported by classify.py, unified_score.py and score_matrix.py so a hand-rolled copy cannot
+rule. Imported by classify.py and the builders of the conspecific set so a hand-rolled copy cannot
 diverge from the pipeline's own transform.
 """
 import re

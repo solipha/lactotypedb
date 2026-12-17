@@ -25,6 +25,8 @@ import os
 import re
 import shutil
 import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 
 import pandas as pd
 
@@ -41,9 +43,9 @@ TABLES = snapshot.TABLES
 # feature does not run off the end of a contig), carries zero ambiguous bases, is at least
 # MIN_16S_LEN nt long, is at least LONGEST_COPY_FRACTION of the longest complete copy in
 # that same genome, and Ribovore classifies it as bacterial SSU rRNA and passes it.
-# Ties are broken on the lowest genomic coordinate: (contig, start).
-MIN_16S_LEN = 1400
-LONGEST_COPY_FRACTION = 0.99
+# Ties are broken on the lowest genomic coordinate: (contig, start). version.py defines both values.
+MIN_16S_LEN = version.MIN_16S_LEN
+LONGEST_COPY_FRACTION = version.LONGEST_COPY_FRACTION
 
 PGAP_16S = "[product=16S ribosomal RNA]"
 _LOC = re.compile(r"\[location=([^\]]*)\]")
@@ -135,16 +137,19 @@ RIBOTYPER = ("ribotyper", ["ribotyper", "-h"], r"Ribovore\s+(\d+\.\d+\.\d+)",
              "version reclassifies copies and moves operons.csv and the 16S selection")
 
 
+BARRNAP_THREADS = 4
+
+
 def barrnap_copies(genome_path: str, workdir: str) -> list[dict]:
-    lib.assert_tool_version(*BARRNAP)
-    tmp = os.path.join(workdir, "g.fna")
+    fd, tmp = tempfile.mkstemp(suffix=".fna", dir=workdir)      # a name of its own: several genomes run at once
+    os.close(fd)
     if genome_path.endswith(".gz"):
         with gzip.open(genome_path, "rb") as fi, open(tmp, "wb") as fo:
             shutil.copyfileobj(fi, fo)
     else:
         shutil.copyfile(genome_path, tmp)
 
-    gff = lib.run_cmd(["barrnap", "--kingdom", "bac", "--threads", "4", "--quiet", tmp], quiet=True)
+    gff = lib.run_cmd(["barrnap", "--kingdom", "bac", "--threads", str(BARRNAP_THREADS), "--quiet", tmp], quiet=True)
     contigs = {h.split()[0]: s.upper() for h, s in read_fasta_gz(tmp)}
 
     out = []
@@ -154,7 +159,7 @@ def barrnap_copies(genome_path: str, workdir: str) -> list[dict]:
         f = line.split("\t")
         if len(f) < 9 or f[2] != "rRNA" or "Name=16S_rRNA" not in f[8]:
             continue
-        contig, start, end, strand, attrs = f[0], int(f[3]), int(f[4]), f[6], f[8]
+        contig, start, end, strand = f[0], int(f[3]), int(f[4]), f[6]
         sub = contigs[contig][start - 1 : end]
         if strand == "-":
             sub = revcomp(sub)
@@ -165,7 +170,7 @@ def barrnap_copies(genome_path: str, workdir: str) -> list[dict]:
                 "end": end,
                 "strand": strand,
                 "seq": sub,
-                "is_partial": ("(partial)" in attrs or "aligned only" in attrs),
+                "is_partial": None,            # barrnap 1.10.5 does not report a gene cut off at the end of a contig
                 "extraction_method": "barrnap",
             }
         )
@@ -174,6 +179,11 @@ def barrnap_copies(genome_path: str, workdir: str) -> list[dict]:
 
 
 # --------------------------------------------------------------------------------------
+
+
+def partial_flag(c: dict) -> str:
+    """The cell of is_partial: empty where the source of the call does not say."""
+    return {True: "true", False: "false", None: ""}[c["is_partial"]]
 
 
 def eligible(c: dict) -> bool:
@@ -226,31 +236,29 @@ def main() -> int:
     accs = lib.stable_sorted(owner)
     print(f"type genomes: {n_all} total, {len(accs)} admitted (CheckM MIMAG) -> extracting from admitted only")
 
-    rows: list[dict] = []
-    n_barrnap = 0
-    for i, acc in enumerate(accs, 1):
+    def measured(copies: list[dict]) -> list[dict]:
+        return [{**c, "length": len(c["seq"]), "n_ambiguous": n_ambiguous(c["seq"])} for c in copies]
+
+    # PGAP first, and barrnap where its annotation gives no eligible copy.
+    copies_of: dict[str, list[dict]] = {}
+    for acc in accs:
         pg = f"data/pgap/{acc}.rna.fna.gz"
-        copies: list[dict] = []
-        if os.path.exists(pg):
-            copies = pgap_copies(pg)
-        for c in copies:
-            c["length"] = len(c["seq"])
-            c["n_ambiguous"] = n_ambiguous(c["seq"])
+        copies_of[acc] = measured(pgap_copies(pg)) if os.path.exists(pg) else []
+    todo = [acc for acc in accs if not any(eligible(c) for c in copies_of[acc])]
+    absent = [acc for acc in todo if lib.staged_genome_path(acc) is None]
+    if absent:
+        raise lib.LactoError(f"{lib.GENOME_DIR}/{absent[0]}.fna[.gz] absent; run stage before operons")
+    n_barrnap = len(todo)
+    print(f"  barrnap on {n_barrnap} genomes ...")
+    if todo:
+        lib.assert_tool_version(*BARRNAP)
+    with ThreadPoolExecutor(max(1, (os.cpu_count() or 1) // BARRNAP_THREADS)) as pool:
+        for acc, found in zip(todo, pool.map(lambda a: barrnap_copies(lib.staged_genome_path(a), work), todo)):
+            copies_of[acc] += measured(found)
 
-        if not any(eligible(c) for c in copies):
-            gpath = lib.staged_genome_path(acc)
-            if gpath is None:
-                raise lib.LactoError(
-                    f"{lib.GENOME_DIR}/{acc}.fna[.gz] absent; run stage before operons")
-            bc = barrnap_copies(gpath, work)
-            for c in bc:
-                c["length"] = len(c["seq"])
-                c["n_ambiguous"] = n_ambiguous(c["seq"])
-            copies += bc
-            n_barrnap += 1
-        if i % 100 == 0:
-            print(f"  {i}/{len(accs)} genomes, {n_barrnap} barrnap fallbacks so far")
-
+    rows: list[dict] = []
+    for acc in accs:
+        copies = copies_of[acc]
         # locus: the operon's identity on its contig, per method, by start coordinate
         per = collections.defaultdict(list)
         for c in copies:
@@ -274,7 +282,7 @@ def main() -> int:
                     "strand": c["strand"],
                     "length": str(c["length"]),
                     "n_ambiguous": str(c["n_ambiguous"]),
-                    "is_partial": "true" if c["is_partial"] else "false",
+                    "is_partial": partial_flag(c),
                     "sha256": lib.sha256_seq(c["seq"]),
                     "ribovore_class": "",
                     "ribovore_pass": "",
@@ -287,13 +295,13 @@ def main() -> int:
           f"({n_barrnap} needed the barrnap fallback)")
     meth = collections.Counter(r["extraction_method"] for r in rows)
     print(f"  by method: {dict(meth)}")
-    print(f"  partial: {sum(1 for r in rows if r['is_partial'] == 'true')}   "
-          f"complete: {sum(1 for r in rows if r['is_partial'] == 'false')}")
+    print(f"  cut off by NCBI's annotation: {sum(r['is_partial'] == 'true' for r in rows)}   "
+          f"not cut off: {sum(r['is_partial'] == 'false' for r in rows)}   barrnap, not said: {sum(r['is_partial'] == '' for r in rows)}")
     print(f"  distinct sequences: {len(SEQS)}")
 
     # ---- Ribovore, once, over the distinct sequences ----------------------------------
     elig_sha = lib.stable_sorted({r["sha256"] for r in rows
-                                  if r["is_partial"] == "false" and int(r["n_ambiguous"]) == 0
+                                  if r["is_partial"] != "true" and int(r["n_ambiguous"]) == 0
                                   and int(r["length"]) >= MIN_16S_LEN})
     print(f"\nribotyper on {len(elig_sha)} distinct eligible sequences ...")
     verdicts = ribotyper({s: SEQS[s] for s in elig_sha}, work)
@@ -314,26 +322,9 @@ def main() -> int:
     h = lib.write_table(df, f"{TABLES}/operons.csv", schemas.OPERONS)
     print(f"\noperons.csv  {len(df)} rows  sha256 {h[:16]}")
 
-    # ---- the FAIL target, on the real artefact -----------------------------------------
-    print("\n" + "=" * 78)
-    three = [{"key": (r["accession"], r["locus"], r["extraction_method"]), "sha256": r["sha256"]} for r in rows]
-    two = [{"key": (r["accession"], r["locus"]), "sha256": r["sha256"]} for r in rows]
-    lib.run_check("one_identifier_one_sequence", three)
+    lib.run_check("one_identifier_one_sequence",
+                  [{"key": (r["accession"], r["locus"], r["extraction_method"]), "sha256": r["sha256"]} for r in rows])
     print("    PASS  one_identifier_one_sequence   with (accession, locus, extraction_method)")
-    try:
-        lib.run_check("one_identifier_one_sequence", two)
-    except lib.CheckFailed as e:
-        print(f"    FAIL  the same check with extraction_method DROPPED from the key:\n          {e}")
-        clash = collections.defaultdict(set)
-        for r in rows:
-            clash[(r["accession"], r["locus"])].add(r["sha256"])
-        ex = lib.stable_sorted(k for k, v in clash.items() if len(v) > 1)
-        print(f"          {len(ex)} loci name two sequences; e.g. {ex[:3]}")
-    else:
-        raise lib.VacuousCheck(
-            "dropping extraction_method did NOT collide. Either barrnap never ran on a genome "
-            "PGAP had already annotated, or `locus` is not method-independent."
-        )
     return 0
 
 

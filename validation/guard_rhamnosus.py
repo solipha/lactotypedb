@@ -6,7 +6,7 @@
 Lactobacillus rhamnosus and Lacticaseibacillus rhamnosus are two names of one species, and LPSN
 has given each of them as the correct name: the 2026-07-11 snapshot keeps Lactobacillus rhamnosus
 (recommended for medical use) with Lacticaseibacillus rhamnosus as a suspended synonym pointing to
-it, and the 2026-10-29 snapshot gives Lacticaseibacillus rhamnosus. A resolver that keyed on the
+it, and the 2026-12-16 snapshot gives Lacticaseibacillus rhamnosus. A resolver that keyed on the
 form of a name, or that dropped the synonym link, would send a search for one of the two names to
 nothing, or to the wrong code.
 

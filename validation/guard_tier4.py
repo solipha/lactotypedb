@@ -18,7 +18,6 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
 import emit  # noqa: E402
-import sources  # noqa: E402
 
 
 class _Row:

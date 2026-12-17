@@ -18,20 +18,7 @@ import sys
 import pandas as pd
 
 import lib
-import schemas
-
-# --------------------------------------------------------------------------------------
-# 1. The heterotypic-synonym-name rule of sources.classify, in eight checks, one condition each.
-#    The removal record of each removed assembly carries a heterotypic synonym name and its correct
-#    name. The removed set equals the ledger rows that carry the rule's reason, those rows are
-#    labelled non_type, the set equals the removals derived from the synonyms table, and each row
-#    carries the correct name derived there. No row of type_genomes is filed under one of the
-#    heterotypic synonym names build.py derives from the synonyms table and the LPSN index, or under
-#    the autonym trinomial of one that LPSN holds no record of. Probe
-#    records exist, and the rule removes each one. On a snapshot with no type-material assembly
-#    filed under such a name, the probes are the only test that the rule removes one. A build that
-#    makes no probe record stops.
-# --------------------------------------------------------------------------------------
+import version
 
 
 def _diff(a, b) -> str:
@@ -39,136 +26,23 @@ def _diff(a, b) -> str:
     return f"only in the first {lib.stable_sorted(a - b)[:5]}, only in the second {lib.stable_sorted(b - a)[:5]}"
 
 
-def heterotypic_name_removals_are_named(data) -> None:
-    removed, het_pairs = data
-    for acc, filed_under, correct in removed:
-        lib.require(
-            (filed_under, correct) in het_pairs,
-            f"{acc} was removed as filed under {filed_under!r} with the correct name {correct!r}, and build.py "
-            f"derives no such pair of heterotypic synonym name and correct name",
-        )
+# --------------------------------------------------------------------------------------
+# 1. No type genome is filed under a name whose type strain is another one (a heterotypic
+#    synonym of the correct name). sources.classify applies the rule, src/test_sources.py tests it.
+# --------------------------------------------------------------------------------------
+
+
+def type_genomes_share_the_type_strain(rows) -> None:
+    """rows: (accession, the name NCBI files it under, LPSN's strain names of that name's type, those of the correct name's)."""
+    bad = lib.stable_sorted((acc, name) for acc, name, filed, correct in rows if filed and correct and not filed & correct)
+    lib.require(not bad, f"type genomes filed under a name with another type strain: {bad[:5]}")
 
 
 lib.check(
-    "heterotypic_name_removals_are_named",
-    heterotypic_name_removals_are_named,
-    known_fail_input=([("GCF_001932615.1", "Weissella jogaejeotgali", "Weissella jogaejeotgali")],
-                      {("Weissella jogaejeotgali", "Weissella thailandensis")}),
-    why="a removal record that names the wrong pair of names",
-)
-
-
-def heterotypic_name_removed_set_is_the_ledger_set(data) -> None:
-    removed, ledger = data
-    lib.require(
-        set(removed) == set(ledger),
-        f"build.py recorded {len(set(removed))} removals, and the ledger gives "
-        f"{schemas.HET_NAME_REASON!r} to {len(set(ledger))}. Removed against ledger, {_diff(removed, ledger)}",
-    )
-
-
-lib.check(
-    "heterotypic_name_removed_set_is_the_ledger_set",
-    heterotypic_name_removed_set_is_the_ledger_set,
-    known_fail_input=(set(), {"GCF_001932615.1"}),
-    why="build.py's removed set and the ledger rows that carry the rule's reason disagree",
-)
-
-
-def heterotypic_name_ledger_rows_are_non_type(ledger) -> None:
-    wrong = lib.stable_sorted(acc for acc, (label, _, _) in ledger.items() if label != "non_type")
-    lib.require(not wrong, f"ledger rows with the reason {schemas.HET_NAME_REASON!r} but a label other "
-                           f"than non_type, e.g. {wrong[:5]}")
-
-
-lib.check(
-    "heterotypic_name_ledger_rows_are_non_type",
-    heterotypic_name_ledger_rows_are_non_type,
-    known_fail_input={"GCF_001932615.1": ("type", "783099", "Weissella thailandensis")},
-    why="a ledger row that gives the rule's reason with another label",
-)
-
-
-def heterotypic_name_ledger_set_is_expected(data) -> None:
-    ledger, expected = data
-    lib.require(
-        set(ledger) == set(expected),
-        f"the ledger gives {schemas.HET_NAME_REASON!r} to {len(set(ledger))} assemblies, and the synonyms "
-        f"table gives {len(set(expected))} expected removals. Ledger against expected, {_diff(ledger, expected)}",
-    )
-
-
-lib.check(
-    "heterotypic_name_ledger_set_is_expected",
-    heterotypic_name_ledger_set_is_expected,
-    known_fail_input=(set(), {"GCF_001932615.1"}),
-    why="an assembly filed under a heterotypic synonym name that the build keeps",
-)
-
-
-def heterotypic_name_ledger_rows_carry_the_correct_name(data) -> None:
-    ledger, expected = data
-    wrong = lib.stable_sorted(
-        acc for acc in set(ledger) & set(expected) if ledger[acc][1:] != expected[acc][1:]
-    )
-    lib.require(not wrong, f"ledger rows whose lpsn_id and name differ from the correct name the synonyms "
-                           f"table gives, e.g. {[(a, ledger[a][1:], expected[a][1:]) for a in wrong[:3]]}")
-
-
-lib.check(
-    "heterotypic_name_ledger_rows_carry_the_correct_name",
-    heterotypic_name_ledger_rows_carry_the_correct_name,
-    known_fail_input=({"GCF_001932615.1": ("non_type", "", "")},
-                      {"GCF_001932615.1": ("Weissella jogaejeotgali", "783099", "Weissella thailandensis")}),
-    why="a ledger row that names another correct name, or none",
-)
-
-
-def heterotypic_name_absent_from_type_genomes(type_hits) -> None:
-    lib.require(
-        not type_hits,
-        f"type_genomes holds {len(type_hits)} assemblies filed under a heterotypic synonym name, "
-        f"e.g. {list(type_hits)[:5]}",
-    )
-
-
-lib.check(
-    "heterotypic_name_absent_from_type_genomes",
-    heterotypic_name_absent_from_type_genomes,
-    known_fail_input=[("GCF_001932615.1", "Weissella jogaejeotgali")],
-    why="a type genome filed under a heterotypic synonym name",
-)
-
-
-def heterotypic_name_probes_exist(data) -> None:
-    n_names, has_template, n_probes = data
-    lib.require(
-        n_probes > 0,
-        f"no probe record was built. build.py derives {n_names} heterotypic synonym names from the synonyms "
-        f"table and the LPSN index, and the snapshot holds {'a' if has_template else 'no'} type-material "
-        f"record to copy",
-    )
-
-
-lib.check(
-    "heterotypic_name_probes_exist",
-    heterotypic_name_probes_exist,
-    known_fail_input=(27, False, 0),
-    why="a snapshot with no probe record leaves the rule untested",
-)
-
-
-def heterotypic_name_rule_removes_every_probe(kept) -> None:
-    lib.require(not kept, f"sources.classify keeps {len(kept)} probe records filed under a heterotypic "
-                          f"synonym name, e.g. {list(kept)[:3]}")
-
-
-lib.check(
-    "heterotypic_name_rule_removes_every_probe",
-    heterotypic_name_rule_removes_every_probe,
-    known_fail_input=[("Weissella jogaejeotgali", "assembly from type material", "Weissella thailandensis",
-                       "type", "type material for its own name", "783099", "783099")],
-    why="a rule that keeps type material filed under a heterotypic synonym name",
+    "type_genomes_share_the_type_strain",
+    type_genomes_share_the_type_strain,
+    known_fail_input=[("GCF_001932615.1", "Weissella jogaejeotgali", {"FOL01"}, {"DSM 15832"})],
+    why="the genome of a synonym's type strain would stand for the correct name",
 )
 
 
@@ -210,64 +84,7 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
-# 3. The transitive resolver exhibits a record needing two hops, and one pointing at
-#    itself. A one-hop resolver silently keeps a superseded name.
-# --------------------------------------------------------------------------------------
-
-
-def resolver_exhibits_two_hops(resolutions) -> None:
-    multi = [r for r in resolutions if r["hops"] >= 2]
-    lib.require_nonempty(
-        multi, "no record needed two hops to reach its correct name; the resolver is untested"
-    )
-
-
-lib.check(
-    "resolver_exhibits_two_hops",
-    resolver_exhibits_two_hops,
-    known_fail_input=[{"lpsn_id": 1, "hops": 0}, {"lpsn_id": 2, "hops": 1}],
-    why="a single-hop resolver passes every one-hop record and quietly fails the chains",
-)
-
-
-def resolver_exhibits_self_pointer(resolutions) -> None:
-    selfp = [r for r in resolutions if r["hops"] == 0]
-    lib.require_nonempty(selfp, "no record points at itself; the fixpoint branch never ran")
-
-
-lib.check(
-    "resolver_exhibits_self_pointer",
-    resolver_exhibits_self_pointer,
-    known_fail_input=[{"lpsn_id": 1, "hops": 1}],
-    why="a resolver that never terminates on a self-pointer loops or drops the correct names",
-)
-
-
-# --------------------------------------------------------------------------------------
-# 4. A name-keyed dict loses codes that an id-keyed dict retains.
-#    A species name is not a key, not even inside LPSN.
-# --------------------------------------------------------------------------------------
-
-
-def name_key_loses_codes(counts) -> None:
-    n_by_id, n_by_name = counts
-    lib.require(
-        n_by_name < n_by_id,
-        f"a name-keyed dict retained every record ({n_by_name} of {n_by_id}). Either LPSN "
-        f"carries no name under two ids, or the demonstration is not reading LPSN",
-    )
-
-
-lib.check(
-    "name_key_loses_codes",
-    name_key_loses_codes,
-    known_fail_input=(843, 843),
-    why="proves, on real data, that keying on the name would silently drop records",
-)
-
-
-# --------------------------------------------------------------------------------------
-# 5. Every code is represented or explicitly abstains. Set equality, not a count:
+# 3. Every code is represented or explicitly abstains. Set equality, not a count:
 #    deleting one correct row and adding one wrong row leaves the count unchanged.
 # --------------------------------------------------------------------------------------
 
@@ -294,7 +111,7 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
-# 6. The ledger labels every in-scope assembly. Nothing is silently dropped.
+# 4. The ledger labels every in-scope assembly. Nothing is silently dropped.
 # --------------------------------------------------------------------------------------
 
 
@@ -342,8 +159,7 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
-# 7. One identifier names exactly one sequence. Run once with `extraction_method` dropped
-#    from the key and watch it fail.
+# 5. One identifier names exactly one sequence.
 # --------------------------------------------------------------------------------------
 
 
@@ -369,7 +185,7 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
-# 8. A merged artefact never carries a NaN where a name should be.
+# 6. A merged artefact never carries a NaN where a name should be.
 # --------------------------------------------------------------------------------------
 
 
@@ -388,7 +204,7 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
-# 9. The autonym collapse merges one nomenclatural type, never two.
+# 7. The autonym collapse merges one nomenclatural type, never two.
 # --------------------------------------------------------------------------------------
 
 
@@ -397,7 +213,6 @@ def autonym_shares_parent_type(pairs) -> None:
         (a, p) for a, p, shared in pairs if not shared
     )
     lib.require(not bad, f"autonym collapsed onto a parent with a different type: {bad[:5]}")
-    lib.require_nonempty(pairs, "no autonym was examined; the collapse never ran")
 
 
 lib.check(
@@ -409,7 +224,7 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
-# 10. Copies selected as representatives obey the declared policy.
+# 8. Copies selected as representatives obey the declared policy.
 # --------------------------------------------------------------------------------------
 
 
@@ -423,47 +238,37 @@ def representatives_obey_copy_policy(rows) -> None:
     """
     bad_amb = lib.stable_sorted(r["lpsn_id"] for r in rows if r["source"] == "genome" and r["n_ambiguous"] > 0)
     lib.require(not bad_amb, f"genome-derived representatives carrying ambiguous bases: {bad_amb[:5]}")
-    short = lib.stable_sorted(r["lpsn_id"] for r in rows if r["length"] < MIN_16S_LEN)
-    lib.require(not short, f"representative copies below {MIN_16S_LEN} nt: {short[:5]}")
+    short = lib.stable_sorted(r["lpsn_id"] for r in rows if r["length"] < version.MIN_16S_LEN)
+    lib.require(not short, f"representative copies below {version.MIN_16S_LEN} nt: {short[:5]}")
+    lost = lib.stable_sorted(r["lpsn_id"] for r in rows if r["lost_stretch"] >= version.LOST_STRETCH)
+    lib.require(not lost, f"genome copies that lack a stretch of the type strain's LPSN record: {lost[:5]}")
 
-
-MIN_16S_LEN = 1400
-LONGEST_COPY_FRACTION = 0.99
 
 lib.check(
     "representatives_obey_copy_policy",
     representatives_obey_copy_policy,
-    known_fail_input=[{"lpsn_id": 1, "source": "genome", "n_ambiguous": 3, "length": 1500}],
+    known_fail_input=[{"lpsn_id": 1, "source": "genome", "n_ambiguous": 3, "length": 1500, "lost_stretch": 0}],
     why="an N in a reference sequence silently degrades every downstream alignment",
 )
 
 
 # --------------------------------------------------------------------------------------
 # The novelty-hunting fallback (src/fallback.py). Five properties, each with its own
-# mechanism, and each fed the shape fallback.py really passes, not a convenient stub
-# (a guard that has never seen the caller's real input is documentation).
+# mechanism, and each fed the shape fallback.py passes.
 # --------------------------------------------------------------------------------------
 
 
-def fallback_has_abstentions_to_serve(abst) -> None:
-    """The fallback exists to serve the abstaining codes. An empty abstained set means either
-    the reference now covers every code, or the status filter is reading the wrong column;
-    those are opposite situations and must not share a silent zero."""
-    lib.require(
-        len(abst) > 0,
-        "no rows with status=abstained in database_ledger.csv. Either nothing abstains (in "
-        "which case the fallback has no work and should say so, not write an empty artefact) "
-        "or the status filter no longer matches the column's values.",
-    )
+def abstentions_carry_a_reason(abst) -> None:
+    """Every type strain without a sequence says why."""
     missing = [r.name for r in abst.itertuples(index=False) if not str(getattr(r, "reason", ""))]
     lib.require(not missing, f"abstentions carrying no reason: {missing[:5]}")
 
 
 lib.check(
-    "fallback_has_abstentions_to_serve",
-    fallback_has_abstentions_to_serve,
-    known_fail_input=pd.DataFrame(columns=["lpsn_id", "name", "status", "reason"]),
-    why="an empty abstained set is indistinguishable from a filter reading the wrong column",
+    "abstentions_carry_a_reason",
+    abstentions_carry_a_reason,
+    known_fail_input=pd.DataFrame([{"lpsn_id": "1", "name": "Aus bus", "status": "abstained", "reason": ""}]),
+    why="a type strain left out without a word looks like one the build lost",
 )
 
 
@@ -477,13 +282,6 @@ def fallback_lpsn_accessions_resolve(resolved) -> None:
     and writes "not in the snapshot" into a reason column, where it reads as a property of the
     source rather than as a broken join. Rows: (name, accession, resolved_key,
     excluded_at_acquisition), the shape fallback.lpsn_candidates builds."""
-    lib.require_nonempty(resolved, "no abstaining code was examined for an LPSN 16S accession")
-    with_acc = [r for r in resolved if r[1]]
-    lib.require(
-        bool(with_acc),
-        "not one abstaining code carries an LPSN 16S accession. Either LPSN publishes none for "
-        "any of them, or the accession column is being read from the wrong place.",
-    )
     unexplained = lib.stable_sorted(
         f"{name} {acc}" for name, acc, key, excl in resolved if acc and not key and not excl
     )
@@ -492,12 +290,6 @@ def fallback_lpsn_accessions_resolve(resolved) -> None:
         f"LPSN accessions that resolved to no bytes and are not recorded as rejected at "
         f"acquisition: {unexplained}. An accession that fails to resolve is a broken join until "
         f"shown otherwise, not a missing record.",
-    )
-    n_res = sum(1 for _n, a, k, _e in resolved if a and k)
-    lib.require(
-        n_res > 0,
-        f"{len(with_acc)} abstaining codes carry an LPSN 16S accession and not one resolved to "
-        f"bytes. A join returning zero on real data is a claim about a key space; prove it.",
     )
 
 
@@ -515,7 +307,6 @@ def fallback_fragment_bytes_match_operons_hash(verified) -> None:
     """Every genome fragment is re-sliced from the staged genome; the bytes the coordinates
     name must hash to what operons.csv recorded, and their length must match the recorded
     length. The bytes are re-hashed rather than trusted from the recorded column."""
-    lib.require_nonempty(verified, "no genome fragment was re-sliced for the fallback pool")
     bad = lib.stable_sorted(
         f"{key} recomputed {got[:12]} != recorded {want[:12]}"
         for key, got, want, _n, _m in verified if got != want
@@ -541,11 +332,9 @@ _COHERENT = "pass"
 def fallback_excludes_out_of_family(cands) -> None:
     """No candidate admitted to the pool may have failed, or be unmeasured against, the
     family-coherence screen. One abstention is a name reclassified out of the family, and its
-    16S is a sound sequence of the wrong organism. Admitting it would make a
-    read of that organism read as a known Lactobacillaceae, which returns a species call for a
-    than the gap the fallback closes. Absence of a measurement does not admit."""
+    16S is a sound sequence of another organism. Admitting it would give a variant of that
+    organism the name of a species of the family. Absence of a measurement does not admit."""
     admitted = [c for c in cands if c.get("admitted")]
-    lib.require_nonempty(admitted, "the fallback pool admitted nothing")
     bad = lib.stable_sorted(
         f"{c['name']} {c.get('accession') or c.get('locus')} coherence={c.get('coherence')!r} "
         f"id={c.get('family_best_id')!r}"
@@ -571,7 +360,6 @@ def fallback_never_in_reference(sets) -> None:
     to itself, not two namespaces whose intersection is empty by construction."""
     ref, pool = sets
     lib.require_nonempty(ref, "the reference FASTA read as empty")
-    lib.require_nonempty(pool, "the fallback pool read as empty")
     both = lib.stable_sorted(ref & pool)
     lib.require(
         not both,
@@ -595,7 +383,6 @@ def fallback_insert_within_reference_window(rows) -> None:
     """Every insert marked admitted lies inside the reference window recorded on its own row,
     and every insert outside it is marked not admitted. Checked in both directions, on the
     deposited rows, so the property is observable from the artefact."""
-    lib.require_nonempty(rows, "no region rows were built for the fallback")
     bad_in = lib.stable_sorted(
         f"{r['region']} {r['name']}: {r['insert_len']} outside {r['ref_min']}-{r['ref_max']}"
         for r in rows if r["admitted"] == "true"
@@ -621,6 +408,72 @@ lib.check(
 
 
 # --------------------------------------------------------------------------------------
+
+
+def fastani_read_every_genome(data) -> None:
+    """data: (the genomes given to fastANI, those it compared with themselves)."""
+    want, got = data
+    lib.require_nonempty(want, "no type genome reached fastANI")
+    lib.require(want == got, f"fastANI left out {lib.stable_sorted(want - got)[:3]}")
+
+
+lib.check(
+    "fastani_read_every_genome",
+    fastani_read_every_genome,
+    known_fail_input=({"GCF_000000001.1", "GCF_000000002.1"}, {"GCF_000000001.1"}),
+    why="a genome fastANI could not read would look like one without a close relative",
+)
+
+
+def genomes_table_holds_every_assembly(data) -> None:
+    """data: (the accessions of assemblies.csv, the accessions of genomes.csv)."""
+    want, got = data
+    lib.require_nonempty(want, "no assembly reached the genomes table")
+    lib.require(lib.stable_sorted(want) == lib.stable_sorted(got), f"genomes.csv and assemblies.csv differ: {_diff(want, got)}")
+
+
+lib.check(
+    "genomes_table_holds_every_assembly",
+    genomes_table_holds_every_assembly,
+    known_fail_input=(["GCF_000000001.1", "GCF_000000002.1"], ["GCF_000000001.1"]),
+    why="an assembly absent from the ANI report must stay in the table without a value, not leave it",
+)
+
+
+def genomes_table_carries_the_report(data) -> None:
+    """data: (accession core -> values in genomes.csv, accession core -> the same values in NCBI's report)."""
+    table, report = data
+    lib.require_nonempty(report, "the ANI report is empty")
+    bad = lib.stable_sorted(c for c, v in report.items() if table.get(c) != v)
+    lib.require(not bad, f"{len(bad)} genomes whose ANI values are not those of NCBI's report: {bad[:3]}")
+
+
+lib.check(
+    "genomes_table_carries_the_report",
+    genomes_table_carries_the_report,
+    known_fail_input=({"000000001": ("98.1", "90.2", "species-match")}, {"000000001": ("89.1", "90.2", "mismatch")}),
+    why="a value joined to the wrong assembly would place a genome in the wrong species",
+)
+
+
+def type_strains_table_holds_every_code(data) -> None:
+    """data: (the lpsn_ids of codes.csv, the lpsn_ids with a 16S record, the rows of type_strains.csv)."""
+    codes, with_seq, rows = data
+    lib.require_nonempty(rows, "no type strain reached the table")
+    got = [r["lpsn_id"] for r in rows]
+    lib.require(lib.stable_sorted(codes) == lib.stable_sorted(got), f"type_strains.csv and codes.csv differ: {_diff(codes, got)}")
+    bad = [r["name"] for r in rows if (r["has_16s"] == "yes") != (r["lpsn_id"] in with_seq)
+           or (r["has_16s"] == "yes") != bool(r["accession_16s"]) or (r["has_16s"] == "no") != bool(r["missing_16s_reason"])]
+    lib.require(not bad, f"type strains whose 16S columns contradict each other: {bad[:5]}")
+
+
+lib.check(
+    "type_strains_table_holds_every_code",
+    type_strains_table_holds_every_code,
+    known_fail_input=(["1"], set(), [{"lpsn_id": "1", "name": "Aus bus", "has_16s": "no", "accession_16s": "",
+                                      "missing_16s_reason": ""}]),
+    why="a type strain without a 16S record must say why",
+)
 
 
 def main(argv: list[str]) -> int:

@@ -15,17 +15,31 @@ import sys
 import lib
 import snapshot
 
+# The tables the build writes. A rebuild goes into the folder of the one before, so a table that an earlier
+# version of the code wrote can still lie there.
+TABLES = ("ani_between_type_strains", "ani_type_genome_pairs", "assemblies", "codes", "database_ledger", "fallback_pool",
+          "fallback_regions", "genome_ledger", "operons", "qc_contaminated_genomes", "representative_genome",
+          "representatives", "staging", "synonyms", "type_genome_ranking", "type_genomes")
+
+
+def tables(folder: str) -> list[str]:
+    """The file names of TABLES, where the folder holds these and no other CSV file."""
+    want, got = {f"{t}.csv" for t in TABLES}, {f for f in os.listdir(folder) if f.endswith(".csv")}
+    lib.require(not want - got, f"{folder} lacks {lib.stable_sorted(want - got)}: a step of the build did not run")
+    lib.require(not got - want, f"{folder} holds {lib.stable_sorted(got - want)}, which this build does not write. "
+                                f"Move them away and run `bash src/run.sh finalize`")
+    return lib.stable_sorted(want)
+
 
 def main() -> int:
     cur = snapshot.load_current()
-    outputs: dict[str, str] = {}
-    for fn in lib.stable_sorted(os.listdir(snapshot.TABLES)):
-        if fn.endswith(".csv"):
-            outputs[f"tables/{fn}"] = lib.sha256_file(f"{snapshot.TABLES}/{fn}")
-    for extra in ("lactotypedb.fasta", snapshot.CHANGELOG_NAME, "deliverables_summary.csv"):
+    outputs = {f"tables/{fn}": lib.sha256_file(f"{snapshot.TABLES}/{fn}") for fn in tables(snapshot.TABLES)}
+    for extra in ("lactotypedb.fasta", "type_strains.csv", "genomes.csv", "species_by_region.csv", "README.md",
+                  snapshot.CHANGELOG_NAME):
         p = f"{snapshot.OUT}/{extra}"
-        if os.path.exists(p):
-            outputs[extra] = lib.sha256_file(p)
+        if not os.path.exists(p):
+            raise lib.LactoError(f"{p} is absent: a step of the build did not run. `bash src/run.sh` lists the steps")
+        outputs[extra] = lib.sha256_file(p)
     # The fallback's FASTAs and its README (src/fallback.py). Walked with a sorted directory
     # iteration at every level, because readdir order changes when files are rewritten and this
     # dict reaches a deposited artefact.

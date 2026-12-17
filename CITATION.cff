@@ -2,12 +2,12 @@ cff-version: 1.2.0
 message: "If you use LactoTypeDB, please cite it as below."
 title: "LactoTypeDB: a type-strain 16S rRNA reference database for the family Lactobacillaceae"
 abstract: >-
-  A type-strain 16S rRNA reference database for the family Lactobacillaceae, built
-  deterministically from LPSN nomenclature and NCBI assemblies. It holds every validly
-  published name in the family, each carrying a representative type genome and a
-  full-length 16S rRNA gene sequence where one exists: 460 sequences covering 434 of
-  441 species, with seven type strains abstaining and each deposited with the reason.
-  The reproducible build pipeline that produces it is included.
+  Every species and subspecies of the family Lactobacillaceae with a validly published,
+  correct name in LPSN, with its type strain, its 16S rRNA gene sequence, its type genome
+  and the other public genomes of the family with their average nucleotide identity. It
+  holds 471 type strains of 445 species and 465 16S sequences of 439 species, from LPSN
+  and NCBI data accessed on 16 December 2026, with the code that builds it and a workflow
+  for amplicon data.
 # Names, order and affiliations as the article's author block prints them, so a citation generated
 # from this file names the same people the article does. An initial-only given name degrades every
 # citation a tool builds from it.
@@ -28,12 +28,12 @@ authors:
     given-names: "Krista M."
     orcid: "https://orcid.org/0000-0002-1833-2025"
     affiliation: "School of Agriculture, Food and Wine, Adelaide University, Waite Campus, Urrbrae, South Australia, Australia"
-# The repository release. It carries database release v1.1.0, built from the 2026-07-11 snapshot
+# The repository release. It carries database release v1.2.0, built from the 2026-12-16 snapshot
 # (RELEASES in src/version.py). src/package_zenodo.sh and src/package_genomes.sh name the
 # archives from this field.
-version: v1.1.0
-doi: "10.5281/zenodo.23830750"   # the v1.1.0 version DOI; all versions: 10.5281/zenodo.20673516
-date-released: 2026-10-31   # the date this repository release is published
+version: v1.2.0
+doi: "10.5281/zenodo.25327210"   # the v1.2.0 version DOI; all versions: 10.5281/zenodo.20673516
+date-released: 2026-12-17   # YYYY-MM-DD, the date this repository release is published
 license: [MIT, CC-BY-4.0]  # code MIT, data CC-BY-4.0, LPSN nomenclature CC-BY-SA-4.0 (LICENSE-DATA)
 repository-code: "https://github.com/solipha/lactotypedb"
 type: software

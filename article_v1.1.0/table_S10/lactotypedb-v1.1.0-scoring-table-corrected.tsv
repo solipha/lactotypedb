@@ -1,0 +1,221 @@
+method	reference	config	region	axis	n	correct1	wrong1	ambiguous	none	expected_in_set	pct_correct1	pct_wrong1	pct_expected_in_set	source
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	full_length	falsenovelty	9854	2574	119	31	7130	2605	26.12	1.21	26.44	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V2	falsenovelty	9905	3425	275	1115	5090	4540	34.58	2.78	45.84	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V3	falsenovelty	9894	3205	133	889	5667	4093	32.39	1.34	41.37	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3	falsenovelty	9930	2628	31	6480	791	9018	26.47	0.31	90.82	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V4	falsenovelty	9905	3844	67	4070	1924	7837	38.81	0.68	79.12	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V5	falsenovelty	9891	3881	67	3732	2211	7538	39.24	0.68	76.21	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4	falsenovelty	9913	2164	66	6375	1308	8519	21.83	0.67	85.94	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4-V5	falsenovelty	9896	2834	66	5369	1627	8190	28.64	0.67	82.76	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V5-V6	falsenovelty	9914	2367	53	6338	1156	8639	23.88	0.53	87.14	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V6	falsenovelty	9915	1467	141	7794	513	9193	14.8	1.42	92.72	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	full_length	falsenovelty	9854	212	4	0	9638	212	2.15	0.04	2.15	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V2	falsenovelty	9905	2852	477	387	6189	3238	28.79	4.82	32.69	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V3	falsenovelty	9894	2594	319	319	6662	2911	26.22	3.22	29.42	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3	falsenovelty	9930	2653	520	5845	912	8290	26.72	5.24	83.48	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V4	falsenovelty	9905	3580	140	3402	2783	6816	36.14	1.41	68.81	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V5	falsenovelty	9891	3572	140	3081	3098	6494	36.11	1.42	65.66	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4	falsenovelty	9913	3029	305	5046	1533	7849	30.56	3.08	79.18	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4-V5	falsenovelty	9896	3160	291	4511	1934	7475	31.93	2.94	75.54	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V5-V6	falsenovelty	9914	2444	85	6102	1283	8025	24.65	0.86	80.95	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V6	falsenovelty	9915	1604	160	7530	621	8948	16.18	1.61	90.25	method_matrix/dada2_ltp
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	full_length	falsenovelty	9854	2574	119	31	7130	2605	26.12	1.21	26.44	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V2	falsenovelty	9905	3425	275	1115	5090	4540	34.58	2.78	45.84	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V3	falsenovelty	9894	3205	133	889	5667	4093	32.39	1.34	41.37	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3	falsenovelty	9930	2628	31	6479	792	9027	26.47	0.31	90.91	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V4	falsenovelty	9905	3844	67	4070	1924	7837	38.81	0.68	79.12	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V5	falsenovelty	9891	3881	67	3732	2211	7538	39.24	0.68	76.21	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4	falsenovelty	9913	2164	66	6375	1308	8519	21.83	0.67	85.94	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4-V5	falsenovelty	9896	2834	66	5369	1627	8190	28.64	0.67	82.76	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V5-V6	falsenovelty	9914	2368	46	6337	1163	8639	23.89	0.46	87.14	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V6	falsenovelty	9915	1468	139	7793	515	9193	14.81	1.4	92.72	b3/dada2
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	full_length	falsenovelty	9952	1584	3	8295	70	9547	15.92	0.03	95.93	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__full_length
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V1-V2	falsenovelty	9952	2975	9	6920	48	9559	29.89	0.09	96.05	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V1-V2
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V1-V3	falsenovelty	9952	1964	2	7933	53	9564	19.73	0.02	96.1	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V1-V3
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V3	falsenovelty	9951	1267	0	8649	35	9903	12.73	0.0	99.52	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V3
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V3-V4	falsenovelty	9952	653	0	9261	38	9902	6.56	0.0	99.5	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V3-V4
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V3-V5	falsenovelty	9952	425	0	9485	42	9898	4.27	0.0	99.46	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V3-V5
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V4	falsenovelty	9952	217	0	9702	33	9906	2.18	0.0	99.54	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V4
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V4-V5	falsenovelty	9952	20	0	9889	43	9897	0.2	0.0	99.45	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V4-V5
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V5-V6	falsenovelty	9952	227	1	9658	66	9871	2.28	0.01	99.19	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V5-V6
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V6	falsenovelty	9951	1106	16	8736	93	9808	11.11	0.16	98.56	unassigner_ltp_raw/matrix_fn/ltplus_sub__constant__V6
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	full_length	falsenovelty	9952	1567	22	8295	68	9653	15.75	0.22	97.0	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__full_length
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V1-V2	falsenovelty	9952	3307	33	6565	47	9671	33.23	0.33	97.18	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V1-V2
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V1-V3	falsenovelty	9952	1995	23	7880	54	9673	20.05	0.23	97.2	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V1-V3
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V3	falsenovelty	9951	1265	17	8634	35	9707	12.71	0.17	97.55	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V3
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V3-V4	falsenovelty	9952	559	0	9355	38	9706	5.62	0.0	97.53	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V3-V4
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V3-V5	falsenovelty	9952	422	0	9489	41	9702	4.24	0.0	97.49	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V3-V5
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V4	falsenovelty	9952	207	0	9712	33	9710	2.08	0.0	97.57	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V4
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V4-V5	falsenovelty	9952	20	1	9889	42	9701	0.2	0.01	97.48	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V4-V5
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V5-V6	falsenovelty	9952	622	0	9264	66	9675	6.25	0.0	97.22	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V5-V6
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V6	falsenovelty	9951	1017	21	8820	93	9631	10.22	0.21	96.78	unassigner_ltp_raw/matrix_fn/ltplus_stock__constant__V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	full_length	falsenovelty	9952	1584	3	8295	70	9547	15.92	0.03	95.93	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__full_length
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V1-V2	falsenovelty	9952	2975	9	6920	48	9559	29.89	0.09	96.05	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V1-V3	falsenovelty	9952	1964	2	7933	53	9564	19.73	0.02	96.1	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V3	falsenovelty	9951	1267	0	8649	35	9903	12.73	0.0	99.52	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V3-V4	falsenovelty	9952	653	0	9261	38	9902	6.56	0.0	99.5	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V3-V5	falsenovelty	9952	425	0	9485	42	9898	4.27	0.0	99.46	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V4	falsenovelty	9952	217	0	9701	34	9906	2.18	0.0	99.54	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V4-V5	falsenovelty	9952	20	0	9888	44	9897	0.2	0.0	99.45	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V5-V6	falsenovelty	9952	225	1	9658	68	9869	2.26	0.01	99.17	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V6	falsenovelty	9951	1106	16	8736	93	9808	11.11	0.16	98.56	unassigner_ltp_raw/matrix_fn/ltp_sub__constant__V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	full_length	falsenovelty	9952	3705	90	5792	365	9491	37.23	0.9	95.37	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__full_length
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V1-V2	falsenovelty	9952	3912	61	4675	1304	8501	39.31	0.61	85.42	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V1-V3	falsenovelty	9952	3689	3	5681	579	9361	37.07	0.03	94.06	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V3	falsenovelty	9951	1686	8	8114	143	9778	16.94	0.08	98.26	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V3-V4	falsenovelty	9952	1775	4	8101	72	9857	17.84	0.04	99.05	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V3-V5	falsenovelty	9952	1777	3	8078	94	9848	17.86	0.03	98.95	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V4	falsenovelty	9952	1146	0	8749	57	9826	11.52	0.0	98.73	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V4-V5	falsenovelty	9952	1221	0	8654	77	9849	12.27	0.0	98.97	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V5-V6	falsenovelty	9952	1480	5	8347	120	9816	14.87	0.05	98.63	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V6	falsenovelty	9951	1467	141	7794	549	9193	14.74	1.42	92.38	unassigner_ltp_raw/matrix_fn_soft/ltp_sub__constant__V6
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	full_length	falsenovelty	9952	2773	1317	5705	157	7570	27.86	13.23	76.07	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__full_length
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V1-V2	falsenovelty	9952	3561	602	5516	273	8774	35.78	6.05	88.16	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V1-V3	falsenovelty	9952	2854	249	6748	101	9151	28.68	2.5	91.95	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V3	falsenovelty	9951	1259	35	8555	102	9547	12.65	0.35	95.94	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V3
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V3-V4	falsenovelty	9952	839	58	9013	42	9625	8.43	0.58	96.71	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V3-V5	falsenovelty	9952	651	18	9237	46	9630	6.54	0.18	96.76	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V4	falsenovelty	9952	605	56	9253	38	9697	6.08	0.56	97.44	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V4
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V4-V5	falsenovelty	9952	73	18	9817	44	9688	0.73	0.18	97.35	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V5-V6	falsenovelty	9952	626	7	9250	69	9652	6.29	0.07	96.99	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V6	falsenovelty	9951	1322	40	8473	116	9587	13.29	0.4	96.34	unassigner_ltp_raw/matrix_fn/ltp_stock__constant__V6
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	full_length	falsenovelty	9952	5372	2212	802	1566	6163	53.98	22.23	61.93	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__full_length
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V1-V2	falsenovelty	9952	4451	477	2705	2319	7057	44.72	4.79	70.91	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V1-V3	falsenovelty	9952	4880	417	3409	1246	8202	49.04	4.19	82.42	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V3	falsenovelty	9951	2204	117	7423	207	9406	22.15	1.18	94.52	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V3
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V3-V4	falsenovelty	9952	2315	67	7394	176	9480	23.26	0.67	95.26	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V3-V5	falsenovelty	9952	2360	62	7342	188	9482	23.71	0.62	95.28	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V4	falsenovelty	9952	1243	64	8466	179	9184	12.49	0.64	92.28	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V4
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V4-V5	falsenovelty	9952	1337	90	8360	165	9536	13.43	0.9	95.82	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V5-V6	falsenovelty	9952	1738	28	7946	240	9421	17.46	0.28	94.66	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V6	falsenovelty	9951	1604	160	7530	657	8948	16.12	1.61	89.92	unassigner_ltp_raw/matrix_fn_soft/ltp_stock__constant__V6
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	full_length	falsenovelty	9952	1584	3	8295	70	9547	15.92	0.03	95.93	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V1-V2	falsenovelty	9952	2975	9	6920	48	9559	29.89	0.09	96.05	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V1-V3	falsenovelty	9952	1964	2	7933	53	9564	19.73	0.02	96.1	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V3	falsenovelty	9951	1267	0	8648	36	9903	12.73	0.0	99.52	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V3-V4	falsenovelty	9952	653	0	9259	40	9902	6.56	0.0	99.5	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V3-V5	falsenovelty	9952	425	0	9483	44	9898	4.27	0.0	99.46	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V4	falsenovelty	9952	217	0	9700	35	9906	2.18	0.0	99.54	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V4-V5	falsenovelty	9952	20	0	9887	45	9896	0.2	0.0	99.44	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V5-V6	falsenovelty	9952	307	1	9572	72	9868	3.08	0.01	99.16	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V6	falsenovelty	9951	1106	15	8734	96	9808	11.11	0.15	98.56	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	full_length	falsenovelty	9952	3705	90	5792	365	9491	37.23	0.9	95.37	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V1-V2	falsenovelty	9952	3912	61	4675	1304	8501	39.31	0.61	85.42	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V1-V3	falsenovelty	9952	3689	3	5681	579	9361	37.07	0.03	94.06	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V3	falsenovelty	9951	1686	8	8113	144	9778	16.94	0.08	98.26	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V3-V4	falsenovelty	9952	1775	4	8101	72	9857	17.84	0.04	99.05	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V3-V5	falsenovelty	9952	1777	3	8078	94	9848	17.86	0.03	98.95	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V4	falsenovelty	9952	1146	0	8749	57	9826	11.52	0.0	98.73	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V4-V5	falsenovelty	9952	1221	0	8654	77	9849	12.27	0.0	98.97	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V5-V6	falsenovelty	9952	1480	5	8343	124	9816	14.87	0.05	98.63	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V6	falsenovelty	9951	1468	139	7793	551	9193	14.75	1.4	92.38	b2_out_local/soft
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	full_length	resolution	441	430	0	11	0	441	97.51	0.0	100.0	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V2	resolution	452	412	0	40	0	452	91.15	0.0	100.0	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V3	resolution	451	416	0	35	0	451	92.24	0.0	100.0	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3	resolution	458	181	0	277	0	456	39.52	0.0	99.56	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V4	resolution	456	276	0	180	0	456	60.53	0.0	100.0	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V5	resolution	456	287	0	169	0	456	62.94	0.0	100.0	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4	resolution	458	174	0	284	0	456	37.99	0.0	99.56	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4-V5	resolution	458	202	0	256	0	458	44.1	0.0	100.0	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V5-V6	resolution	454	175	0	279	0	453	38.55	0.0	99.78	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (our460-substituted)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V6	resolution	456	115	0	341	0	445	25.22	0.0	97.59	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	full_length	resolution	441	44	0	0	397	44	9.98	0.0	9.98	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V2	resolution	452	203	8	14	227	216	44.91	1.77	47.79	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V3	resolution	451	197	6	13	235	209	43.68	1.33	46.34	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3	resolution	458	157	16	247	38	376	34.28	3.49	82.1	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V4	resolution	456	218	15	147	76	344	47.81	3.29	75.44	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V5	resolution	456	225	15	136	80	340	49.34	3.29	74.56	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4	resolution	458	146	17	246	49	358	31.88	3.71	78.17	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4-V5	resolution	458	165	16	218	59	351	36.03	3.49	76.64	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V5-V6	resolution	454	145	15	247	47	360	31.94	3.3	79.3	method_matrix/dada2_ltp
+DADA2	LTP_08_2023 (stock)	assignSpecies allowMultiple=TRUE tryRC=FALSE	V6	resolution	456	97	11	320	28	370	21.27	2.41	81.14	method_matrix/dada2_ltp
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	full_length	resolution	441	430	0	11	0	441	97.51	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V2	resolution	452	412	0	40	0	452	91.15	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V1-V3	resolution	451	416	0	35	0	451	92.24	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3	resolution	458	182	0	276	0	458	39.74	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V4	resolution	456	276	0	180	0	456	60.53	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V3-V5	resolution	456	287	0	169	0	456	62.94	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4	resolution	458	174	0	284	0	456	37.99	0.0	99.56	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V4-V5	resolution	458	202	0	256	0	458	44.1	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V5-V6	resolution	454	176	0	278	0	454	38.77	0.0	100.0	b3/dada2
+DADA2	LactoTypeDB-460	assignSpecies allowMultiple=TRUE tryRC=FALSE	V6	resolution	456	116	0	340	0	447	25.44	0.0	98.03	b3/dada2
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	full_length	resolution	460	81	0	379	0	460	17.61	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__full_length
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V1-V2	resolution	460	194	0	266	0	460	42.17	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V1-V2
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V1-V3	resolution	460	154	0	306	0	460	33.48	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V1-V3
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V3	resolution	460	60	0	400	0	460	13.04	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V3
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V3-V4	resolution	460	35	0	425	0	460	7.61	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V3-V4
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V3-V5	resolution	460	29	0	431	0	460	6.3	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V3-V5
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V4	resolution	460	17	0	443	0	460	3.7	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V4
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V4-V5	resolution	460	11	0	449	0	460	2.39	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V4-V5
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V5-V6	resolution	460	16	0	444	0	460	3.48	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V5-V6
+UNASSIGNER	LTP+_02_2026 (our460-substituted)	hard 0.975 constant-rate	V6	resolution	460	74	0	386	0	460	16.09	0.0	100.0	unassigner_ltp_raw/matrix/ltplus_sub__constant__V6
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	full_length	resolution	460	73	15	367	5	378	15.87	3.26	82.17	unassigner_ltp_raw/matrix/ltplus_stock__constant__full_length
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V1-V2	resolution	460	156	12	280	12	395	33.91	2.61	85.87	unassigner_ltp_raw/matrix/ltplus_stock__constant__V1-V2
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V1-V3	resolution	460	123	9	318	10	398	26.74	1.96	86.52	unassigner_ltp_raw/matrix/ltplus_stock__constant__V1-V3
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V3	resolution	460	52	3	404	1	417	11.3	0.65	90.65	unassigner_ltp_raw/matrix/ltplus_stock__constant__V3
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V3-V4	resolution	460	29	1	429	1	417	6.3	0.22	90.65	unassigner_ltp_raw/matrix/ltplus_stock__constant__V3-V4
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V3-V5	resolution	460	27	0	432	1	417	5.87	0.0	90.65	unassigner_ltp_raw/matrix/ltplus_stock__constant__V3-V5
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V4	resolution	460	16	0	444	0	417	3.48	0.0	90.65	unassigner_ltp_raw/matrix/ltplus_stock__constant__V4
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V4-V5	resolution	460	8	0	451	1	417	1.74	0.0	90.65	unassigner_ltp_raw/matrix/ltplus_stock__constant__V4-V5
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V5-V6	resolution	460	18	2	440	0	417	3.91	0.43	90.65	unassigner_ltp_raw/matrix/ltplus_stock__constant__V5-V6
+UNASSIGNER	LTP+_02_2026 (stock)	hard 0.975 constant-rate	V6	resolution	460	59	4	394	3	416	12.83	0.87	90.43	unassigner_ltp_raw/matrix/ltplus_stock__constant__V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	full_length	resolution	460	81	0	379	0	460	17.61	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__full_length
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V1-V2	resolution	460	194	0	266	0	460	42.17	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V1-V3	resolution	460	154	0	306	0	460	33.48	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V3	resolution	460	60	0	400	0	460	13.04	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V3-V4	resolution	460	35	0	425	0	460	7.61	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V3-V5	resolution	460	29	0	431	0	460	6.3	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V4	resolution	460	17	0	443	0	460	3.7	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V4-V5	resolution	460	11	0	449	0	460	2.39	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V5-V6	resolution	460	16	0	444	0	460	3.48	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	hard 0.975 constant-rate	V6	resolution	460	75	0	385	0	460	16.3	0.0	100.0	unassigner_ltp_raw/matrix/ltp_sub__constant__V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	full_length	resolution	460	219	0	241	0	460	47.61	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__full_length
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V1-V2	resolution	460	321	0	139	0	460	69.78	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V1-V3	resolution	460	273	0	187	0	460	59.35	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V3	resolution	460	122	0	338	0	460	26.52	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V3
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V3-V4	resolution	460	121	0	339	0	460	26.3	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V3-V5	resolution	460	119	0	341	0	460	25.87	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V4	resolution	460	80	0	380	0	460	17.39	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V4
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V4-V5	resolution	460	82	0	378	0	460	17.83	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V5-V6	resolution	460	71	0	389	0	460	15.43	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (our460-substituted)	soft 0.991 constant-rate	V6	resolution	460	119	0	341	0	460	25.87	0.0	100.0	unassigner_ltp_raw/matrix_soft/ltp_sub__constant__V6
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	full_length	resolution	460	118	97	181	64	239	25.65	21.09	51.96	unassigner_ltp_raw/matrix/ltp_stock__constant__full_length
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V1-V2	resolution	460	171	36	190	63	318	37.17	7.83	69.13	unassigner_ltp_raw/matrix/ltp_stock__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V1-V3	resolution	460	151	29	227	53	328	32.83	6.3	71.3	unassigner_ltp_raw/matrix/ltp_stock__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V3	resolution	460	59	7	385	9	398	12.83	1.52	86.52	unassigner_ltp_raw/matrix/ltp_stock__constant__V3
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V3-V4	resolution	460	37	10	405	8	398	8.04	2.17	86.52	unassigner_ltp_raw/matrix/ltp_stock__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V3-V5	resolution	460	32	8	413	7	399	6.96	1.74	86.74	unassigner_ltp_raw/matrix/ltp_stock__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V4	resolution	460	19	8	427	6	399	4.13	1.74	86.74	unassigner_ltp_raw/matrix/ltp_stock__constant__V4
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V4-V5	resolution	460	12	4	438	6	399	2.61	0.87	86.74	unassigner_ltp_raw/matrix/ltp_stock__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V5-V6	resolution	460	22	5	428	5	396	4.78	1.09	86.09	unassigner_ltp_raw/matrix/ltp_stock__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (stock)	hard 0.975 constant-rate	V6	resolution	460	71	10	367	12	393	15.43	2.17	85.43	unassigner_ltp_raw/matrix/ltp_stock__constant__V6
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	full_length	resolution	460	186	72	39	163	220	40.43	15.65	47.83	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__full_length
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V1-V2	resolution	460	236	29	67	128	291	51.3	6.3	63.26	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V1-V2
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V1-V3	resolution	460	226	40	93	101	302	49.13	8.7	65.65	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V1-V3
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V3	resolution	460	113	15	311	21	393	24.57	3.26	85.43	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V3
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V3-V4	resolution	460	121	18	299	22	389	26.3	3.91	84.57	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V3-V4
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V3-V5	resolution	460	124	18	298	20	389	26.96	3.91	84.57	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V3-V5
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V4	resolution	460	73	14	350	23	384	15.87	3.04	83.48	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V4
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V4-V5	resolution	460	83	13	348	16	391	18.04	2.83	85.0	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V4-V5
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V5-V6	resolution	460	75	11	358	16	389	16.3	2.39	84.57	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V5-V6
+UNASSIGNER	LTP_08_2023 (stock)	soft 0.991 constant-rate	V6	resolution	460	100	11	320	29	380	21.74	2.39	82.61	unassigner_ltp_raw/matrix_soft/ltp_stock__constant__V6
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	full_length	resolution	460	81	0	379	0	460	17.61	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V1-V2	resolution	460	194	0	266	0	460	42.17	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V1-V3	resolution	460	154	0	306	0	460	33.48	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V3	resolution	460	60	0	400	0	460	13.04	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V3-V4	resolution	460	35	0	425	0	460	7.61	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V3-V5	resolution	460	29	0	431	0	460	6.3	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V4	resolution	460	17	0	443	0	460	3.7	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V4-V5	resolution	460	11	0	449	0	460	2.39	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V5-V6	resolution	460	17	0	443	0	460	3.7	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	hard 0.975 constant-rate	V6	resolution	460	75	0	385	0	460	16.3	0.0	100.0	b2_out_local/hard
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	full_length	resolution	460	219	0	241	0	460	47.61	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V1-V2	resolution	460	321	0	139	0	460	69.78	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V1-V3	resolution	460	273	0	187	0	460	59.35	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V3	resolution	460	122	0	338	0	460	26.52	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V3-V4	resolution	460	121	0	339	0	460	26.3	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V3-V5	resolution	460	119	0	341	0	460	25.87	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V4	resolution	460	80	0	380	0	460	17.39	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V4-V5	resolution	460	82	0	378	0	460	17.83	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V5-V6	resolution	460	71	0	389	0	460	15.43	0.0	100.0	b2_out_local/soft
+UNASSIGNER	LactoTypeDB-460	soft 0.991 constant-rate	V6	resolution	460	120	0	340	0	460	26.09	0.0	100.0	b2_out_local/soft

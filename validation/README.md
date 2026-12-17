@@ -28,8 +28,8 @@ known-red input at import time, and they can be replayed with `bash src/run.sh c
 the same code within the family, and that code is the code of the name the snapshot's own records
 give as correct. LPSN has given each name as correct. The 2026-07-11 snapshot keeps *Lactobacillus
 rhamnosus* (recommended for medical use) with *Lacticaseibacillus rhamnosus* as a suspended synonym,
-and LPSN as fetched on 2026-10-29, a snapshot this release does not ship, gives *Lacticaseibacillus
-rhamnosus*. Because LPSN has changed which name is correct, the resolver must follow
+and the 2026-12-16 snapshot gives *Lacticaseibacillus rhamnosus*. Because LPSN has changed which name
+is correct, the resolver must follow
 `lpsn_correct_name_id` rather than the form of the name. The guard reads which name is correct from
 the records' status field, not from the resolver it tests.
 
@@ -121,7 +121,7 @@ was written by this build's own earlier run.
 
 ## guard_manifest.py — RUN.json describes the bytes the deposit ships
 
-**Asserts (GREEN):** every hashed file under `outputs/v1.1.0/` is named in `RUN.json`, every
+**Asserts (GREEN):** every hashed file under `outputs/v1.2.0/` is named in `RUN.json`, every
 `RUN.json` entry is present on disk, and each file's recomputed sha256 equals the recorded one.
 Coverage is asserted as **set equality in both directions** rather than as a count. A deleted
 correct row and an added spurious row leave the count unchanged. Two files
@@ -162,57 +162,29 @@ own copy, and requires the comparison to report each with its own message. The c
 repeated, a dropped and a changed FASTA record, and a repeated, a dropped and a changed row of
 `tables/representative_genome.csv`.
 
-**Run:** `python3 validation/guard_reproduce.py <copy of outputs/v1.1.0>` and `python3
+**Run:** `python3 validation/guard_reproduce.py <copy of outputs/v1.2.0>` and `python3
 validation/guard_reproduce.py --self-test`. `bash src/run.sh pipeline frozen` rebuilds
-`outputs/v1.1.0/` in place, so the argument is a copy made before the build (section 2 of
-`README.md` at the repository root). The guard stops with exit code 2 on any argument list other
+`outputs/v1.2.0/` in place, so the argument is a copy made before the build (section 2 of
+`BUILDING.md` at the repository root). The guard stops with exit code 2 on any argument list other
 than one path or `--self-test`, when either tree lacks the FASTA or a representative-genome table
 with `lpsn_id` and `accession` columns, and when the other tree's copy of either file is the
 repository's own file, reached through the folder itself, a link to it, or a copy whose files are
 symbolic or hard links (`cp -as`, `cp -al`). The guard would then read the repository's files twice
 and pass whatever the build wrote. The messages name each tree by its path.
 
-## guard_conspecific_benchmark.py — the false-novelty test scores non-type sequences only
+## guard_package_modes.py — the release archives do not depend on the file-creation mask
 
-**Asserts (GREEN):** `outputs/classifier/validation/conspecific_benchmark.tsv` describes the
-sequences of `family_conspecifics.fasta` under their labels, its benchmark rows are exactly those
-from assemblies the release neither designates as type material nor quarantines, recomputed from
-`type_genomes.csv` and `qc_contaminated_genomes.csv` rather than read from the table's own flags,
-and each sequence's closest species is its closest seed's and one whose seed admits the assembly at
-ANI >= 95%. All copies of one assembly carry the same closest seed. Where the `stackebrandtcurves`
-output, its RefSeq 16S database and `data/classifier/seeds.txt` are on the machine, each assembly's
-closest seed is recomputed from that output and `benchmark_ani_pairs.tsv`, the pairs the campaign
-never computed, and the guard reports SKIP for this check where they are absent.
+**Asserts (GREEN):** a clone of the commit at HEAD made under `umask 022` and one made under
+`umask 002` differ in the permission bits of their files, and `src/package_zenodo.sh` and
+`src/package_genomes.sh` still write one sha256 per archive from both, with every member at 644 or
+755. Both scripts carry the same `--mode` option.
 
-**Catches (RED):** scoring every sequence of the conspecific set (filter d), which admits the type
-material the search returns, a type-material row planted as `benchmark=yes`, the filter's first-seed
-labels in place of the closest species, and, with the campaign output, closest seeds taken per 16S
-copy from the seeds whose search returned that copy.
+**Catches (RED):** copies of the two scripts without the `--mode` line write archives whose sha256
+differs between the two clones, because tar then records the bits of each working tree.
 
-**Run:** `python3 validation/guard_conspecific_benchmark.py`
+A clone holds no genomes, so the genome archive is packed from three small stand-in files that the
+clone's `tables/staging.csv` is rewritten to list. The guard prints SKIP and exits 0 where git or
+a git checkout is absent, as in an extracted source archive, because the packaging scripts need
+both. It stops where either script differs from HEAD, because it packs clones of HEAD.
 
-## guard_unassigner_patch_inert.py — the Unassigner patch changes no call under the pinned vsearch
-
-**Not run by `run_all.sh`.** It executes the amplicon classifier's tools, which live in the
-`ltdb_classifier` environment rather than the build's, and it needs a checkout of the pinned
-`unassigner` commit. `run_all.sh` names it rather than skipping it silently.
-
-`workflow/patches/unassigner_1.1.1_installed.patch` exists because vsearch 2.30.1 serialises
-corrupt `qrow`/`trow` alignment rows (upstream regression #618), which upstream Unassigner reads as
-sound wherever it does not crash. vsearch fixed #618 in 2.30.5 and this build pins 2.31.0, so the
-patch should change nothing here. That is a claim about behaviour, and this guard measures it.
-
-**Asserts (GREEN):** a pristine and a patched checkout of the pinned commit, classifying the same
-queries against the same reference, return byte-identical output tables. Both query geometries the
-article reports are run: the 460 full-length type-strain sequences, and the 460 V3-V4 fragments
-against the full-length reference, which is the shape the worked example passes.
-
-**Catches (RED):** two ways. The two trees are compared against `workflow/env/tool_bytes.tsv` first
-and the stock tree is required to differ from the recorded patched hashes, so a patch that failed
-to apply reports FAIL rather than two identical trees agreeing. And the guard refuses to run under
-any vsearch but the pinned one, because under a vsearch carrying #618 the output comparison is the
-failure the patch was written for rather than a defect in the guard.
-
-**Run:** `conda activate ltdb_classifier && python validation/guard_unassigner_patch_inert.py`.
-`TOOLS_DIR` overrides where the pinned checkout is read from; without one the upstream repository
-is cloned.
+**Run:** `python3 validation/guard_package_modes.py`

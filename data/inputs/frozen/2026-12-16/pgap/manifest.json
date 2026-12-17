@@ -1,0 +1,16 @@
+{
+  "acquisition_method": "api",
+  "files": [
+    {
+      "path": "pgap.tar",
+      "sha256": "ef1f11f42353a5e50ca77b06d5373331d5a28764a40144c0e8fc45662c17abb9",
+      "size_bytes": 4915200
+    }
+  ],
+  "retrieved_at_utc": "2026-12-16T00:50:52Z",
+  "snapshot_date": "2026-12-16",
+  "source": "pgap",
+  "source_url": "assembly ftp_path/_rna_from_genomic.fna.gz",
+  "targets": 874,
+  "verified": 853
+}

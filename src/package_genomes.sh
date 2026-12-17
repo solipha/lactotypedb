@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Write the release's genome archive: every genome file tables/staging.csv lists, each checked
 # against the sha256 recorded there, as genomes/<file> in a tar sorted by name, with owner and group
-# 0, a fixed modification time and gzip -n, so two runs over the same files write the same bytes.
+# 0, fixed permission bits (--mode: 644, or 755 where the file is executable), a fixed modification
+# time and gzip -n, so two runs over the same files write the same bytes.
 # Extracting it with `tar xzf <archive> -C data` writes data/genomes/, which the staging step reads.
 #
 #   bash src/package_genomes.sh    # writes ~/lactotypedb_zenodo_deposit_<version>/lactotypedb-<version>-genomes.tar.gz
@@ -44,6 +45,7 @@ tar --create -C data \
     --sort=name \
     --mtime="2020-01-01 00:00:00Z" \
     --owner=0 --group=0 --numeric-owner \
+    --mode='u+rw,go+rX,go-w' \
     --format=gnu \
     --file=- \
 | gzip -9 -n > "$TAR.part"

@@ -1,0 +1,6 @@
+feature	outcome	genus	species	n_compatible_species	n_compatible_genera	compatible_species
+Dellaglioa_algida	genus	Dellaglioa		3	1	Dellaglioa algida;Dellaglioa carnosa;Dellaglioa kimchii
+Lactobacillus_acetotolerans	species	Lactobacillus	Lactobacillus acetotolerans	1	1	Lactobacillus acetotolerans
+Latilactobacillus_sakei	family			10	3	Lacticaseibacillus daqingensis;Latilactobacillus curvatus;Latilactobacillus fragifolii;Latilactobacillus fuchuensis;Latilactobacillus graminis;Latilactobacillus parafuchuensis;Latilactobacillus parasakei;Latilactobacillus sakei;Paucilactobacillus kaifaensis;Paucilactobacillus wasatchensis
+Weissella_uvarum	genus	Weissella		7	1	Weissella ceti;Weissella coleopterorum;Weissella diestrammenae;Weissella halotolerans;Weissella minor;Weissella uvarum;Weissella viridescens
+made_up_sequence	undescribed_species			0	0	

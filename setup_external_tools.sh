@@ -16,7 +16,7 @@
 # The version is read from src/version.py rather than written here. That module is the single
 # definition of every pin; a literal in this file would be one more copy to drift.
 # src/test_lib.py already asserts version.py agrees with the conda specs, the lock and the
-# README, and src/operons.py checks the running tool at the point of use.
+# BUILDING.md, and src/operons.py checks the running tool at the point of use.
 
 set -euo pipefail
 
@@ -28,9 +28,10 @@ WANT="$(python3 - "$REPO" <<'PY'
 import sys, os
 sys.path.insert(0, os.path.join(sys.argv[1], "src"))
 import version
-print(version.RIBOTYPER_VERSION)
+print(version.RIBOTYPER_VERSION, version.RIBOVORE_INSTALLER_SHA256)
 PY
 )"
+WANT_SHA="${WANT#* }"; WANT="${WANT% *}"
 [ -n "$WANT" ] || { echo "FATAL: could not read RIBOTYPER_VERSION from src/version.py" >&2; exit 1; }
 
 RIBOVORE_TAG="ribovore-$WANT"          # the GitHub tag; see github.com/ncbi/ribovore/tags
@@ -119,6 +120,8 @@ NEW="$(mktemp -d "$TOOLS_ROOT/ribovore_install.new.XXXXXX")"
 (
   cd "$NEW"
   curl -fsSL "https://raw.githubusercontent.com/ncbi/ribovore/$RIBOVORE_TAG/install.sh" -o install.sh
+  echo "$WANT_SHA  install.sh" | sha256sum -c --quiet - || {
+    echo "FATAL: the Ribovore installer is not the file src/version.py records; it was not run" >&2; exit 1; }
   sh ./install.sh linux            # 'linux' or 'macosx'
 )
 [ -x "$NEW/ribovore/ribotyper" ] || { echo "FATAL: ribotyper not installed at $NEW/ribovore/ribotyper" >&2; exit 1; }

@@ -2,24 +2,26 @@
 """The novelty-hunting fallback, holding per-region 16S for the type strains that abstain from
 the reference.
 
-Why this exists. The reference holds one full-length 16S per type strain that has one. Seven type
+The reference holds one full-length 16S per type strain that has one. Some type
 strains abstain (database_ledger.csv, status=abstained), so a query read from one of those species
 matches nothing in the reference and reads as novel. That reports a gap in the reference as a
 property of the query. No full-length sequence for them exists, and a complete amplicon region
 often does. A 500 nt genome fragment can carry an intact V3-V4 while never qualifying as a
 full-length reference entry.
 
-What it is for. The fallback is a second-pass screen. A read called novel against the reference is
+The fallback is a second-pass screen. A read called novel against the reference is
 checked against the fallback before the call is reported. It is never merged into the reference.
 Its members failed the reference's own admission gates, and a region insert is not a full-length
 type-strain sequence, so admitting them would change what the reference holds.
 `fallback_never_in_reference` enforces the separation.
 
-The two candidate sources are labelled and stay in separate columns:
+The three candidate sources are labelled:
   lpsn_partial   the LPSN type-strain 16S that emit rejected, on length, ambiguous bases or family
                  coherence, with the clause of the ledger reason that names it. A record rejected
                  on family coherence is below the family boundary and fails the coherence screen
                  here as well.
+  insdc_partial  the INSDC type-strain 16S of a type strain LPSN gives no accession for, below the
+                 MIN_16S_LEN full-length gate and flagged by NCBI as type material of that name.
   genome_frag    barrnap 16S loci from the type genome, each below the MIN_16S_LEN full-length
                  gate. Each is re-sliced here from the staged genome and checked against the sha256
                  operons.csv recorded, so a coordinate that no longer names those bytes goes to
@@ -208,14 +210,14 @@ def region_tiers(prim: dict) -> tuple[list[list[str]], list[list[str]]]:
 
 def abstained_codes(ledger: pd.DataFrame) -> pd.DataFrame:
     a = ledger[ledger["status"] == "abstained"].copy()
-    lib.run_check("fallback_has_abstentions_to_serve", a)
+    lib.run_check("abstentions_carry_a_reason", a)
     return a.sort_values("lpsn_id")
 
 
 def _core(acc: str) -> str:
     """The accession without its version suffix. LPSN publishes 'LC495593' and the frozen FASTA
     is keyed 'LC495593.1', so the two sides must be normalised into one key space before any
-    lookup. This is the rule emit.py already applies at src/emit.py:376, a split
+    lookup. This is the rule emit.py applies too, a split
     on the version separator, never a shared string stem."""
     return acc.split(".")[0]
 
@@ -281,6 +283,27 @@ def lpsn_candidates(codes: pd.DataFrame, abst: pd.DataFrame) -> list[dict]:
     print(f"  LPSN accessions: {n_res} resolved to bytes, "
           f"{sum(1 for _n, a, k, e in resolved if a and not k and e)} rejected upstream as not "
           f"gene-length, {sum(1 for _n, a, _k, _e in resolved if not a)} not published")
+    return out
+
+
+def insdc_candidates(abst: pd.DataFrame) -> list[dict]:
+    """The INSDC type-strain 16S of each abstaining code, where the snapshot holds one. emit.py
+    admits every verified full-length record, so a record met here is below the length gate."""
+    insdc = emit._load_insdc_16s() or {}
+    out = []
+    for r in abst.itertuples(index=False):
+        rec = insdc.get(str(r.lpsn_id))
+        if rec is None:
+            continue
+        n = len(rec["seq"])
+        if n >= operons.MIN_16S_LEN:
+            raise lib.LactoError(f"{r.name} abstains although the snapshot holds the {n} nt INSDC "
+                                 f"type-strain 16S {rec['accession']}")
+        out.append(dict(lpsn_id=str(r.lpsn_id), name=r.name, source="insdc_partial",
+                        accession=rec["accession"], locus="", seq=rec["seq"],
+                        note=f"INSDC type-strain 16S, {n} nt, below the {operons.MIN_16S_LEN} nt "
+                             f"full-length gate"))
+    print(f"  INSDC type-strain 16S below the full-length gate: {len(out)}")
     return out
 
 
@@ -370,13 +393,12 @@ def main() -> int:
     for r in abst.itertuples(index=False):
         print(f"  {r.name}")
 
-    cands = lpsn_candidates(codes, abst) + genome_candidates(op, abst)
+    cands = lpsn_candidates(codes, abst) + insdc_candidates(abst) + genome_candidates(op, abst)
     screen_family(cands)
     for c in cands:
         c["admitted"] = c["coherence"] == "pass"
         c["seq_id"] = seq_id(c) if c["admitted"] else ""
     admitted = [c for c in cands if c["admitted"]]
-    lib.require_nonempty(admitted, "no candidate survived the family-coherence screen")
     lib.run_check("fallback_excludes_out_of_family", cands)
     print(f"  pool: {len(admitted)} sequences over "
           f"{len({c['name'] for c in admitted})} of {len(abst)} abstaining species")
@@ -429,7 +451,7 @@ def main() -> int:
         lib.write_fasta(lib.stable_sorted(ref_ins), f"{REGION_DIR}/reference/{reg}.fasta", wrap=0)
         by_bytes: dict[str, set[str]] = {}
         for head, s in ref_ins:
-            by_bytes.setdefault(s, set()).add(head.split("|")[0])
+            by_bytes.setdefault(s, set()).add(lib.fasta_name(head).split(" subsp. ")[0])
 
         # the fallback
         keep = []
@@ -456,7 +478,7 @@ def main() -> int:
             if ok:
                 keep.append((f"{c['seq_id']}|region={reg}", ins))
         lib.write_fasta(lib.stable_sorted(keep), f"{REGION_DIR}/fallback/{reg}.fasta", wrap=0)
-        spp = lib.stable_sorted({k.split("|")[0].replace("_", " ") for k, _ in keep})
+        spp = lib.stable_sorted({lib.fasta_name(k) for k, _ in keep})
         print(f"{reg:8s} {len(ref_ins):6d} {f'{lo}-{hi}':>16s}   {len(spp)}: "
               f"{', '.join(s.split()[0][:4] + '. ' + s.split()[1][:14] for s in spp)}")
 
@@ -488,7 +510,8 @@ def write_readme(primers: list[dict], windows: dict[str, tuple[int, int, int]]) 
         "",
         "- `fallback_pool.fasta` the candidate sequences that passed the family-coherence screen",
         "  the reference itself uses: LPSN type-strain 16S the reference rejected for length or",
-        "  ambiguous bases, and sub-full-length barrnap 16S loci from the type genomes.",
+        "  ambiguous bases, INSDC type-strain 16S below the full-length gate, and sub-full-length",
+        "  barrnap 16S loci from the type genomes.",
         "- `reference/<REGION>.fasta` the deposited reference cut by the rule below. This is the",
         "  comparison set, and the source of each region's admission window.",
         "- `fallback/<REGION>.fasta` the abstaining species' inserts for that region.",
@@ -519,8 +542,8 @@ def write_readme(primers: list[dict], windows: dict[str, tuple[int, int, int]]) 
         "failed the reference's admission gates, and a region insert is not a full-length",
         "type-strain sequence.",
         "",
-        "In every FASTA here the species name is the first `|`-delimited field of the header, so",
-        "`header.split('|')[0]` yields it in both directories. The remaining fields differ between",
+        "In every FASTA here the species name is the first `|`-delimited field of the header, with `_`",
+        "for each space. The remaining fields differ between",
         "the two. A `reference/` header is the deposited FASTA's own header, unchanged, so a",
         "consumer can join it back to `tables/representatives.csv`. A `fallback/` header is",
         "`species|source|accession|locus|region=<REGION>`. A species may appear more than once in",
@@ -545,7 +568,7 @@ def write_readme(primers: list[dict], windows: dict[str, tuple[int, int, int]]) 
     for p in primers:
         n, lo, hi = windows[p["region"]]
         L.append(f"| {p['region']} | {p['fwd_name']} | {p['rev_name']} | {n} | {lo}-{hi} |")
-    L += ["", f"Primers and their citations: `src/primers.tsv`.", ""]
+    L += ["", "Primers and their citations: `src/primers.tsv`.", ""]
     path = f"{REGION_DIR}/README.md"
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(L))

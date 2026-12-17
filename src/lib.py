@@ -4,8 +4,6 @@
 Nothing in this module is specific to Lactobacillaceae. Every primitive here guards
 against a silent failure of one exact shape: each fails loudly, and each has an input in
 `test_lib.py` on which it is observed to fail.
-
-The contract of this module is that a wrong number cannot leave it quietly.
 """
 
 from __future__ import annotations
@@ -49,10 +47,6 @@ class EnumError(LactoError):
 
 class SchemaError(LactoError):
     """A table's columns are not the columns that were declared."""
-
-
-class MergeContractError(LactoError):
-    """A merge dropped rows its caller did not declare."""
 
 
 class DeterminismError(LactoError):
@@ -246,14 +240,12 @@ def schema(name: str, columns: Sequence[str], key: Sequence[str]) -> Schema:
 def read_text_lf(path: str | os.PathLike) -> str:
     """Read bytes, fold CRLF to LF, and refuse a lone CR.
 
-    Python's csv module in text mode hides the carriage return; every shell tool sees it.
-    A filter that matches zero rows on a file whose bytes you have not inspected is a bug.
+    Python's csv module in text mode hides the carriage return, and every shell tool sees it.
     """
     raw = open(path, "rb").read()
     # Staged assemblies arrive from NCBI gzipped and are kept that way (stage.py writes
     # `<acc>.fna.gz`), so every reader of a staged genome must cope with both forms. Detected on
-    # the magic bytes rather than the extension: a file's name is a claim about its bytes, and
-    # only the bytes settle it.
+    # the magic bytes rather than the extension.
     if raw[:2] == b"\x1f\x8b":
         raw = gzip.decompress(raw)
     text = raw.replace(b"\r\n", b"\n")
@@ -372,6 +364,20 @@ def write_fasta(records: Iterable[tuple[str, str]], path: str | os.PathLike, wra
     return sha256_file(path)
 
 
+def strain_numbers(text: str) -> set[str]:
+    """The strain numbers in a strain field, in one form: 'JCM 1123' and 'JCM1123' are one, and the type marker T after
+    a number is dropped. A field can hold several, as in 'ATCC 14869 = DSM 20054', 'DSM 11664 strain LA 5' or
+    'type strain: TMW 1.1236'."""
+    parts = re.split(r"[;,=]|\b(?:type\s+)?strain\b:?", text, flags=re.I)
+    return {re.sub(r"(?<=\d)T$", "", re.sub(r"\s+", "", p).upper()) for p in parts} - {""}
+
+
+def fasta_name(head: str) -> str:
+    """The name in a header of the database's FASTA files. It stands before the first '|', with '_' for each space,
+    because BLAST and vsearch read a header up to its first space."""
+    return head.split("|")[0].replace("_", " ").strip()
+
+
 def read_fasta(path: str | os.PathLike) -> list[tuple[str, str]]:
     recs: list[tuple[str, str]] = []
     head, buf = None, []
@@ -385,77 +391,6 @@ def read_fasta(path: str | os.PathLike) -> list[tuple[str, str]]:
     if head is not None:
         recs.append((head, "".join(buf)))
     return recs
-
-
-# --------------------------------------------------------------------------------------
-# Merge. No merge silently drops a row.
-# --------------------------------------------------------------------------------------
-
-
-def _keyset(df: pd.DataFrame, on: list[str]) -> set[tuple]:
-    return set(map(tuple, df.loc[:, on].itertuples(index=False, name=None)))
-
-
-def merge(
-    left: pd.DataFrame,
-    right: pd.DataFrame,
-    on: str | Sequence[str],
-    *,
-    how: str = "inner",
-    expect_left_unmatched: int | set,
-    expect_right_unmatched: int | set,
-    label: str = "",
-    validate: str | None = None,
-) -> pd.DataFrame:
-    """Merge, printing both unmatched counts, raising unless each meets its declaration.
-
-    `expect_*_unmatched` is an int (exact count) or a set of key tuples (exact set
-    equality). Prefer the set: deleting one correct row and adding one wrong row leaves
-    the count unchanged. There is no default; the caller must declare.
-    """
-    on = [on] if isinstance(on, str) else list(on)
-    lk, rk = _keyset(left, on), _keyset(right, on)
-    lu, ru = lk - rk, rk - lk
-
-    tag = label or f"{how} on {on}"
-    ldup = len(left) - len(lk)
-    rdup = len(right) - len(rk)
-    print(
-        f"[merge] {tag}\n"
-        f"    left : {len(left):>7} rows, {len(lk):>7} distinct keys"
-        f"{f', {ldup} duplicate-key rows' if ldup else ''}\n"
-        f"    right: {len(right):>7} rows, {len(rk):>7} distinct keys"
-        f"{f', {rdup} duplicate-key rows' if rdup else ''}\n"
-        f"    unmatched: left={len(lu)} right={len(ru)}"
-    )
-    for side, u in (("left", lu), ("right", ru)):
-        if u:
-            ex = ", ".join(repr(k[0] if len(k) == 1 else k) for k in stable_sorted(u)[:5])
-            print(f"    {side}-only e.g.: {ex}{' ...' if len(u) > 5 else ''}")
-
-    for side, got, want in (("left", lu, expect_left_unmatched), ("right", ru, expect_right_unmatched)):
-        if isinstance(want, set):
-            want_t = {k if isinstance(k, tuple) else (k,) for k in want}
-            if got != want_t:
-                raise MergeContractError(
-                    f"{tag}: {side} unmatched set differs from declaration. "
-                    f"unexpected={stable_sorted(got - want_t)[:10]} "
-                    f"missing={stable_sorted(want_t - got)[:10]}"
-                )
-        elif len(got) != want:
-            raise MergeContractError(
-                f"{tag}: {side} unmatched = {len(got)}, declared {want}. "
-                f"examples={stable_sorted(got)[:5]}"
-            )
-
-    try:
-        out = left.merge(right, on=on, how=how, validate=validate)
-    except pd.errors.MergeError as e:
-        raise MergeContractError(f"{tag}: {e}") from e
-    if validate == "1:1" and how == "inner" and len(out) != len(lk & rk):
-        raise MergeContractError(f"{tag}: inner 1:1 produced {len(out)} rows, expected {len(lk & rk)}")
-    print(f"    -> {len(out)} rows")
-    return out
 
 
 # --------------------------------------------------------------------------------------

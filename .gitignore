@@ -13,12 +13,13 @@ data/*
 data/inputs/*
 !data/inputs/frozen/
 
-# Outputs: the v1.1.0 deposit ships; everything else under outputs/ does not. Written as
+# Outputs: the current release ships and nothing else under outputs/ does. v1.1.0, the release of the
+# published article and the changelog baseline of v1.2.0, is in article_v1.1.0/. Written as
 # `outputs/*` + a negation (not `outputs/` + a negation), because git cannot re-include anything
 # beneath a directory it has already excluded. outputs/classifier/ (a separate project) is never
 # negated.
 outputs/*
-!outputs/v1.1.0/
+!outputs/v1.2.0/
 # The two classifier-format references the amplicon workflow reads. Everything else under
 # outputs/classifier/ is that project's scratch and stays out; these two are inputs a user
 # cannot run the workflow without, so a clone that lacks them is a clone that cannot run.
@@ -27,43 +28,30 @@ outputs/classifier/*
 !outputs/classifier/db/
 outputs/classifier/db/*
 !outputs/classifier/db/unassigner_species.fasta
+# The same sequences in the header DADA2 assignSpecies reads, for a user of DADA2.
+!outputs/classifier/db/dada2_species_reference.fasta
 !outputs/classifier/validation/
 outputs/classifier/validation/*
 !outputs/classifier/validation/family_conspecifics.fasta
-# The non-type benchmark over the same sequences, which the false-novelty scorers read, and the ANI
-# pairs that complete the campaign's for its closest-seed labels.
-!outputs/classifier/validation/conspecific_benchmark.tsv
-!outputs/classifier/validation/benchmark_ani_pairs.tsv
-# The sensitivity analysis of the conspecific benchmark for the 107 seed genomes whose 16S search
-# never ran, written by workflow/sensitivity_unsearched_seeds.py.
-!outputs/classifier/validation/unsearched_seeds_conspecifics.fasta
-!outputs/classifier/validation/unsearched_seeds_conspecifics.tsv
-!outputs/classifier/validation/unsearched_seeds_ani_pairs.tsv
-!outputs/classifier/validation/unsearched_seeds_cells.tsv
-!outputs/classifier/validation/unsearched_seeds_roster.tsv
+!outputs/classifier/validation/conspecifics_left_out.tsv
 !outputs/classifier/canonical_species.tsv
-# The trimragged parity fixture read by src/test_fallback.py: for each amplicon region, the
-# inserts unassigner 1.1.1's own trimragged cut, and the forward-primer stats that say which
-# stage located each site. Without them the parity test makes no comparisons and `run.sh test`
-# still exits 0, so the one check that proves src/fallback.py's extraction matches the tool it
-# is specified against is vacuous in a clone. Three files per region: the cut inserts, and both
-# primer stats files, because the test reads the forward and the reverse stage. The `_step1.fasta`
-# intermediates and `full_length.fasta` are unread and stay out. This is 27 files rather than the
-# directory.
+# The release the references were built from. The workflow stops without it.
+!outputs/classifier/release.txt
+# The sequences cut to each region by trimragged: the cut inserts and both primer stats files, three files per
+# region. Step 3 of the workflow and src/test_fallback.py read them. The `_step1.fasta` intermediates stay out.
 !outputs/classifier/regions/
 outputs/classifier/regions/*
 !outputs/classifier/regions/*.fasta
 outputs/classifier/regions/*_step1.fasta
 outputs/classifier/regions/full_length.fasta
 !outputs/classifier/regions/*_stats.tsv
-# The workbook (lactotypedb_<version>.xlsx) ships: src/supplement.py writes it deterministically,
+# The workbook (lactotypedb_<version>.xlsx) ships: src/workbook.py writes it deterministically,
 # so it is byte-identical on the locked environment and does not churn in git. It is a rendering of
 # the tables, deliberately not hashed into RUN.json; the tables are the reproducibility contract.
 
 docs/
 
-# The classifier working tree. The deposited copy of the orchestrator is tracked under workflow/,
-# built from this tree by src/classifier/make_deposit.py.
+# An earlier working tree of the classifier. The workflow is edited under workflow/.
 src/classifier/
 Classifier_Exploration/
 
@@ -78,8 +66,8 @@ manuscript/
 # Regenerate it rather than committing it.
 lactotypedb_tools_env.sh
 
-# The worked example's run outputs, written by the commands in workflow/case_food/README.md.
-workflow/case_food/outputs/
+
+
 
 __pycache__/
 .pytest_cache/
@@ -89,3 +77,7 @@ __pycache__/
 *.output
 
 archive/
+
+# Results of the workflow, in the folders the documentation names.
+/example_out/
+/results/

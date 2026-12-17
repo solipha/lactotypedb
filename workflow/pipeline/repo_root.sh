@@ -10,9 +10,7 @@
 # step-2 reference, the step-2 classifier itself, and the step-3 type-strain set. None of those
 # failures names the missing root, and one reports the query set instead.
 #
-# The root is found by marker file rather than by counting parents. These scripts are read from two
-# locations at different depths (the working tree and the deposited copy), so a fixed number of
-# ".." is right in one and silently wrong in the other.
+# The root is the nearest parent folder that holds src/version.py, so a script finds it from any depth.
 
 # ltdb_conda_roots -- the folders whose envs/ subfolder holds the workflow's conda environments, one
 # per line, in this order: ~/miniforge3, ~/miniconda3, the installation of the conda the shell runs
@@ -59,12 +57,16 @@ ltdb_check_vsearch () {
   printf '%s\n' "$line"
 }
 
-# ltdb_release_dir <repository root> -- the database release folder, outputs/<version>, with the
-# version read from src/version.py, its one definition.
+# ltdb_release_dir <repository root> -- the folder of the database release the workflow's references were built
+# from. build_references.sh writes its name to outputs/classifier/release.txt as its last step, so a rebuild that
+# did not finish leaves no name, and the workflow stops.
 ltdb_release_dir () {
-  local v
-  v="$(python3 -c 'import sys; sys.path.insert(0, sys.argv[1]); import version; print(version.OUTPUT_ROOT)' "$1/src")" || return 1
-  printf '%s\n' "$1/$v"
+  local f="$1/outputs/classifier/release.txt" r
+  [ -s "$f" ] || { echo "FATAL: the workflow's references are not complete ($f is missing)." >&2
+                   echo "       Run: bash workflow/build_references.sh" >&2; return 1; }
+  r="$1/outputs/$(cat "$f")"
+  [ -s "$r/lactotypedb.fasta" ] || { echo "FATAL: no database release at $r" >&2; return 1; }
+  printf '%s\n' "$r"
 }
 
 ltdb_repo_root () {

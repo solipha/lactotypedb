@@ -1,4 +1,4 @@
-DATA LICENSE — LactoTypeDB v1.1.0
+DATA LICENSE — LactoTypeDB v1.2.0
 =================================
 
 This file covers the DATA shipped in this repository. The CODE is licensed
@@ -6,20 +6,22 @@ separately under MIT; see LICENSE.
 
 Data covered by this file:
 
-    outputs/v1.1.0/            the deposited database (FASTA and tables)
-    outputs/classifier/        the workflow's reference and benchmark files
+    outputs/v1.2.0/            the deposited database (FASTA and tables)
+    outputs/classifier/        the reference files of DADA2, Unassigner and the amplicon workflow
     data/inputs/frozen/        the frozen LPSN and NCBI source snapshots
+    article_v1.1.0/            the database, source data and results of release v1.1.0. The
+                               terms below apply to its files as to those named here.
 
 
 1. THIS WORK'S DERIVED DATA — CC BY 4.0
 ---------------------------------------
-The curated reference, the derived tables, and the accounting and ledger tables
-produced by this work are licensed under the Creative Commons Attribution 4.0
+The curated reference and the derived tables produced by this work, and the workbook
+that holds them, are licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0).
 
     https://creativecommons.org/licenses/by/4.0/
 
-Attribute to: Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB v1.1.0.
+Attribute to: Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB v1.2.0.
 
 
 2. LPSN-DERIVED NOMENCLATURE — CC BY-SA 4.0
@@ -33,14 +35,20 @@ Institute DSMZ, is redistributed under the Creative Commons Attribution-ShareAli
 
 This applies to:
 
-    data/inputs/frozen/*/lpsn/lpsn_raw.json        (848 LPSN records, as retrieved)
+    data/inputs/frozen/*/lpsn/lpsn_raw.json        (the LPSN records, as retrieved)
     data/inputs/frozen/*/lpsn_16s/lpsn_16s.fasta   (LPSN's selection of type-strain 16S accessions*)
-    outputs/v1.1.0/tables/codes.csv                (nomenclature columns)
-    outputs/v1.1.0/tables/synonyms.csv             (nomenclature columns)
+    outputs/v1.2.0/type_strains.csv                (nomenclature columns)
+    outputs/v1.2.0/genomes.csv                     (species and closest_species)
+    outputs/v1.2.0/species_by_region.csv           (the species names)
+    outputs/v1.2.0/tables/codes.csv                (nomenclature columns)
+    outputs/v1.2.0/tables/synonyms.csv             (nomenclature columns)
     outputs/classifier/canonical_species.tsv       (the species name of each record)
 
-Attribute to: Leibniz Institute DSMZ, LPSN (https://lpsn.dsmz.de). Cite Parte et al. 2020,
-Int J Syst Evol Microbiol 70:5607-5612, doi:10.1099/ijsem.0.004332.
+Attribute to: Leibniz Institute DSMZ, LPSN (https://lpsn.dsmz.de). Cite Freese et al. 2026,
+Nucleic Acids Res 54:D884-D891, doi:10.1093/nar/gkaf1110, the reference LPSN asks for.
+
+type_strains.csv gives the LPSN page of each name (lpsn_page). For a synonym it is the field
+lpsn_address of its record in lpsn_raw.json, found by its LPSN id.
 
 Share-alike applies: redistribution of these portions, or of adaptations of them,
 must be under CC BY-SA 4.0.
@@ -57,13 +65,17 @@ public domain. No additional restriction is asserted over them by this work.
 
 This applies to:
 
-    outputs/v1.1.0/lactotypedb.fasta               (16S sequence records)
-    outputs/v1.1.0/tables/assemblies.csv
-    outputs/v1.1.0/tables/type_genomes.csv
-    outputs/classifier/db/unassigner_species.fasta (16S sequence records)
+    outputs/v1.2.0/lactotypedb.fasta               (16S sequence records)
+    outputs/v1.2.0/genomes.csv                     (NCBI's names, ANI values and terms; the two
+                                                   LPSN columns are CC BY-SA 4.0, see section 2)
+    outputs/v1.2.0/tables/assemblies.csv
+    outputs/v1.2.0/tables/type_genomes.csv
+    outputs/v1.2.0/regions/                        (16S region sequences)
+    outputs/classifier/db/*.fasta                  (16S sequence records, for Unassigner and DADA2)
     outputs/classifier/regions/*.fasta             (16S region sequences)
     outputs/classifier/validation/*.fasta          (16S sequences from NCBI assemblies)
     data/inputs/frozen/*/ncbi_assembly/
+    data/inputs/frozen/*/ncbi_ani/                 (NCBI's ANI report, the rows of the family)
     data/inputs/frozen/*/insdc_16s/
     data/inputs/frozen/*/refseq_nr/
     data/inputs/frozen/*/pgap/

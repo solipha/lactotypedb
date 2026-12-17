@@ -103,7 +103,7 @@ def test_chimera_called_and_real_sequences_kept():
     (ga, A), (gb, B), (gc, C) = inserts()
     chim = A[:200] + B[200:]
     with tempfile.TemporaryDirectory() as d:
-        rows = [("s1", A, 1000), ("s1", B, 500), ("s1", chim, 10), ("s1", C, 10),
+        rows = [("site 1/spring", A, 1000), ("site 1/spring", B, 500), ("site 1/spring", chim, 10), ("site 1/spring", C, 10),
                 ("s2", A, 800), ("s2", B, 300), ("s2", chim, 6)]
         st, qf = write_inputs(d, rows, [("parent_a", A), ("parent_b", B), ("chimera", chim),
                                         ("third_genus", C)])
@@ -185,7 +185,10 @@ def test_borderline_votes_never_count_as_chimeric():
     spec = importlib.util.spec_from_file_location("chimera_screen", SCREEN)
     screen = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(screen)
-    v = lambda **k: collections.Counter({x.replace("B", "?"): n for x, n in k.items()})
+
+    def v(**k):
+        return collections.Counter({x.replace("B", "?"): n for x, n in k.items()})
+
     cases = [(v(Y=1, B=1), "not_chimeric"), (v(Y=1, B=2), "not_chimeric"),
              (v(Y=1, N=1), "not_chimeric"), (v(Y=2, B=1), "chimeric"), (v(Y=2, N=1), "chimeric"),
              (v(N=1, B=3), "not_chimeric"), (v(Y=1), "chimeric")]

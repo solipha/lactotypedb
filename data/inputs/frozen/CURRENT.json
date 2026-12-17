@@ -1,35 +1,40 @@
 {
-  "snapshot_date": "2026-07-11",
+  "snapshot_date": "2026-12-16",
   "sources": {
     "assembly": {
-      "date": "2026-07-11",
-      "path": "data/inputs/frozen/2026-07-11/ncbi_assembly/assembly_raw.json",
-      "sha256": "920e8624397ecfee2f7fb82803652b175db23c50203e278e4df8de0f5430711a"
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/ncbi_assembly/assembly_raw.json",
+      "sha256": "6e3901c2a3a3a15b402c4207c6f9c6b6005d83af2f13ac030caeaca0a80e0686"
     },
     "insdc_16s": {
-      "date": "2026-07-11",
-      "path": "data/inputs/frozen/2026-07-11/insdc_16s/insdc_16s.fasta",
-      "sha256": "0ef95407f3c994d3b4121a4cabaf3a39ec72355e3386c4ba9a3e1b5ad86ab77f"
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/insdc_16s/insdc_16s.fasta",
+      "sha256": "17e05293925b704339176284517804889c12a522fe5ccb8573c37e5acd446496"
     },
     "lpsn": {
-      "date": "2026-07-11",
-      "path": "data/inputs/frozen/2026-07-11/lpsn/lpsn_raw.json",
-      "sha256": "6b8b1ab71a87b320a55e0e184546fc949b4bd0c77b929fae2b30abd5e8fb07b5"
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/lpsn/lpsn_raw.json",
+      "sha256": "a5820f0c7b0bcd205fa2f8d8909f81648f80731c6a9445d646ca33030d580270"
+    },
+    "ncbi_ani": {
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/ncbi_ani/ani_report_scoped.tsv",
+      "sha256": "5eb4c0d090e82c8ef547dabcd09a4707528442412f93a46c8afa836f864f5481"
     },
     "nucleotide": {
-      "date": "2026-07-11",
-      "path": "data/inputs/frozen/2026-07-11/lpsn_16s/lpsn_16s.fasta",
-      "sha256": "fb40b84ae6504db4ef6272674c9cc0c7bb6380aa073755183d94042082e98bf5"
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/lpsn_16s/lpsn_16s.fasta",
+      "sha256": "493e267c4eee574cbb4821b16f1e705762c5e360948a857afbbcd7f1bd9f8f55"
     },
     "pgap": {
-      "date": "2026-07-11",
-      "path": "data/inputs/frozen/2026-07-11/pgap/pgap.tar",
-      "sha256": "de932fece47fd7c96e5fe5325b07916a4c668462b807726a2d3c63266b56bb96"
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/pgap/pgap.tar",
+      "sha256": "ef1f11f42353a5e50ca77b06d5373331d5a28764a40144c0e8fc45662c17abb9"
     },
     "refseq_nr": {
-      "date": "2026-07-11",
-      "path": "data/inputs/frozen/2026-07-11/refseq_nr/refseq_nr_16s.fasta",
-      "sha256": "cb45872cfab6855ab77a6387db14cf972fd8d1537c91b79d8a8c6bb288be273f"
+      "date": "2026-12-16",
+      "path": "data/inputs/frozen/2026-12-16/refseq_nr/refseq_nr_16s.fasta",
+      "sha256": "c8294a85f10a2258f6951666ba1c7856c3444f6d3a992fc51eb2c8b0ac06c2a5"
     }
   }
 }

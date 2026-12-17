@@ -55,6 +55,7 @@ _LAYOUT = {
     "nucleotide": ("lpsn_16s", "lpsn_16s.fasta"),
     "refseq_nr":  ("refseq_nr", "refseq_nr_16s.fasta"),
     "insdc_16s":  ("insdc_16s", "insdc_16s.fasta"),  # tier-4: type-strain 16S from INSDC
+    "ncbi_ani":   ("ncbi_ani", "ani_report_scoped.tsv"),  # NCBI's ANI of each assembly to its closest type genome
     "pgap":       ("pgap", "pgap.tar"),              # frozen PGAP rRNA: a deterministic tar of per-accession files
 }
 
@@ -137,17 +138,18 @@ def optional(name: str) -> Source | None:
 
 
 def previous_release() -> Source | None:
-    """The changelog baseline: the latest release strictly before the current snapshot, or None.
-    Resolved from version.RELEASES, so an update diffs against the most recent release and a build
-    of the earliest release has no baseline (every code is new). The baseline FASTA is verified
+    """The changelog baseline, or None. Resolved from version.RELEASES (version.baseline_release), so
+    a release diffs against the release before it, an update diffs against the most recent release,
+    and a build of the first release has no baseline (every code is new). The baseline FASTA is verified
     against the sha256 that release's own RUN.json recorded, recomputed from the bytes. `Source.name`
     carries the prior release tag."""
     base = version.baseline_release(snapshot_date())
     if base is None:
         return None
     ver, snap = base
-    fasta = f"outputs/{ver}/lactotypedb.fasta"
-    manifest = f"outputs/{ver}/RUN.json"
+    root = version.EARLIER_RELEASE_ROOT.get(ver, f"outputs/{ver}")
+    fasta = f"{root}/lactotypedb.fasta"
+    manifest = f"{root}/RUN.json"
     if not os.path.exists(fasta) or not os.path.exists(manifest):
         raise lib.LactoError(
             f"changelog baseline for release {ver} is missing: need {fasta} and {manifest}")
@@ -161,23 +163,25 @@ def previous_release() -> Source | None:
 
 
 def checkout(date: str) -> None:
-    """Repoint CURRENT.json at an existing dated snapshot on disk (frozen reproduction).
-
-    Rebuilds the pointer from the files actually present under that date, rehashing each,
-    so `run.sh pipeline frozen <date>` reproduces a locked run without any network.
-    """
+    """Point CURRENT.json at a dated snapshot on disk, so `run.sh pipeline frozen <date>` builds from it without any
+    network. Every source has to be there, and every file has to have the sha256 its manifest.json recorded at the
+    fetch, so a snapshot whose fetch broke off, or with a file that changed since, stops here."""
     found: dict[str, dict] = {}
     for name in _LAYOUT:
         p = rel_path(name, date)
-        if os.path.exists(p):
-            found[name] = {"date": date, "path": p, "sha256": lib.sha256_file(p)}
-    for required in ("lpsn", "assembly"):
-        if required not in found:
+        folder = os.path.dirname(p)
+        if name == "ncbi_ani" and date == version.RELEASES["v1.1.0"] and not os.path.exists(p):
+            continue  # v1.1.0 did not use this source
+        if not os.path.exists(p) or not os.path.exists(f"{folder}/manifest.json"):
             raise lib.LactoError(
-                f"snapshot {date} has no {required} file at {rel_path(required, date)}; "
-                f"cannot check it out. Acquired dates: "
-                f"{[d for d in os.listdir(FROZEN_ROOT) if os.path.isdir(os.path.join(FROZEN_ROOT, d))]}"
-            )
+                f"snapshot {date} has no {name} in {folder}, so its fetch did not end or it is not here. Snapshots here: "
+                f"{lib.stable_sorted(d for d in os.listdir(FROZEN_ROOT) if os.path.isdir(os.path.join(FROZEN_ROOT, d)))}")
+        with open(f"{folder}/manifest.json", encoding="utf-8") as fh:
+            at_fetch = {f["path"]: f["sha256"] for f in json.load(fh)["files"]}
+        for fn, sha in at_fetch.items():
+            if not os.path.exists(f"{folder}/{fn}") or lib.sha256_file(f"{folder}/{fn}") != sha:
+                raise lib.LactoError(f"{folder}/{fn} is missing or is not the file that was fetched (manifest.json)")
+        found[name] = {"date": date, "path": p, "sha256": at_fetch[os.path.basename(p)]}
     cur = {"snapshot_date": date, "sources": found}
     os.makedirs(os.path.dirname(CURRENT), exist_ok=True)
     with open(CURRENT, "w", encoding="utf-8", newline="\n") as fh:
@@ -199,6 +203,10 @@ def materialize_pgap(dest: str = "data/pgap") -> int:
     os.makedirs(dest, exist_ok=True)
     with tarfile.open(src.path) as tf:
         members = [m for m in tf.getmembers() if m.isfile()]
+        # operons reads every file of the folder, so a file of another snapshot must not stay in it.
+        for fn in set(os.listdir(dest)) - {os.path.basename(m.name) for m in members}:
+            if fn.endswith(".rna.fna.gz"):
+                os.remove(os.path.join(dest, fn))
         tf.extractall(dest, members=members, filter="data")
     return len(members)
 
@@ -206,7 +214,7 @@ def materialize_pgap(dest: str = "data/pgap") -> int:
 if __name__ == "__main__":
     import sys
     if len(sys.argv) == 3 and sys.argv[1] == "checkout":
-        checkout(sys.argv[2])
+        checkout(sys.argv[2] or snapshot_date())      # without a date, the snapshot CURRENT.json names
     else:
         print(f"snapshot: {snapshot_date()}")
         for n, s in sorted(load_current().get("sources", {}).items()):

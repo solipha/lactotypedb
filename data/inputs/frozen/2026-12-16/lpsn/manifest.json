@@ -1,0 +1,16 @@
+{
+  "acquisition_method": "api",
+  "files": [
+    {
+      "path": "lpsn_raw.json",
+      "sha256": "a5820f0c7b0bcd205fa2f8d8909f81648f80731c6a9445d646ca33030d580270",
+      "size_bytes": 1374976
+    }
+  ],
+  "n_records": 856,
+  "retrieved_at_utc": "2026-12-16T00:30:20Z",
+  "snapshot_date": "2026-12-16",
+  "source": "lpsn",
+  "source_url": "https://api.lpsn.dsmz.de/fetch/728",
+  "traversal": "advanced_search by category, filtered on lpsn_parent_id"
+}

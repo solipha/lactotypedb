@@ -6,38 +6,41 @@ This module holds the database release tag and the output paths derived from it,
 site imports them from here. A repository release that changes only code and documentation keeps
 it, and CITATION.cff names the repository release. Changing the database release is therefore a
 one-line edit here, and a hardcoded copy elsewhere in the tree is a divergence `test_lib.py`
-reports. This module imports nothing, so even the dependency-light quarantine gate can read the
-version without pulling in pandas.
+reports. This module imports nothing, so the workflow's scripts can read it in an environment without pandas.
 
 test_lib.py asserts this literal appears in exactly one shipping code file; a second
 hardcoded copy makes that check go to FAIL.
 """
 from __future__ import annotations
 
-VERSION = "v1.1.0"                    # the current database release tag; the single definition
+VERSION = "v1.2.0"                    # the current database release tag; the single definition
 OUTPUT_ROOT = f"outputs/{VERSION}"    # that release's deposit root (guard_manifest checks it)
 
 # Releases are minted here, infrequently, by the maintainer: each pins a version tag to the
 # snapshot date it was built from. An end-user who re-fetches the live sources produces a new
 # snapshot, identified by its date rather than by a version. Only a build of a pinned release snapshot writes
 # to outputs/<version>; an update writes to outputs/<date>. So a deposited release is never
-# overwritten by an update, and every release stays reproducible by its snapshot date after later
-# version bumps.
-# Release v1.1.0 supersedes v1.0.0, built from the same snapshot, so the snapshot maps to v1.1.0 alone
-# and v1.0.0 is rebuilt only from its own tag.
+# overwritten by an update.
+#
+# The entries stand in the order of release, and the last one is the current release. The current code
+# builds that one alone under its version. Any other snapshot builds into outputs/<date>, also the
+# snapshot of an earlier release, because only that release's own tag rebuilds it. v1.0.0 is left out,
+# because v1.1.0 carries its 460 sequences unchanged.
 RELEASES = {
     "v1.1.0": "2026-07-11",
+    "v1.2.0": "2026-12-16",
 }
+
+# Where an earlier release that this repository holds is kept. v1.1.0 is the release of the published
+# article and stands apart from the current one, in article_v1.1.0/.
+EARLIER_RELEASE_ROOT = {"v1.1.0": "article_v1.1.0/database"}
 
 
 def build_id(snapshot_date: str | None) -> str:
-    """The label for a build of `snapshot_date`: the release version if that snapshot is a pinned
-    release, else the snapshot date itself. A None snapshot date falls back to the current release tag."""
-    if snapshot_date is None:
-        return VERSION
-    for ver, snap in RELEASES.items():
-        if snap == snapshot_date:
-            return ver
+    """The label for a build of `snapshot_date`: the current release where it is pinned to that
+    snapshot, else the snapshot date itself. A None snapshot date falls back to the release tag."""
+    if snapshot_date is None or snapshot_date == RELEASES[list(RELEASES)[-1]]:
+        return list(RELEASES)[-1]
     return snapshot_date
 
 
@@ -47,21 +50,36 @@ def output_root(snapshot_date: str | None) -> str:
 
 
 def baseline_release(snapshot_date: str) -> tuple[str, str] | None:
-    """The changelog baseline, being the latest release strictly before `snapshot_date`, as
-    (version, snapshot_date), or None. An update diffs against it; a build of the earliest release
-    has no baseline and reports every code as new. ISO dates, so string order is date order."""
-    earlier = [(v, s) for v, s in RELEASES.items() if s < snapshot_date]
-    return max(earlier, key=lambda vs: vs[1]) if earlier else None
+    """The changelog baseline as (version, snapshot_date), or None. A release diffs against the
+    release before it in RELEASES, whichever snapshots the two were built from. An update diffs
+    against the last release of an earlier snapshot. The first release has no baseline and reports
+    every code as new. ISO dates, so string order is date order."""
+    order = list(RELEASES.items())
+    label = build_id(snapshot_date)
+    if label in RELEASES:
+        i = [v for v, _s in order].index(label)
+        return order[i - 1] if i else None
+    earlier = [(v, s) for v, s in order if s < snapshot_date]
+    return earlier[-1] if earlier else None
 
 
 # ---------------------------------------------------------------- the family boundary
 #
 # 86.5% 16S rRNA gene identity, the family-rank boundary of Yarza et al. 2014, Nat Rev Microbiol
 # 12:635-645, Table 1 (doi:10.1038/nrmicro3330). The build quarantines a genome with any copy below
-# it (emit.py), qc_16s_coherence.py flags a sequence below it, and step 4 of the amplicon workflow
+# it (emit.py), and step 4 of the amplicon workflow
 # excludes an empty compatible set below it (workflow/classify_features_by_rank.py, through
 # workflow/paths.py). test_lib.py asserts that this is its one definition.
 FAMILY_BOUNDARY = 86.5
+
+# The 16S copy policy of operons.py, which emit.py applies and checks.py tests. A copy reaches
+# MIN_16S_LEN nt and LONGEST_COPY_FRACTION of the longest complete copy of its genome.
+MIN_16S_LEN = 1400
+LONGEST_COPY_FRACTION = 0.99
+# A genome copy that lacks this many consecutive nt of the type strain's LPSN 16S record does not represent
+# the type strain. On the snapshots of 2026-07-11 and 2026-12-16 the copy chosen for Weissella bombi lacks 74 nt
+# and every other one at most 3 nt, so any value from 4 to 74 gives the same records.
+LOST_STRETCH = 20
 
 
 # ---------------------------------------------------------------- pinned external tools
@@ -83,21 +101,22 @@ FAMILY_BOUNDARY = 86.5
 
 VSEARCH_VERSION = "2.31.0"
 BARRNAP_VERSION = "1.10.5"      # the tool's self-reported version; the conda package is 1.10.6
-RIBOTYPER_VERSION = "1.0.5"     # Ribovore; not a conda package (installed per README)
+RIBOTYPER_VERSION = "1.0.5"     # Ribovore; not a conda package (installed per BUILDING.md)
+# The install.sh of that Ribovore tag, which setup_external_tools.sh runs only where it has this sha256.
+RIBOVORE_INSTALLER_SHA256 = "a23e58b4a30306dbc4d5e8bba0127c20b016fb1bd0d7921221ffbb25feb97bde"
 FASTANI_VERSION = "1.34"
 
 # Scope. This records the tools the database build itself shells out to. A tool pinned here but
 # never invoked states a dependency the build does not have. The test for inclusion is invocation
 # rather than conda-packaging: ribotyper is not a conda package and is pinned here anyway, because
-# operons.py runs it and its output reaches a deposited artefact. Tools belonging to the
-# classifier (a separate project, excluded from this repository) are recorded in that project's
-# own environment record, not here.
+# operons.py runs it and its output reaches a deposited artefact. Tools of the amplicon workflow
+# are recorded in workflow/env/.
 TOOL_PINS = {
     "vsearch": {
         "version": VSEARCH_VERSION,
         "pinned_on": "2026-07-17",
         "upstream": "https://github.com/torognes/vsearch",
-        "changelog": "https://github.com/torognes/vsearch/blob/master/CHANGELOG.md",
+        "changelog": "https://github.com/torognes/vsearch/releases",
         "conda_spec": True,
         "why": "v2.30.1 (pinned 2025-10-03) introduced upstream regression #618: corrupt qrow/trow "
                "alignment rows. Fixed upstream in v2.30.5 (2026-03-10). v2.31.0 is bioconda's max.",
@@ -116,7 +135,7 @@ TOOL_PINS = {
         "pinned_on": "2026-07-13",
         "upstream": "https://github.com/ncbi/ribovore",
         "changelog": "https://github.com/ncbi/ribovore/releases",
-        "conda_spec": False,         # not on conda; installed per README, so no spec to cross-check
+        "conda_spec": False,         # not on conda; installed per BUILDING.md, so no spec to cross-check
         "why": "Ribovore is not a conda package. The pin is checked against the tool's self-report "
                "only, because there is no spec file to compare against.",
     },

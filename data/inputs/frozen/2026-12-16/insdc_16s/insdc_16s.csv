@@ -1,0 +1,14 @@
+lpsn_id,name,accession,strain,length,type_material
+40611,Lactobacillus agrestimuris,OM658597.1,DSM 110155,1523,false
+40615,Limosilactobacillus agrestimuris,OM658604.1,DSM 106037,1526,false
+40616,Limosilactobacillus caecicola,OM658603.1,DSM 110982,1514,true
+43247,Ligilactobacillus hohenheimensis,OM760988.1,DJ3G5/DJ4M19,1190,true
+43248,Limosilactobacillus difficilis,OQ832131.1,BHUE2,1575,true
+43249,Limosilactobacillus galli,OM760982.1,BC6G17,1339,true
+43250,Limosilactobacillus pulli,OQ831033.1,BIEP23/BCEP10,1325,true
+43251,Limosilactobacillus viscerum,OM760985.1,CIEM62,1192,true
+43270,Limosilactobacillus avium,OM760983.1,BIEM52,1443,true
+71196,Limosilactobacillus secundus,NR_203263.1,LR77,1569,true
+71206,Limosilactobacillus reuteri subsp. peregrinus,NR_203261.1,LR51,1569,true
+71207,Limosilactobacillus reuteri subsp. simiae,NR_203262.1,LR66,1569,true
+71891,Paucilactobacillus salsurae,LC884661.1,N302-9,1404,true

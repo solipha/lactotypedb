@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Classify wrapper around Unassigner (Tanes 2024).
 
-Runs `unassign` on the 460-record Lactobacillaceae type-strain reference and turns its
+Runs `unassign` on the Lactobacillaceae type-strain reference and turns its
 per-(query, type-strain) rule-out probabilities into a compatible set per query.
 
 Decision rule, from Tanes 2024 main text p.5. A species is compatible, meaning not ruled out, when
@@ -13,7 +13,7 @@ supplement, so this wrapper applies it. The call per query:
     assigned       |compatible| == 1
     ambiguous      |compatible| >= 2    (16S cannot separate these species)
 
-This wrapper runs the pinned tool (unassigner 1.1.1) and reads its output. It reimplements none of
+This wrapper runs the pinned tool (unassigner 1.1.0) and reads its output. It reimplements none of
 the algorithm.
 
 --threshold is not passed. unassign's own min_id default, 0.975 hard and 0.991 soft from Tanes
@@ -25,7 +25,7 @@ min_id and the 0.5 rule-out cutoff are different quantities. min_id feeds the mo
 mode as a half-maximum rather than a boundary, and 0.5 decides the output.
 
 The reference is injected with --type_strain_fasta, which is the only path-based way to use a
-custom reference in 1.1.1. --db_dir names a managed cache. command.py:106-107 calls
+custom reference in 1.1.0. --db_dir names a managed cache. command.py:106-107 calls
 download_type_strain_data() unconditionally and process_ltp_seqs() rewrites
 unassigner_species.fasta there, which overwrites the reference with 0 bytes.
 The publisher's LTP URL is also dead, returning 301 then HTML, which parses to 0 sequences and
@@ -108,25 +108,24 @@ def run_unassign(query_fasta, output_dir, reference=DEFAULT_REF, threshold=None,
                  soft=False, num_cpus=None, ref_mismatch_positions=None, jobs=1):
     """Invoke the pinned `unassign` CLI; return the path to unassigner_output.tsv.
 
-    ref_mismatch_positions: per-type-strain conspecific mismatch-position file (build_mismatch_db.py);
-    given -> VARIABLE-rate algorithm (task 15), None -> constant-rate (gamma=0).
+    ref_mismatch_positions: per-type-strain conspecific mismatch-position file (build_mismatch_db.py in article_v1.1.0/workflow/);
+    given -> variable-rate algorithm, None -> constant-rate (gamma=0).
     jobs>1: split the query set into `jobs` chunks and run that many `unassign` processes
     concurrently, then concatenate their outputs. The alignment+beta-binomial is single-threaded per
     process and queries are independent, so chunk-then-merge is identical to a serial run; each chunk
-    writes its own output dir (no shared state). The reference .udb is pre-built once to avoid a
-    concurrent-build race."""
+    writes its own output dir (no shared state)."""
     os.makedirs(output_dir, exist_ok=True)
+    # unassign uses any vsearch index (.udb) it finds beside the reference, also one made from an earlier
+    # reference. Each run therefore makes its own copy of the reference, and one index for all its processes.
+    reference = shutil.copyfile(reference, os.path.join(output_dir, "reference.fasta"))
+    subprocess.run(["vsearch", "--makeudb_usearch", reference, "--output", os.path.join(output_dir, "reference.udb")],
+                   check=True, stderr=subprocess.DEVNULL)
     if not jobs or jobs <= 1:
         cmd, tsv = _one_unassign(query_fasta, output_dir, reference, threshold, soft, num_cpus,
                                  ref_mismatch_positions)
         subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
         return tsv
 
-    # pre-build the reference udb once (else N processes race to build it and corrupt it)
-    udb = os.path.splitext(os.path.abspath(reference))[0] + ".udb"
-    if not os.path.exists(udb):
-        subprocess.run(["vsearch", "--makeudb_usearch", os.path.abspath(reference), "--output", udb],
-                       check=True, stderr=subprocess.DEVNULL)
     chunk_dir = os.path.join(output_dir, "_chunks")
     os.makedirs(chunk_dir, exist_ok=True)
     chunks, _ = _split_fasta(query_fasta, jobs, chunk_dir)
@@ -149,9 +148,8 @@ def run_unassign(query_fasta, output_dir, reference=DEFAULT_REF, threshold=None,
                 for line in inp:
                     out.write(line)
     # Merge algorithm_output.tsv too (the raw per-candidate rows carrying mu2 and
-    # nonregion_positions_in_subject). unassigner_output.tsv does not carry these, and genus_layer's
-    # full-length projection reads them; a chunked run must not silently drop a file a downstream step
-    # needs (that is how the D1 genus pass crashed, 2026-07-19).
+    # nonregion_positions_in_subject). unassigner_output.tsv does not carry these, and a run in chunks writes
+    # the same files as a run in one piece.
     algo = os.path.join(output_dir, "algorithm_output.tsv")
     algo_chunks = [os.path.join(os.path.dirname(t), "algorithm_output.tsv") for t in tsvs]
     if all(os.path.exists(a) for a in algo_chunks):
@@ -246,7 +244,7 @@ def main():
     p.add_argument("--soft_threshold", action="store_true")
     p.add_argument("--num_cpus", type=int)
     p.add_argument("--ref_mismatch_positions",
-                   help="variable-rate DB (build_mismatch_db.py); omit for constant-rate")
+                   help="variable-rate DB (build_mismatch_db.py in article_v1.1.0/workflow/); omit for constant-rate")
     p.add_argument("--jobs", type=int, default=1,
                    help="split queries into N concurrent unassign processes (identical result, ~Nx faster)")
     p.add_argument("--summary")

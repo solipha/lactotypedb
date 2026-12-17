@@ -30,14 +30,12 @@
 # here.
 #
 # The query set is one representative sequence per amplicon sequence variant, as a dada2 denoising
-# run emits. The region names the primer-defined window those sequences span, and it decides which
-# per-region fallback set applies.
+# run emits, without primers. The region names the primer-defined window those sequences span, and it
+# decides which per-region fallback set applies. pipeline/read_input.py checks both before step 1.
 set -euo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-# The repository root is found by marker, not by counting parents. This script is read from two
-# locations at different depths, the working tree and the deposited copy, so a fixed count is right
-# in one and silently wrong in the other.
+# The repository root is the nearest parent folder that holds src/version.py.
 REPO="$HERE"
 while [ ! -f "$REPO/src/version.py" ]; do
   parent="$(dirname "$REPO")"
@@ -78,39 +76,46 @@ done
   echo "       any further argument is passed through to pipeline/run_pipeline.sh" >&2
   exit 1; }
 [ -s "$INPUT" ] || { echo "FATAL: no such query set, or it is empty: $INPUT" >&2; exit 1; }
+[ -z "$SEQTAB" ] || [ -s "$SEQTAB" ] || {
+  echo "FATAL: --seqtab was supplied but is missing or empty: $SEQTAB" >&2; exit 1; }
+# A region the release holds no file for would leave the fallback search out without a message.
+REGIONS="$(tail -n +2 "$REPO/src/primers.tsv" | cut -f1 | paste -sd' ')"
+[[ " $REGIONS " == *" $REGION "* ]] || {
+  echo "FATAL: --region $REGION is not one of: $REGIONS" >&2; exit 1; }
 
-# Every reference steps 2 to 4 read comes from this repository. Named here rather than asked of the
-# caller, because a user who has to supply five paths will eventually supply the wrong one.
+# Every reference steps 2 to 4 read comes from this repository and is named here, so a run needs no paths.
 REFERENCE="$REPO/outputs/classifier/db/unassigner_species.fasta"
 CONSPECIFIC="$REPO/outputs/classifier/validation/family_conspecifics.fasta"
 MULTICOPY="$HERE/refs/multicopy_rrn.fasta"
-# The release root is read from src/version.py, its single definition, so the fallback inserts and
-# the ledger naming the abstained type strains resolve from the same release.
-RELEASE="$REPO/$(python -c 'import sys; sys.path.insert(0, sys.argv[1]); import version; print(version.OUTPUT_ROOT)' "$REPO/src")"
+# The fallback inserts and the ledger naming the abstained type strains come from the database release the
+# references were built from.
+# shellcheck disable=SC1091
+source "$HERE/pipeline/repo_root.sh"
+RELEASE="$(ltdb_release_dir "$REPO")" || exit 1
 FALLBACK="$RELEASE/regions/fallback"
 ABSTAINING="$RELEASE/tables/database_ledger.csv"
 for p in "$REFERENCE" "$MULTICOPY" "$ABSTAINING"; do
   [ -s "$p" ] || { echo "FATAL: a reference this workflow needs is missing: $p" >&2
                    echo "       Build the release first, or fetch the deposit." >&2; exit 1; }
 done
+# The environments and the SILVA file are looked for first, because the chimera screen before step 1 can take long.
+command -v vsearch > /dev/null || { echo "FATAL: vsearch is not on PATH. Run: conda activate ltdb_classifier" >&2; exit 1; }
+bash "$HERE/pipeline/run_pipeline.sh" --check "${EXTRA[@]+"${EXTRA[@]}"}"
 
+RUN="${OUTDIR:?}/run"; RANK="$OUTDIR/rank_calls"; CHIM="$OUTDIR/chimera"; LOCK="$OUTDIR/.lock"; CHIMERA_ARGS=()
 mkdir -p "$OUTDIR"
-RUN="$OUTDIR/run"; RANK="$OUTDIR/rank_calls"
+exec 9> "$LOCK"
+flock -n 9 || { echo "FATAL: another run is writing to $OUTDIR. Give each run a folder of its own." >&2; exit 1; }
+# The run works on its own copies of the two files. A file that is refused leaves no folder and no change behind.
+python "$HERE/pipeline/read_input.py" --input "$INPUT" --region "$REGION" --regions "$RELEASE/regions/reference" \
+  ${SEQTAB:+--seqtab "$SEQTAB"} --out "$RUN" || { rm -f "$LOCK"; rmdir "$OUTDIR" 2> /dev/null || true; exit 1; }
+INPUT="$RUN/queries.fasta"; FEATREGION="$RUN/feat_region.tsv"; SEQTAB="${SEQTAB:+$RUN/seqtab.tsv}"
+# A run that stops must not leave the results of an earlier run as if they were its own.
+rm -rf "$RANK" "$CHIM"
 
-# The per-feature region table. Region is a property of the study's protocol, so it is written once
-# from the value the caller states rather than inferred per sequence.
-FEATREGION="$OUTDIR/feat_region.tsv"
-{ printf 'feat_id\tregion\n'
-  grep '^>' "$INPUT" | sed 's/^>//' | awk -v r="$REGION" '{print $1 "\t" r}'
-} > "$FEATREGION"
-echo "region: $REGION for $(( $(wc -l < "$FEATREGION") - 1 )) variant(s)"
-
-CHIM="$OUTDIR/chimera"; CHIMERA_ARGS=()
 if [ -n "$SEQTAB" ]; then
-  [ -s "$SEQTAB" ] || { echo "FATAL: --seqtab was supplied but is missing or empty: $SEQTAB" >&2; exit 1; }
   echo
   echo "=== step 3a, the chimera screen, over every variant of the study"
-  rm -rf "$CHIM"
   python "$HERE/pipeline/chimera_screen.py" --seqtab "$SEQTAB" --queries "$INPUT" \
     --outdir "$CHIM" --vsearch "$(command -v vsearch)" --jobs "$CHIMERA_JOBS"
   CHIMERA_ARGS=(--chimera-calls "$CHIM/chimera_calls.tsv" --abundance "$CHIM/query_abundance.tsv")
@@ -144,6 +149,7 @@ python "$HERE/classify_features_by_rank.py" \
   --feat-region "$FEATREGION" \
   ${SEQTAB:+--chimera-calls "$CHIM/chimera_calls.tsv"} \
   --out "$RANK"
+rm -f "$LOCK"
 
 echo
 echo "done. The result is $RANK/feature_rank_calls.tsv"

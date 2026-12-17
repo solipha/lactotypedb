@@ -1,0 +1,11 @@
+accession,min_copy_family_id,locus,length,ribovore_class,action
+GCF_000159435.1,76.9,NZ_GG693456.1#1,133,not_run,distrusted: 16S pooling + genome-level work
+GCF_001189855.1,76.9,NZ_LGAS01000042.1#1,240,not_run,distrusted: 16S pooling + genome-level work
+GCF_001437485.1,72.7,NZ_JQCG01000117.1#1,306,not_run,distrusted: 16S pooling + genome-level work
+GCF_003124125.1,47.9,NZ_QCXQ01000014.1#1,1041,not_run,distrusted: 16S pooling + genome-level work
+GCF_005404815.1,77.0,NZ_BJDF01000058.1#1,494,not_run,distrusted: 16S pooling + genome-level work
+GCF_005405165.1,52.0,NZ_BJDN01000062.1#1,1821,SSU.Eukarya,distrusted: 16S pooling + genome-level work
+GCF_012641185.1,77.2,NZ_JAAXLK010000043.1#1,1473,SSU.Bacteria,distrusted: 16S pooling + genome-level work
+GCF_016861695.1,50.0,NZ_BOLP01000035.1#1,1819,SSU.Eukarya,distrusted: 16S pooling + genome-level work
+GCF_016861915.1,50.0,NZ_BOLX01000027.1#1,1817,SSU.Eukarya,distrusted: 16S pooling + genome-level work
+GCF_051712885.1,77.3,NZ_JAYFSE010000073.1#1,250,not_run,distrusted: 16S pooling + genome-level work

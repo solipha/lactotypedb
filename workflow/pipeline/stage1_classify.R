@@ -10,14 +10,13 @@
 #
 # Features are classified independently, but dada2's bootstrap draws depend on which features share
 # a chunk, so the chunking changes bootstrap values and, at the minBoot thresholds, some family
-# verdicts and genus calls (workflow/case_food/README.md gives the measured effect). Repeat runs of
+# verdicts and genus calls (article_v1.1.0/workflow/case_food/README.md gives the measured effect). Repeat runs of
 # one chunking differ in the bootstrap values of a few features by one point and changed no verdict.
 
 suppressMessages({library(dada2); library(Biostrings)})
 
 ## ---------------------------------------------------------------- locked constants
-# Resolve from $HOME: an absolute path baked to one machine's home silently breaks on the other host,
-# where it fails late (inside the chunk) rather than at the guard.
+# The default path of the training set is the one workflow/README.md sets up, under $HOME.
 REF_DEFAULT <- file.path(Sys.getenv("HOME"), "databases", "SILVA",
                         "silva_nr99_v138.2_toGenus_trainset.fa.gz")
 REF_MD5     <- "1764e2a36b4500ccb1c7d5261948a414"   # refuse to run against any other reference
@@ -60,9 +59,7 @@ if (length(ss) == 0L) stop("input contains no sequences: ", input)
 
 # The feature id is the header's first whitespace-delimited token, which is the key every
 # downstream stage uses to look a sequence back up in the query FASTA. readDNAStringSet names a
-# record with its whole description line, so a header carrying a description put the id and the
-# lookup key in two different key spaces: stage 2 recovered zero sequences and reported the FASTA
-# as missing them. Truncating here leaves a bare-id header unchanged and makes the two agree.
+# record with its whole description line, so the name is cut to that token here.
 names(ss) <- sub("[[:space:]].*$", "", names(ss))
 if (anyDuplicated(names(ss)) != 0L) {
   dup <- unique(names(ss)[duplicated(names(ss))])
@@ -108,17 +105,17 @@ tax <- tt$tax; boot <- tt$boot
 phylum_relabelled <- sum(!is.na(tax[,"Phylum"]) & tax[,"Phylum"] == "Firmicutes")
 tax[!is.na(tax[,"Phylum"]) & tax[,"Phylum"] == "Firmicutes", "Phylum"] <- "Bacillota"
 
-# No genus relabelling is performed. A genus map was attempted and is not derivable. A SILVA label
+# No genus relabelling is performed, because no genus map can be derived. A SILVA label
 # may only be rewritten when every roster type strain landing on it belongs to one genus, including
 # the strains that agree with the label. The post-2020 reclassifications split genera, so SILVA's legacy
 # label now covers both the retained and the split-off genus -- `Weissella` receives 20 genuine Weissella
-# and 5 Periweissella, `Lactobacillus` 54 genuine and 1 Acetilactobacillus. Every candidate rewrite was
-# therefore ambiguous, and applying them would have corrupted 183 correct calls to fix 14. A label-level
+# and 5 Periweissella, `Lactobacillus` 54 genuine and 1 Acetilactobacillus. Every candidate rewrite is
+# therefore ambiguous, and applying them would corrupt 183 correct calls to fix 14. A label-level
 # map cannot separate a split; only sequence-level evidence can.
 #
-# The residual is 14/460 = 3.04% of type strains carrying a genus label that is not their current name,
+# The residual, measured with v1.1.0, is 14/460 = 3.04% of type strains carrying a genus label that is not their current name,
 # and it is irreducible by relabelling. It is reported, not silently corrected.
-# Evidence: derive_genus_map.R, beside this script and not part of the pipeline, which writes
+# Evidence: derive_genus_map.R in article_v1.1.0/workflow/pipeline/, not part of the pipeline, which writes
 # refs/silva_genus_map_audit.tsv.
 genus_relabelled <- 0L; genus_map_used <- "none_not_derivable"
 

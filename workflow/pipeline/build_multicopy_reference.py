@@ -83,8 +83,6 @@ def main():
     print(f"  operon records: {len(rows)}")
     with open(args.quarantine) as fh:
         quarantined = {r["accession"] for r in csv.DictReader(fh)}
-    if not quarantined:
-        sys.exit(f"FATAL: {args.quarantine} lists no accession; the quarantine cannot be applied")
     known = {r["accession"] for r in rows}
     unknown = sorted(quarantined - known)
     if unknown:
@@ -95,10 +93,15 @@ def main():
     for r in rows:
         by_acc.setdefault(r["accession"], []).append(r)
     print(f"  genome accessions referenced: {len(by_acc)}")
+    absent = [a for a in sorted(set(by_acc) - quarantined) if find_genome(args.genomes, a) is None]
+    if absent:
+        sys.exit(f"FATAL: {len(absent)} of these genomes are not in {args.genomes}, e.g. {absent[:3]}. Build the database release "
+                 "again (src/run.sh pipeline frozen <date>), which fetches them, or in a git clone take back the committed files "
+                 "(git checkout outputs/classifier workflow/refs).")
 
     written = 0
     sha_ok = sha_bad = 0
-    skipped_partial = skipped_short = skipped_nogenome = skipped_nocontig = 0
+    skipped_partial = skipped_short = 0
     skipped_quarantined = skipped_barrnap_of_pgap = 0
     bad_examples = []
     names = set()
@@ -111,11 +114,7 @@ def main():
             if acc in quarantined:
                 skipped_quarantined += len(by_acc[acc])
                 continue
-            gpath = find_genome(args.genomes, acc)
-            if gpath is None:
-                skipped_nogenome += len(by_acc[acc])
-                continue
-            contigs = read_fasta(gpath)
+            contigs = read_fasta(find_genome(args.genomes, acc))
             # Only a PGAP record this run writes can stand in for a barrnap call of the same locus;
             # a partial or short PGAP call leaves the barrnap copy as the locus's only record.
             pgap_spans = [(r["contig"], r.get("strand"), int(r["start"]), int(r["end"]))
@@ -128,8 +127,9 @@ def main():
                     continue
                 contig = r["contig"]
                 if contig not in contigs:
-                    skipped_nocontig += 1
-                    continue
+                    out.close()
+                    os.remove(tmp)
+                    sys.exit(f"FATAL: the file of {acc} in {args.genomes} holds no contig {contig}, so it is not whole")
                 start, end = int(r["start"]), int(r["end"])
                 # Coordinates are 1-based inclusive, as emitted by the annotation pipeline. The recorded
                 # sha256 is what proves this interpretation rather than an assumption about it.
@@ -172,7 +172,7 @@ def main():
         print(f"      {b}")
     print(f"  skipped -- quarantined genome: {skipped_quarantined}, partial: {skipped_partial}, "
           f"shorter than {args.min_length}: {skipped_short}, barrnap call of a PGAP locus: "
-          f"{skipped_barrnap_of_pgap}, genome absent: {skipped_nogenome}, contig absent: {skipped_nocontig}")
+          f"{skipped_barrnap_of_pgap}")
     print(f"  assemblies written: {len({n.split('|')[-1] for n in names})}")
 
     # A silent mismatch would mean the reference holds plausible but wrong sequences, which is worse than

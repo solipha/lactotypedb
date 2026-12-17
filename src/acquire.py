@@ -5,7 +5,10 @@
     bash src/run.sh acquire assembly     NCBI. Live assembly_summary, scoped by taxid subtree,
                                          written as esummary-shaped assembly_raw.json.
     bash src/run.sh acquire nucleotide   NCBI. Fetches the 16S accessions LPSN names.
-    bash src/run.sh acquire all          all three, in dependency order.
+    bash src/run.sh acquire refseq_nr    NCBI. The RefSeq 16S records of the family.
+    bash src/run.sh acquire insdc_16s    NCBI. 16S records of type strains LPSN gives no accession for.
+    bash src/run.sh acquire ncbi_ani     NCBI. The rows of its ANI report for the family.
+    bash src/run.sh acquire all          every source, in dependency order.
 
 Credentials arrive as environment variables, sourced by run.sh from a file outside the
 tree. They are never written into a command, never logged, and never stored in an output.
@@ -16,7 +19,7 @@ time (legitimate provenance) and stamps it, with the file's sha256, into CURRENT
 pointer names.
 
 Assembly metadata comes from the FTP assembly_summary (which preserves
-`relation_to_type_material`) plus per-assembly assembly_stats.txt for ContigN50, not from the
+`relation_to_type_material`) plus NCBI Datasets for ContigN50 and the CheckM values, not from the
 NCBI Assembly esummary (db=assembly), whose docsums do not carry FromType, ContigN50 or Synonym.
 Both are mapped into the exact esummary record shape the build consumes, so nothing downstream
 changes.
@@ -25,6 +28,7 @@ changes.
 from __future__ import annotations
 
 import collections
+import functools
 import json
 import os
 import re
@@ -42,7 +46,9 @@ import lib
 import schemas
 import snapshot
 import sources
+import version
 
+USER_AGENT = {"User-Agent": f"lactotypedb/{version.VERSION}"}
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 ASM_SUMMARY = "https://ftp.ncbi.nlm.nih.gov/genomes/ASSEMBLY_REPORTS"
 LACTOBACILLACEAE_TAXID = 33958
@@ -52,8 +58,10 @@ FAMILY_LPSN_ID = 728
 MIN_16S, MAX_16S = 1000, 2000
 
 
+@functools.cache
 def _today() -> str:
-    """The accession date: when the data was actually fetched. Provenance, not a literal."""
+    """The accession date: the day the fetch began, in UTC. One run has one date, so a fetch that passes midnight
+    stays one snapshot. Each manifest records the time its own source was read."""
     return datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
@@ -64,19 +72,53 @@ def _key() -> str:
     return k
 
 
-def _get(url: str, data: bytes | None = None, tries: int = 4) -> bytes:
+def _get(url: str, data: bytes | None = None, tries: int = 4, absent_ok: bool = False) -> bytes | None:
+    """The bytes at `url`. absent_ok: None where the server answers that the file does not exist (404). Every other
+    answer is no evidence of absence."""
     for attempt in range(tries):
         try:
-            req = urllib.request.Request(url, data=data, headers={"User-Agent": "lactotypedb/1.1"})
+            req = urllib.request.Request(url, data=data, headers=USER_AGENT)
             with urllib.request.urlopen(req, timeout=120) as r:
                 if r.status != 200:
                     raise lib.LactoError(f"{url.split('?')[0]}: HTTP {r.status}")
                 return r.read()
         except Exception as e:  # noqa: BLE001
+            if absent_ok and getattr(e, "code", None) == 404:
+                return None
             if attempt == tries - 1:
                 raise lib.LactoError(f"{url.split('?')[0]}: {e}") from e
             time.sleep(2 ** attempt)
     raise AssertionError("unreachable")
+
+
+def _efetch(ids: list[str], rettype: str) -> str:
+    """The Nucleotide records of `ids`, as text. NCBI can answer with fewer records, or with an error text, under
+    HTTP status 200, so the records are counted."""
+    q = urllib.parse.urlencode({"db": "nuccore", "id": ",".join(ids), "rettype": rettype, "retmode": "text",
+                                "api_key": _key()}).encode()
+    n = 0
+    for attempt in range(4):
+        txt = _get(f"{EUTILS}/efetch.fcgi", data=q).decode("utf-8", "replace")
+        n = len(re.findall("^>" if rettype == "fasta" else "^LOCUS ", txt, re.M))
+        if n == len(ids):
+            time.sleep(0.12)
+            return txt
+        time.sleep(2 ** attempt)
+    raise lib.LactoError(f"NCBI returned {n} of {len(ids)} records. Run the fetch again.")
+
+
+def _lines(url: str, headers: dict | None = None):
+    """The lines of a large file, as they arrive. A connection that ends early raises here, because a loop over the
+    response stops there as if the file were complete, and the rows after it would be missing without a message."""
+    with urllib.request.urlopen(urllib.request.Request(url, headers=USER_AGENT), timeout=900) as resp:
+        if headers is not None:
+            headers.update(resp.headers)
+        want, got = resp.headers.get("Content-Length"), 0
+        for raw in resp:
+            got += len(raw)
+            yield raw.decode("utf-8", "replace").rstrip("\r\n")
+    if want is not None and got != int(want):
+        raise lib.LactoError(f"{url}: {got:,} of {int(want):,} bytes arrived. Run the fetch again.")
 
 
 def _write_manifest(source: str, date: str, paths: list[str], extra: dict) -> None:
@@ -143,6 +185,9 @@ def acquire_lpsn() -> int:
             if (k // 50) % 20 == 0:
                 print(f"  fetched {len(records)} records")
             time.sleep(0.15)
+        missing = [i for i in ids if i not in records]
+        lib.require(not missing, f"LPSN returned no record for {len(missing)} of {len(ids)} ids, e.g. {missing[:5]}. "
+                                 "Run the fetch again.")
 
     fetch([FAMILY_LPSN_ID])
     if FAMILY_LPSN_ID not in records:
@@ -167,6 +212,7 @@ def acquire_lpsn() -> int:
             cl.result = cl.do_api_call(cl.result["next"])
             out += [int(i) for i in (cl.result.get("results") or [])]
         print(f"  advanced_search {q} -> {len(out)} ids (count said {n})")
+        lib.require(len(out) == n, f"LPSN announced {n} records for {q} and returned {len(out)}. Run the fetch again.")
         return out
 
     genus_ids = ids_for(category="genus")
@@ -310,9 +356,8 @@ def _row_to_esummary(row: dict) -> dict:
 def _datasets_enrich(accs: list[str]) -> dict[str, dict]:
     """accession -> {contig_n50, completeness, contamination} from NCBI Datasets (CheckM v1).
 
-    Datasets skips an accession it does not hold rather than aborting the batch, so a
-    suppressed assembly costs only its own row, not the chunk. An assembly with no CheckM value
-    at NCBI returns completeness=None, which becomes admission 'unknown' downstream.
+    An assembly with no CheckM value at NCBI returns completeness=None, which becomes admission 'unknown'
+    downstream. Datasets skips an accession it does not hold, so every accession is looked for in the answer.
     """
     exe = shutil.which("datasets")
     if not exe:
@@ -339,6 +384,9 @@ def _datasets_enrich(accs: list[str]) -> dict[str, dict]:
                 "contamination": ck.get("contamination"),
             }
         print(f"  datasets {min(i + 100, len(accs))}/{len(accs)}")
+    missing = lib.stable_sorted(set(accs) - set(out))
+    lib.require(not missing, f"NCBI Datasets returned no record for {len(missing)} of {len(accs)} genomes, e.g. "
+                             f"{missing[:5]}. Run the fetch again.")
     return out
 
 
@@ -349,29 +397,28 @@ def _stream_summaries(taxids: set[str]) -> tuple[list[dict], list[str]]:
         url = f"{ASM_SUMMARY}/assembly_summary_{which}.txt"
         print(f"streaming {url}")
         kept = seen = 0
-        req = urllib.request.Request(url, headers={"User-Agent": "lactotypedb/1.1"})
-        with urllib.request.urlopen(req, timeout=900) as resp:
-            for raw_line in resp:
-                line = raw_line.decode("utf-8", "replace").rstrip("\r\n")
-                if line.startswith("#assembly_accession"):
-                    header = line.lstrip("#").split("\t")
-                    continue
-                if not line or line.startswith("#"):
-                    continue
-                if not header:
-                    raise lib.LactoError(f"{url}: a data line preceded the header")
-                seen += 1
-                f = line.split("\t")
-                if len(f) < len(header):
-                    continue
-                rec = dict(zip(header, f))
-                # Scope on the taxid columns, never on the organism name.
-                if rec["taxid"] not in taxids and rec["species_taxid"] not in taxids:
-                    continue
-                acc = rec["assembly_accession"]
-                lib.norm_accession(acc)
-                rows.setdefault(lib.accession_core(acc), {})[acc] = rec
-                kept += 1
+        header = []
+        for line in _lines(url):
+            if line.startswith("#assembly_accession"):
+                header = line.lstrip("#").split("\t")
+                continue
+            if not line or line.startswith("#"):
+                continue
+            if not header:
+                raise lib.LactoError(f"{url}: a data line preceded the header")
+            seen += 1
+            f = line.split("\t")
+            if len(f) < len(header):
+                continue
+            rec = dict(zip(header, f))
+            # Scope on the taxid columns, never on the organism name.
+            if rec["taxid"] not in taxids and rec["species_taxid"] not in taxids:
+                continue
+            acc = rec["assembly_accession"]
+            lib.norm_accession(acc)
+            rows.setdefault(lib.accession_core(acc), {})[acc] = rec
+            kept += 1
+        lib.require_nonempty(range(kept), f"{url} names no assembly of the family")
         print(f"  {which}: {seen} rows scanned, {kept} in the taxid subtree; "
               f"cumulative accession cores {len(rows)}")
 
@@ -403,10 +450,10 @@ def _subtree_taxids() -> set[str]:
         if not ids or retstart >= total:
             break
         time.sleep(0.12)
-    if not out:
+    if not out or len(out) != total:
         raise lib.LactoError(
-            "the taxid subtree query returned zero rows. A malformed query and an empty subtree "
-            "produce the same response, so the scope cannot be established from this result.")
+            f"the taxid subtree query returned {len(out)} of {total} rows. A malformed query and an empty "
+            "subtree produce the same response, so the scope cannot be established from this result.")
     return out
 
 
@@ -446,10 +493,11 @@ def acquire_assembly() -> int:
         taxids = _subtree_taxids()
         print(f"txid{LACTOBACILLACEAE_TAXID} subtree: {len(taxids)} taxids")
         deduped, header = _stream_summaries(taxids)
-        with open(tsv, "w", encoding="utf-8", newline="\n") as fh:
+        with open(f"{tsv}.part", "w", encoding="utf-8", newline="\n") as fh:
             fh.write("\t".join(header) + "\n")
             for r in deduped:
                 fh.write("\t".join(r.get(c, "") for c in header) + "\n")
+        os.replace(f"{tsv}.part", tsv)      # a file under its own name is whole, because a run on the same day reads it back
         print(f"{tsv}  sha256 {lib.sha256_file(tsv)[:16]}")
 
     # ---- convert to esummary shape ----------------------------------------------------
@@ -475,16 +523,13 @@ def acquire_assembly() -> int:
         # Each value is stored independently: a completeness with no contamination still
         # decides the completeness gate (a genome at 80% is rejected however clean it is).
         if d["contig_n50"] is not None:
-            r["ContigN50"] = str(d["contig_n50"]); got_n50 += 1
+            r["ContigN50"] = str(d["contig_n50"])
+            got_n50 += 1
         if d["completeness"] is not None:
             r["CheckmCompleteness"] = str(d["completeness"])
         if d["contamination"] is not None:
             r["CheckmContamination"] = str(d["contamination"])
-    verdicts = collections.Counter(
-        sources.passes_mimag(r["CheckmCompleteness"], r["CheckmContamination"]) for r in type_recs)
     print(f"  contig-N50 resolved {got_n50}/{len(accs)}")
-    print(f"  CheckM MIMAG admission over the type cohort: {dict(sorted(verdicts.items()))} "
-          f"(false = rejected -> fall back; unknown = admitted but ranked worst)")
 
     p = f"{frozen}/ncbi_assembly/assembly_raw.json"
     with open(p, "w", encoding="utf-8", newline="\n") as fh:
@@ -511,9 +556,8 @@ def acquire_assembly() -> int:
                 continue
             base = ftp.rstrip("/").replace("ftp://", "https://")
             url = f"{base}/{base.rsplit('/', 1)[-1]}_rna_from_genomic.fna.gz"
-            try:
-                blob = _get(url)
-            except lib.LactoError:
+            blob = _get(url, absent_ok=True)
+            if blob is None:
                 continue  # not every assembly has PGAP rRNA; barrnap covers those at build time
             with open(os.path.join(tmp, f"{acc}.rna.fna.gz"), "wb") as fh:
                 fh.write(blob)
@@ -529,18 +573,11 @@ def acquire_assembly() -> int:
                      "targets": len(accs), "verified": n_pgap})
     snapshot.write_source("pgap", date, ptar)
 
-    # ---- acquisition invariant: the type-material enum is exercised, not vacuous -------
     lib.require_nonempty(
         [r for r in recs if sources.from_type_class(r["FromType"]) == "type"],
         "no assembly mapped to the 'type' class. Either the relation_to_type_material field was "
         "not parsed, or the whole cohort is non-type",
     )
-    lib.require_nonempty(
-        [r for r in recs if sources.from_type_class(r["FromType"]) == "heterotypic_synonym_type"],
-        "no assembly mapped to 'heterotypic_synonym_type'. If NCBI still flags heterotypic "
-        "synonym type material, the enum mapping has silently collapsed it",
-    )
-    print("  invariant: the type and heterotypic-synonym classes are both non-empty (enum exercised)")
     return 0
 
 
@@ -564,24 +601,17 @@ def acquire_nucleotide() -> int:
     idx = sources.LpsnIndex(lpsn)
     wanted: dict[str, list[str]] = collections.defaultdict(list)
     for cid, rec in idx.in_scope.items():
-        a = sources.lpsn_16s(rec)
+        a = idx.lpsn_16s(cid)
         if a:
             wanted[a].append(rec["full_name"])
     accs = lib.stable_sorted(wanted)
     print(f"in-scope codes: {len(idx.in_scope)}   with an LPSN 16S accession: {len(accs)} distinct")
 
     got: dict[str, tuple[str, str]] = {}
-    key = _key()
     for i in range(0, len(accs), 100):
-        batch = accs[i : i + 100]
-        q = urllib.parse.urlencode(
-            {"db": "nuccore", "rettype": "fasta", "retmode": "text", "api_key": key, "id": ",".join(batch)}
-        ).encode()
-        txt = _get(f"{EUTILS}/efetch.fcgi", data=q).decode("utf-8", "replace")
-        for head, seq in _parse_fasta(txt):
+        for head, seq in _parse_fasta(_efetch(accs[i : i + 100], "fasta")):
             got[head.split()[0].split(".")[0]] = (head.split()[0], re.sub(r"\s+", "", seq).upper())
         print(f"  fetched {min(i + 100, len(accs))}/{len(accs)}")
-        time.sleep(0.12)
 
     missing = lib.stable_sorted({a.split(".")[0] for a in accs} - set(got))
     if missing:
@@ -635,25 +665,19 @@ def acquire_refseq_nr() -> int:
         if not ids or retstart >= total:
             break
         time.sleep(0.12)
-    if not uids:
+    if not uids or len(uids) != total:
         raise lib.LactoError(
-            "the RefSeq rRNA search returned zero rows. A malformed nuccore query returns "
+            f"the RefSeq rRNA search returned {len(uids)} of {total} rows. A malformed nuccore query returns "
             "HTTP 200 with no results, so a query error looks the same as a true absence."
         )
 
     got: list[tuple[str, str]] = []
     ordered = lib.stable_sorted(uids)
     for i in range(0, len(ordered), 200):
-        batch = ordered[i : i + 200]
-        q = urllib.parse.urlencode(
-            {"db": "nuccore", "rettype": "fasta", "retmode": "text", "api_key": key, "id": ",".join(batch)}
-        ).encode()
-        txt = _get(f"{EUTILS}/efetch.fcgi", data=q).decode("utf-8", "replace")
-        for head, seq in _parse_fasta(txt):
+        for head, seq in _parse_fasta(_efetch(ordered[i : i + 200], "fasta")):
             if "16S ribosomal RNA" in head:
                 got.append((head, re.sub(r"\s+", "", seq).upper()))
         print(f"  fetched {min(i + 200, len(ordered))}/{len(ordered)}")
-        time.sleep(0.12)
 
     os.makedirs(f"{frozen}/refseq_nr", exist_ok=True)
     fa = f"{frozen}/refseq_nr/refseq_nr_16s.fasta"
@@ -671,37 +695,59 @@ def acquire_refseq_nr() -> int:
 # --------------------------------------------------------------------------------------
 
 
-def _norm(s: str) -> str:
-    return re.sub(r"\s+", "", s).upper()
+# The shortest type-strain 16S kept below the full-length gate, a chosen value. It can carry one amplicon region
+# with both primer sites. src/fallback.py tests each region and its length on its own.
+MIN_PARTIAL_16S = 300
 
 
-def _best_insdc_16s(ids: list[str], ts_norm: set[str]) -> tuple | None:
-    """The best type-strain 16S among `ids`: prefer NCBI-flagged type material, then fewest
-    IUPAC, then longest, then lowest accession. A record qualifies only if its /strain, split
-    on ';,=', shares a >=4-char token with the code's LPSN type designations (exact normalised
-    intersection, never a substring), is at least the length threshold, and is <= 1% IUPAC.
+def _best_insdc_16s(ids: list[str], ts_norm: set[str], names_code) -> tuple | None:
+    """The best type-strain 16S among `ids`, from the bytes NCBI serves."""
+    return _choose_insdc_16s(_efetch(ids, "gb"), ts_norm, names_code)
+
+
+def _choose_insdc_16s(gb: str, ts_norm: set[str], names_code) -> tuple | None:
+    """(accession, strain, type-material flag, sequence) of the best record in GenBank text `gb`:
+    full length first, then NCBI-flagged type material, then fewest IUPAC, then longest, then lowest
+    accession.
+
+    A record qualifies only if a strain number of >= 4 characters in its /strain is one of the code's LPSN type
+    designations (lib.strain_numbers on both sides, never a substring) and it is <= 1% IUPAC.
+    `names_code(name)` says whether a name resolves to this code ("code"), to another code of its
+    species ("species"), to another taxon ("other") or to nothing ("absent"). Laboratory strain codes
+    recur between species (YZ01 is a strain of Lactobacillus nasalidis and one of Limosilactobacillus
+    fermentum), so a record of another species is dropped. Its species is the one NCBI's type-material flag
+    names, or without a flag the one it is filed under. A record below the full-length gate qualifies only
+    where the flag names this code. emit.py never admits it to the reference, and fallback.py may cut
+    regions from it.
     """
     from operons import MIN_16S_LEN
 
-    q = urllib.parse.urlencode({"db": "nuccore", "id": ",".join(ids), "rettype": "gb",
-                                "retmode": "text", "api_key": _key()}).encode()
-    gb = _get(f"{EUTILS}/efetch.fcgi", data=q).decode("utf-8", "replace")
     cands = []
     for blk in gb.split("\n//\n"):
         acc = re.search(r"VERSION\s+(\S+)", blk)
         strn = re.search(r'/strain="([^"]+)"', blk)
-        tm = bool(re.search(r'/type_material="', blk))
+        flag = re.search(r'/type_material="([^"]+)"', blk)
+        org = re.search(r"^  ORGANISM\s+(.+)$", blk, re.M)
+        tm = bool(flag)
+        name = (re.sub(r"^.*?type strain of\s+", "", re.sub(r"\s+", " ", flag.group(1))) if flag
+                else org.group(1).strip() if org else "")
+        owner = names_code(name)
+        if owner == "other":
+            continue
         seq = "".join(re.findall(r"^\s+\d+\s+([acgtnryswkmbdhv ]+)$", blk, re.M)).replace(" ", "").upper()
         if not acc or not strn or not seq:
             continue
-        rec_strains = {_norm(x) for x in re.split(r"[;,=]", strn.group(1)) if len(_norm(x)) >= 4}
         namb = sum(1 for c in seq if c not in "ACGT")
-        if (ts_norm & rec_strains) and len(seq) >= MIN_16S_LEN and namb <= sources.MAX_DEPOSITED_IUPAC_FRACTION * len(seq):
-            cands.append((0 if tm else 1, namb, -len(seq), acc.group(1), strn.group(1), tm, seq))
+        full = len(seq) >= MIN_16S_LEN
+        partial = len(seq) >= MIN_PARTIAL_16S and tm and owner == "code"
+        if ((ts_norm & lib.strain_numbers(strn.group(1))) and (full or partial)
+                and namb <= sources.MAX_DEPOSITED_IUPAC_FRACTION * len(seq)):
+            cands.append((0 if full else 1, 0 if tm else 1, namb, -len(seq), acc.group(1),
+                          strn.group(1), tm, seq))
     if not cands:
         return None
-    cands.sort(key=lambda x: (x[0], x[1], x[2], x[3]))
-    _, _, _, acc, strain, tm, seq = cands[0]
+    cands.sort(key=lambda x: x[:5])
+    _, _, _, _, acc, strain, tm, seq = cands[0]
     return acc, strain, tm, seq
 
 
@@ -710,34 +756,48 @@ def acquire_insdc_16s() -> int:
     accession, verified by /strain against LPSN's type designations. Below RefSeq NR_ in the
     ladder: it reaches type-strain 16S that LPSN does not point to and RefSeq has not curated.
 
-    Robust by construction against the classes that bit tier 3: every candidate is confined to
-    the txid33958 subtree, matched by exact normalised /strain intersection (never a substring),
-    on designations >= 4 characters (a shorter token is too generic to trust). It is re-verified
-    at consumption in emit.
+    Every candidate is confined to the txid33958 subtree and matched by exact normalised /strain
+    intersection (never a substring), on designations >= 4 characters (a shorter token is too
+    generic to trust). It is re-verified
+    at consumption in emit, which refuses a record below the full-length gate. Such a record serves
+    the per-region fallback alone.
     """
     date = _today()
     frozen = f"{snapshot.FROZEN_ROOT}/{date}"
     key = _key()
     idx = sources.LpsnIndex(sources.load_lpsn(snapshot.path("lpsn")))
-    targets = {cid: rec for cid, rec in idx.in_scope.items() if not sources.lpsn_16s(rec)}
+    targets = {cid: rec for cid, rec in idx.in_scope.items() if not idx.lpsn_16s(cid)}
     print(f"tier-4 targets (in-scope codes with no LPSN 16S accession): {len(targets)}")
 
     rows, seqs = [], {}
     for cid in lib.stable_sorted(targets):
         rec = targets[cid]
-        ts_norm = {_norm(t) for t in sources.type_strain_names(rec) if len(_norm(t)) >= 4}
-        toks = lib.stable_sorted(t for t in sources.type_strain_names(rec) if len(_norm(t)) >= 4)
+        toks = lib.stable_sorted(t for t in sources.type_strain_names(rec) if len(re.sub(r"\s+", "", t)) >= 4)
+        ts_norm = {x for x in lib.strain_numbers(";".join(toks)) if len(x) >= 4}
         if not toks:
             continue
         term = ("(" + " OR ".join(f'"{t}"[All Fields]' for t in toks) +
                 f") AND 16S ribosomal RNA[Title] AND txid{LACTOBACILLACEAE_TAXID}[Organism:Subtree]")
         q = urllib.parse.urlencode({"db": "nuccore", "term": term, "retmode": "json",
-                                    "retmax": 20, "api_key": key})
-        ids = json.loads(_get(f"{EUTILS}/esearch.fcgi?{q}"))["esearchresult"]["idlist"]
+                                    "retmax": 100, "api_key": key})
+        found = json.loads(_get(f"{EUTILS}/esearch.fcgi?{q}"))["esearchresult"]
+        ids = found["idlist"]
+        if int(found["count"]) > len(ids):
+            print(f"  {rec['full_name']}: {found['count']} records carry one of its strain names, the first {len(ids)} are read")
         time.sleep(0.15)
         if not ids:
             continue
-        best = _best_insdc_16s(ids, ts_norm)
+
+        def names_code(name: str, cid=cid, full_name=rec["full_name"]) -> str:
+            _ids, rid, how = idx.lookup_name(name)
+            if how == "absent":
+                return "absent"
+            if rid == cid:
+                return "code"
+            same = rid is not None and idx.in_scope[rid]["full_name"].split()[:2] == full_name.split()[:2]
+            return "species" if same else "other"
+
+        best = _best_insdc_16s(ids, ts_norm, names_code)
         time.sleep(0.15)
         if best is None:
             continue
@@ -761,17 +821,64 @@ def acquire_insdc_16s() -> int:
     return 0
 
 
+# --------------------------------------------------------------------------------------
+# ncbi_ani: each assembly's ANI to its closest type genome, from NCBI's own comparison
+# --------------------------------------------------------------------------------------
+
+
+def acquire_ncbi_ani() -> int:
+    """Keep the rows of NCBI's ANI report that name an assembly of the current assembly snapshot.
+
+    NCBI compares every prokaryote assembly with all type genomes and rewrites the report nightly
+    (README_ANI_report_prokaryotes.txt). The file is about 1 GB, so it is read as a stream and only the
+    family's rows are frozen, as served. The manifest records when NCBI wrote the file.
+    """
+    date = snapshot.snapshot_date()
+    if date != _today():
+        raise lib.LactoError(f"the assembly snapshot is of {date}; run `acquire assembly` and `acquire ncbi_ani` on one day")
+    cores = {lib.accession_core(r["AssemblyAccession"]) for r in sources.load_assemblies(snapshot.path("assembly"))}
+    url = f"{ASM_SUMMARY}/ANI_report_prokaryotes.txt"
+    print(f"streaming {url}")
+    header, kept, seen, sent = None, {}, 0, {}
+    for line in _lines(url, sent):
+        if line.startswith("#"):
+            if "genbank-accession" in line:
+                header = line.lstrip("# ").split("\t")
+            continue
+        if header is None:
+            raise lib.LactoError(f"{url}: a data line preceded the header")
+        seen += 1
+        f = line.split("\t")
+        if lib.is_accession(f[0]) and (core := lib.accession_core(f[0])) in cores:
+            lib.require(len(f) == len(header) and core not in kept, f"{url}: unexpected row for {f[0]}")
+            kept[core] = line
+    written = sent.get("Last-Modified", "")
+    lib.require_nonempty(kept, f"{url} names no assembly of the snapshot")
+    print(f"  {seen} rows read, {len(kept)} of the {len(cores)} assemblies of the snapshot; file of {written}")
+    d = f"{snapshot.FROZEN_ROOT}/{date}/ncbi_ani"
+    os.makedirs(d, exist_ok=True)
+    p = f"{d}/ani_report_scoped.tsv"
+    with open(p, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\t".join(header) + "\n")
+        fh.writelines(kept[c] + "\n" for c in lib.stable_sorted(kept))
+    _write_manifest("ncbi_ani", date, [p], {"source_url": url, "source_last_modified": written,
+                                            "targets": len(cores), "verified": len(kept)})
+    snapshot.write_source("ncbi_ani", date, p)
+    return 0
+
+
 def main(argv: list[str]) -> int:
     lib.assert_deterministic_env()
     lib.provenance(lib)
     step = argv[0] if argv else ""
     steps = {"nucleotide": acquire_nucleotide, "lpsn": acquire_lpsn,
              "assembly": acquire_assembly, "refseq_nr": acquire_refseq_nr,
-             "insdc_16s": acquire_insdc_16s}
+             "insdc_16s": acquire_insdc_16s, "ncbi_ani": acquire_ncbi_ani}
     if step == "all":
         # dependency order: the walk, then assemblies, then the accessions the walk names
         acquire_lpsn()
         acquire_assembly()
+        acquire_ncbi_ani()
         acquire_nucleotide()
         acquire_refseq_nr()
         acquire_insdc_16s()

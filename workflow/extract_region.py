@@ -10,18 +10,19 @@ software twice"). We do exactly that:
      complement; trim it and everything 3'.
 
 The result is the primer-flanked insert an amplicon study of that region would sequence
-(primers removed). Primers are literature-grounded in primers.tsv. This is running the
+(primers removed). Primers are literature-grounded in src/primers.tsv. This is running the
 Bittinger tool, not a reimplementation. Sequences where a primer site cannot be located
 (even via trimragged's alignment stage) are dropped -- an amplicon study would miss them
 too -- and the per-region coverage is reported.
 
-Extensible to ANY amplicon study: add a row to primers.tsv with that study's primers.
+Extensible to ANY amplicon study: add a row to src/primers.tsv with that study's primers.
 """
 import argparse
 import csv
 import os
 import subprocess
-import sys
+
+import paths
 
 
 def n_seqs(fp):
@@ -47,32 +48,47 @@ def trimragged(primer, in_fp, out_fp, stats_fp, trim_right=False, revcomp=False,
     subprocess.run(cmd, check=True, stderr=subprocess.DEVNULL)
 
 
+def settle_order(in_fp, out_fp, stats_fp):
+    """Put the records trimragged placed by alignment in the order of its input. It writes the other
+    records in input order, matching stage by matching stage, and the aligned ones last, in an order
+    that changes from run to run."""
+    rank = {h[1:].split()[0]: i for i, h in enumerate(x for x in open(in_fp) if x.startswith(">"))}
+    rows = [x.split("\t") for x in open(stats_fp)]
+    rows = ([r for r in rows if r[1] != "Alignment"]
+            + sorted((r for r in rows if r[1] == "Alignment"), key=lambda r: rank[r[0].split()[0]]))
+    with open(stats_fp, "w") as fh:
+        fh.writelines("\t".join(r) for r in rows)
+    place = {r[0].split()[0]: i for i, r in enumerate(rows)}
+    recs = []
+    for line in open(out_fp):
+        if line.startswith(">"):
+            recs.append([line])
+        else:
+            recs[-1].append(line)
+    recs.sort(key=lambda r: place[r[0][1:].split()[0]])
+    with open(out_fp, "w") as fh:
+        fh.writelines(x for r in recs for x in r)
+
+
 def extract(region, fwd, rev, in_fp, out_dir, cores=8, min_len=50):
     os.makedirs(out_dir, exist_ok=True)
     step1 = os.path.join(out_dir, f"{region}_step1.fasta")
     region_fp = os.path.join(out_dir, f"{region}.fasta")
     trimragged(fwd, in_fp, step1, os.path.join(out_dir, f"{region}_fwd_stats.tsv"),
                trim_right=False, revcomp=False, cores=cores, min_len=1)
+    settle_order(in_fp, step1, os.path.join(out_dir, f"{region}_fwd_stats.tsv"))
     trimragged(rev, step1, region_fp, os.path.join(out_dir, f"{region}_rev_stats.tsv"),
                trim_right=True, revcomp=True, cores=cores, min_len=min_len)
+    settle_order(step1, region_fp, os.path.join(out_dir, f"{region}_rev_stats.tsv"))
     n_in = n_seqs(in_fp)
     n_fwd = n_seqs(step1)
     n_out = n_seqs(region_fp)
-    lens = sorted(len("".join(l.strip() for l in _seq_lines(region_fp)))
-                  for _ in [0]) if n_out else []
-    # length stats
     ls = _lengths(region_fp)
     med = ls[len(ls) // 2] if ls else 0
     print(f"  {region}: in={n_in} after_fwd={n_fwd} after_rev(coverage)={n_out} "
           f"({n_out}/{n_in}={n_out/n_in:.3f})  insert_len median={med} "
           f"min={ls[0] if ls else 0} max={ls[-1] if ls else 0}")
     return region_fp, n_out
-
-
-def _seq_lines(fp):
-    for line in open(fp):
-        if not line.startswith(">"):
-            yield line
 
 
 def _lengths(fp):
@@ -91,7 +107,7 @@ def _lengths(fp):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--primers", default=os.path.join(os.path.dirname(__file__), "primers.tsv"))
+    p.add_argument("--primers", default=os.path.join(paths.REPO, "src", "primers.tsv"))
     p.add_argument("--input", required=True, help="full-length 16S FASTA")
     p.add_argument("--out_dir", required=True)
     p.add_argument("--regions", nargs="*", help="subset of regions (default: all in primers.tsv)")

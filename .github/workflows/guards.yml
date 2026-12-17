@@ -7,7 +7,7 @@
 # Scope. The guards read the deposited outputs and the frozen source snapshot, both of
 # which are in the repository, so the job needs no credentials. A full
 # `run.sh pipeline frozen` reproduction is out of scope. It reads data/genomes/, which
-# is 1.7 GB, deposited on Zenodo rather than committed, and re-fetching it would put a
+# is 0.5 GB, deposited on Zenodo rather than committed, and re-fetching it would put a
 # network dependency on the path a guard run must not have.
 name: guards
 
@@ -93,9 +93,8 @@ jobs:
           ./setup_external_tools.sh
 
       # run.sh test and validation/run_all.sh overlap on test_lib.py and do not cover
-      # each other. run_all.sh omits test_fallback.py and test_quarantine.py; run.sh
-      # test omits every standalone guard. Both targets run, so no shipped suite is
-      # left unrun.
+      # each other: run.sh test omits every standalone guard. Both targets run, so no
+      # shipped suite is left unrun.
       - name: Run the shipped test target
         run: |
           set -euo pipefail

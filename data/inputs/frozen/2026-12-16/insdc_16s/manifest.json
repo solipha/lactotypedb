@@ -1,0 +1,21 @@
+{
+  "acquisition_method": "api",
+  "files": [
+    {
+      "path": "insdc_16s.csv",
+      "sha256": "6b1aea3583f43514a879d5cf5f0e2c1a68a4e18f174897d5c120880a9d31d4e8",
+      "size_bytes": 922
+    },
+    {
+      "path": "insdc_16s.fasta",
+      "sha256": "17e05293925b704339176284517804889c12a522fe5ccb8573c37e5acd446496",
+      "size_bytes": 19218
+    }
+  ],
+  "retrieved_at_utc": "2026-12-17T01:31:16Z",
+  "snapshot_date": "2026-12-16",
+  "source": "insdc_16s",
+  "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore",
+  "targets": 13,
+  "verified": 13
+}
