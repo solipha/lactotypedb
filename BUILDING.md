@@ -144,6 +144,15 @@ Cutting a new numbered database release is a separate, deliberate step. Add the 
 snapshot date to `RELEASES` in `src/version.py` and set `VERSION` to it, after which that snapshot
 builds into `outputs/<version>/` instead.
 
+For the changelog and the front page of a new release, `src/species_changes.py` writes the block "Species added and
+removed": the species that are new, removed, renamed or united with another, by LPSN's record numbers and synonym links.
+
+    python3 src/species_changes.py <folder of the release before> outputs/<version> \
+        --old-version <its name> --new-version <version> --old-released <date> --new-released <date>
+
+`bash src/run.sh test` stops where `CHANGELOG.md` or the front page hold other lines than it writes. It also runs on a build
+from newer data, `outputs/<snapshot-date>/`, to show what LPSN changed since the release.
+
 ## What it produces
 
 `outputs/v1.2.0/`:

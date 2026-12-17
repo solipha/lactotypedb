@@ -44,7 +44,7 @@ case "$CMD" in
     bash workflow/test_classify_stops.sh || exit 1
     bash src/test_credentials.sh || exit 1
     python3 -m pytest -q workflow/test_references.py workflow/test_read_input.py workflow/test_rank_calls.py workflow/test_step3.py || exit 1
-    exec python3 -m pytest -q src/test_sources.py src/test_stage.py src/test_acquire.py src/test_genomes.py
+    exec python3 -m pytest -q src/test_sources.py src/test_stage.py src/test_acquire.py src/test_genomes.py src/test_species_changes.py
     ;;
   checks)  exec python3 src/checks.py "$@" ;;
   build)   exec python3 src/build.py "$@" ;;

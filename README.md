@@ -29,6 +29,14 @@ their ANI. Names come from LPSN, and sequences and genomes from NCBI and the INS
 | Type strains / species | 471 / 445 | 467 / 441 |
 | With a 16S sequence | 465 / 439 | 460 / 434 |
 
+Since v1.1.0:
+
+- **Species added (4):** *Lacticaseibacillus boliensis*, *Latilactobacillus parafuchuensis*, *Ligilactobacillus qiyongi*, *Ligilactobacillus zhujuni*
+- **Species removed (0):** none
+- **Species renamed (1):** *Lactobacillus rhamnosus* is now *Lacticaseibacillus rhamnosus*
+
+[`CHANGELOG.md`](CHANGELOG.md#species-added-and-removed-since-v110) has the names and subspecies that changed as well.
+
 **Everything outside `article_v1.1.0/` belongs to the current database.** The article is Oliphant et al.
 (2026), *International Journal of Food Microbiology* [10.1016/j.ijfoodmicro.2026.112192](https://doi.org/10.1016/j.ijfoodmicro.2026.112192). What changed since then is in
 [`CHANGELOG.md`](CHANGELOG.md).

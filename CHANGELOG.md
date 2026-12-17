@@ -6,6 +6,20 @@ LPSN, NCBI and INSDC data accessed on **16 December 2026**. The version in the p
 with data accessed on **11 July 2026**. It stays available, unchanged, at its tag and its Zenodo record, and
 in [`article_v1.1.0/`](article_v1.1.0/README.md).
 
+### Species added and removed since v1.1.0
+
+| | v1.1.0 | v1.2.0 |
+|---|---|---|
+| Released | 31 October 2026 | 17 December 2026 |
+| LPSN and NCBI data accessed | 11 July 2026 | 16 December 2026 |
+| Species | 441 | 445 |
+| Type strains | 467 | 471 |
+
+- **Species added (4):** *Lacticaseibacillus boliensis*, *Latilactobacillus parafuchuensis*, *Ligilactobacillus qiyongi*, *Ligilactobacillus zhujuni*
+- **Species removed (0):** none
+- **Species renamed (1):** *Lactobacillus rhamnosus* is now *Lacticaseibacillus rhamnosus*
+- **Other changes of names and subspecies (2):** *Lactobacillus futsaii* subsp. *chongqingensis* is now *Companilactobacillus futsaii* subsp. *chongqingensis*, *Companilactobacillus futsaii* is now *Companilactobacillus futsaii* subsp. *futsaii*
+
 **Two things changed between these versions, and this page keeps them apart: the data at LPSN and NCBI, and the code.** To
 separate them, the code of both versions was run on the data of both dates, and the source records of July and December were
 compared.
@@ -30,9 +44,7 @@ changed reads `renamed` there.
 
 These are no corrections. v1.1.0 was right for the data of its date.
 
-New species: *Lacticaseibacillus boliensis*, *Latilactobacillus parafuchuensis*, *Ligilactobacillus qiyongi* and
-*Ligilactobacillus zhujuni*. New names: LPSN gives *Lacticaseibacillus rhamnosus* as the correct name in place of *Lactobacillus
-rhamnosus*, and *Companilactobacillus futsaii* as two subspecies.
+The new species and the names that changed are listed above. LPSN now holds *Companilactobacillus futsaii* as two subspecies.
 
 | Type strain | What changed at the source | What follows here |
 |---|---|---|
