@@ -5,6 +5,10 @@
 > then are four species, the names LPSN now gives as correct, and 2,694 more genome assemblies.
 > [`CHANGELOG.md`](CHANGELOG.md) has the details.
 
+> **Note, 18 December 2026:** the Zenodo archive of v1.2.0 is not available yet, due to failure in the Zenodo upload process. The DOI
+> 10.5281/zenodo.25327210 will open once the record is published. Until then, the files of the deposit, including the genome archive
+> for an offline rebuild and the corrected scoring table of v1.1.0, are attached to the [v1.2.0 release](https://github.com/solipha/lactotypedb/releases/tag/v1.2.0) on this site.
+
 Every species and subspecies of the family *Lactobacillaceae* with a validly published, correct name: its
 type strain, its 16S rRNA gene sequence, its type genome, and the other public genomes of the family with
 their ANI. Names come from LPSN, and sequences and genomes from NCBI and the INSDC databases.
