@@ -5,7 +5,7 @@
 
 | | |
 |---|---|
-| Article | Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB: a regenerable type-strain 16S rRNA gene reference for species-level identification of the *Lactobacillaceae* in foods. *International Journal of Food Microbiology* (2026). [10.1016/j.ijfoodmicro.2026.112192](https://doi.org/10.1016/j.ijfoodmicro.2026.112192) |
+| Article | Oliphant SA, Gardner JM, Jiranek V, Sumby KM. LactoTypeDB: a regenerable type-strain 16S rRNA gene reference for species-level identification of the *Lactobacillaceae* in foods. *International Journal of Food Microbiology* 466 (2027) 112192. [10.1016/j.ijfoodmicro.2026.112192](https://doi.org/10.1016/j.ijfoodmicro.2026.112192) |
 | LPSN, NCBI and INSDC data accessed | **11 July 2026** |
 | Released | 31 October 2026 |
 | Complete copy | [tag v1.1.0](https://github.com/solipha/lactotypedb/tree/v1.1.0) and Zenodo [10.5281/zenodo.23830750](https://doi.org/10.5281/zenodo.23830750) |

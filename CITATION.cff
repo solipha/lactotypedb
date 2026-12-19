@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use LactoTypeDB, please cite it as below."
+message: "If you use LactoTypeDB, please cite the article and the version you used."
 title: "LactoTypeDB: a type-strain 16S rRNA reference database for the family Lactobacillaceae"
 abstract: >-
   Every species and subspecies of the family Lactobacillaceae with a validly published,
@@ -44,3 +44,25 @@ keywords:
   - reference database
   - bacterial taxonomy
   - LPSN
+# The article that describes the database. A citation built from this file, as on GitHub, names it.
+preferred-citation:
+  type: article
+  title: "LactoTypeDB: a regenerable type-strain 16S rRNA gene reference for species-level identification of the Lactobacillaceae in foods"
+  authors:
+    - family-names: Oliphant
+      given-names: "Scott A."
+      orcid: "https://orcid.org/0000-0001-5133-0198"
+    - family-names: Gardner
+      given-names: "Jennifer M."
+      orcid: "https://orcid.org/0000-0002-4215-955X"
+    - family-names: Jiranek
+      given-names: "Vladimir"
+      orcid: "https://orcid.org/0000-0002-9775-8963"
+    - family-names: Sumby
+      given-names: "Krista M."
+      orcid: "https://orcid.org/0000-0002-1833-2025"
+  journal: "International Journal of Food Microbiology"
+  volume: 466
+  year: 2027
+  start: 112192   # the article number
+  doi: "10.1016/j.ijfoodmicro.2026.112192"

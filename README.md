@@ -1,20 +1,32 @@
 # LactoTypeDB
 
+[![DOI of all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.20673516.svg)](https://doi.org/10.5281/zenodo.20673516)
+[![tests](https://github.com/solipha/lactotypedb/actions/workflows/guards.yml/badge.svg)](https://github.com/solipha/lactotypedb/actions/workflows/guards.yml)
+
 > **Release v1.2.0 updates the species list, the names and the genomes to 16 December 2026**, the day the LPSN and
 > NCBI data were accessed. v1.1.0, the release of the published article, holds the data of 11 July 2026. New since
 > then are four species, the names LPSN now gives as correct, and 2,694 more genome assemblies.
 > [`CHANGELOG.md`](CHANGELOG.md) has the details.
 
-> **Note, 18 December 2026:** Due to issues at Zenodo with uploading and accessing files, the database files of
-> [v1.2.0](https://github.com/solipha/lactotypedb/releases/tag/v1.2.0) and [v1.1.0](https://github.com/solipha/lactotypedb/releases/tag/v1.1.0) are available on their release pages here until the issues are resolved. The v1.2.0 files
-> include the genome archive for an offline rebuild and the corrected scoring table of v1.1.0. The Zenodo archive of v1.2.0
-> (DOI 10.5281/zenodo.25327210) is not available yet.
+> **Release v1.2.0 is archived on Zenodo** under the DOI
+> [10.5281/zenodo.25327210](https://doi.org/10.5281/zenodo.25327210). The DOI of all versions,
+> [10.5281/zenodo.20673516](https://doi.org/10.5281/zenodo.20673516), always leads to the newest version. The database files of
+> [v1.2.0](https://github.com/solipha/lactotypedb/releases/tag/v1.2.0) and [v1.1.0](https://github.com/solipha/lactotypedb/releases/tag/v1.1.0) are also on their release pages here. The v1.2.0 files
+> include the genome archive for an offline rebuild and the corrected scoring table of v1.1.0.
 
 Every species and subspecies of the family *Lactobacillaceae* with a validly published, correct name: its
 type strain, its 16S rRNA gene sequence, its type genome, and the other public genomes of the family with
 their ANI. Names come from LPSN, and sequences and genomes from NCBI and the INSDC databases.
 
-**Jump to:** [Which version do you need?](#which-version-do-you-need) | [Files to open first](#files-to-open-first) | [Which region tells the species apart?](#which-region-tells-the-species-apart) | [Reading the tables](#reading-the-tables) | [Amplicon data](#name-the-species-in-an-amplicon-data-set) | [Update the database yourself](#update-the-database-yourself) | [Cite and reuse](#cite-and-reuse)
+**Article (open access):** Oliphant SA, Gardner JM, Jiranek V, Sumby KM. [LactoTypeDB: a regenerable type-strain 16S rRNA gene
+reference for species-level identification of the *Lactobacillaceae* in foods](https://doi.org/10.1016/j.ijfoodmicro.2026.112192).
+*International Journal of Food Microbiology* 466 (2027) 112192.
+
+**Authors:** [Scott A. Oliphant](https://orcid.org/0000-0001-5133-0198), [Jennifer M. Gardner](https://orcid.org/0000-0002-4215-955X),
+[Vladimir Jiranek](https://orcid.org/0000-0002-9775-8963) and [Krista M. Sumby](https://orcid.org/0000-0002-1833-2025).
+Questions and errors: [open an issue](https://github.com/solipha/lactotypedb/issues).
+
+**Jump to:** [Which version do you need?](#which-version-do-you-need) | [Files to open first](#files-to-open-first) | [Which region tells the species apart?](#which-region-tells-the-species-apart) | [Reading the tables](#reading-the-tables) | [Amplicon data](#name-the-species-in-an-amplicon-data-set) | [Update the database yourself](#update-the-database-yourself) | [Cite and reuse](#cite-and-reuse) | [Funding](#funding) | [Declaration on generative AI](#declaration-of-generative-ai-and-ai-assisted-technologies-in-the-writing-process)
 
 ## Which version do you need?
 
@@ -38,7 +50,7 @@ Since v1.1.0:
 [`CHANGELOG.md`](CHANGELOG.md#species-added-and-removed-since-v110) has the names and subspecies that changed as well.
 
 **Everything outside `article_v1.1.0/` belongs to the current database.** The article is Oliphant et al.
-(2026), *International Journal of Food Microbiology* [10.1016/j.ijfoodmicro.2026.112192](https://doi.org/10.1016/j.ijfoodmicro.2026.112192). What changed since then is in
+(2027), *International Journal of Food Microbiology* [10.1016/j.ijfoodmicro.2026.112192](https://doi.org/10.1016/j.ijfoodmicro.2026.112192). What changed since then is in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Files to open first
@@ -132,3 +144,16 @@ Cite the article and the version you used. [`CITATIONS.md`](CITATIONS.md) has bo
 Code is under MIT and the data under CC BY 4.0. LPSN's nomenclature stays under CC BY-SA 4.0, NCBI
 records are in the public domain, and the files in `article_v1.1.0/workflow/patches/` are under GPL-2.0-or-later. Details are in [`LICENSE`](LICENSE), [`LICENSE-DATA`](LICENSE-DATA) and
 [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+
+## Funding
+
+S.A.O. was a University of Adelaide International Scholarship Holder. Additional project funding was provided by
+BioLaffort, Floirac, France [UA205016]. K.M.S. was funded by the Australian Government through The Department of
+Agriculture, Fisheries and Forestry (DAFF) as part of the Soil Science Challenge [4-H4T2O3R]. V.J. and J.M.G. were
+funded by Wine Australia in partnership with Adelaide University [UA 1803_2.1].
+
+## Declaration of Generative AI and AI-assisted technologies in the writing process
+
+During the preparation of this work, the authors used Claude Code (Anthropic, Claude Opus 4.7-5.5, and Fable 5.2) to
+assist in writing the R, Python and shell code of the LactoTypeDB build pipeline, the amplicon workflow and the
+analysis and figure scripts.
